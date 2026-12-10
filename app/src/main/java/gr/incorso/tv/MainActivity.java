@@ -1,0 +1,194 @@
+package gr.incorso.tv;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Base64;
+import android.view.KeyEvent;
+import android.view.View;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * INCORSO TV: full-screen welcome page (GitHub Pages) with buttons that open
+ * the TV apps. The page talks to Android through the "Incorso" bridge.
+ */
+public class MainActivity extends Activity {
+
+    private static final String BASE = "https://crdos.github.io/incorso-tv/";
+    private WebView web;
+    private final Handler h = new Handler(Looper.getMainLooper());
+    private String appsJson = null;
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        web = new WebView(this);
+        setContentView(web);
+        web.setBackgroundColor(0xFFF4F1EB);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        web.addJavascriptInterface(new Bridge(), "Incorso");
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+                if (r.isForMainFrame()) h.postDelayed(MainActivity.this::loadPage, 20000);
+            }
+        });
+        web.setFocusable(true);
+        web.requestFocus(View.FOCUS_DOWN);
+    }
+
+    private String room() {
+        SharedPreferences p = getSharedPreferences("tv", MODE_PRIVATE);
+        return p.getString("room", "202");
+    }
+
+    private void loadPage() {
+        web.loadUrl(BASE + "?room=" + room() + "&tv=1&t=" + (System.currentTimeMillis() / 600000));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        appsJson = null;
+        if (web != null) loadPage();
+        hideBars();
+    }
+
+    private void hideBars() {
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+    }
+
+    @Override
+    public void onBackPressed() {
+        web.evaluateJavascript("window.tvBack&&tvBack()", null);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent e) {
+        if (e.getKeyCode() == KeyEvent.KEYCODE_BACK) {
+            if (e.getAction() == KeyEvent.ACTION_UP) onBackPressed();
+            return true;
+        }
+        return super.dispatchKeyEvent(e);
+    }
+
+    private static String toPng(Drawable d) {
+        if (d == null) return null;
+        int w = d.getIntrinsicWidth(), hh = d.getIntrinsicHeight();
+        if (w <= 0 || hh <= 0) { w = 320; hh = 180; }
+        if (w > 640) { hh = hh * 640 / w; w = 640; }
+        Bitmap bm = Bitmap.createBitmap(w, hh, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(bm);
+        d.setBounds(0, 0, w, hh);
+        d.draw(c);
+        ByteArrayOutputStream o = new ByteArrayOutputStream();
+        bm.compress(Bitmap.CompressFormat.PNG, 100, o);
+        return "data:image/png;base64," + Base64.encodeToString(o.toByteArray(), Base64.NO_WRAP);
+    }
+
+    private String buildApps() {
+        PackageManager pm = getPackageManager();
+        JSONArray arr = new JSONArray();
+        Set<String> seen = new HashSet<>();
+        Intent i = new Intent(Intent.ACTION_MAIN);
+        i.addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
+        List<ResolveInfo> list = pm.queryIntentActivities(i, 0);
+        for (ResolveInfo ri : list) {
+            String pkg = ri.activityInfo.packageName;
+            if (pkg.equals(getPackageName()) || !seen.add(pkg)) continue;
+            try {
+                ApplicationInfo ai = pm.getApplicationInfo(pkg, 0);
+                Drawable banner = ri.activityInfo.loadBanner(pm);
+                if (banner == null) banner = pm.getApplicationBanner(ai);
+                Drawable img = banner != null ? banner : pm.getApplicationIcon(ai);
+                JSONObject j = new JSONObject();
+                j.put("pkg", pkg);
+                j.put("label", String.valueOf(ri.loadLabel(pm)));
+                j.put("banner", banner != null);
+                j.put("img", toPng(img));
+                arr.put(j);
+            } catch (Exception ignored) { }
+        }
+        return arr.toString();
+    }
+
+    private void open(Intent i) {
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(i);
+    }
+
+    public class Bridge {
+        @JavascriptInterface
+        public String apps() {
+            if (appsJson == null) appsJson = buildApps();
+            return appsJson;
+        }
+
+        @JavascriptInterface
+        public void launch(String pkg) {
+            h.post(() -> {
+                PackageManager pm = getPackageManager();
+                Intent i = pm.getLeanbackLaunchIntentForPackage(pkg);
+                if (i == null) i = pm.getLaunchIntentForPackage(pkg);
+                if (i != null) open(i);
+                else Toast.makeText(MainActivity.this, "App not found", Toast.LENGTH_SHORT).show();
+            });
+        }
+
+        @JavascriptInterface
+        public void liveTv() {
+            h.post(() -> {
+                try {
+                    open(new Intent(Intent.ACTION_VIEW, Uri.parse("content://android.media.tv/channel")));
+                    return;
+                } catch (Exception ignored) { }
+                String[] pkgs = {"com.tcl.tv", "com.google.android.tv", "com.tcl.esticker", "com.mediatek.wwtv.tvcenter", "com.droidlogic.tvinput"};
+                PackageManager pm = getPackageManager();
+                for (String p : pkgs) {
+                    Intent i = pm.getLeanbackLaunchIntentForPackage(p);
+                    if (i == null) i = pm.getLaunchIntentForPackage(p);
+                    if (i != null) { open(i); return; }
+                }
+                Toast.makeText(MainActivity.this, "Live TV is not available on this device", Toast.LENGTH_LONG).show();
+            });
+        }
+
+        @JavascriptInterface
+        public void setRoom(String r) {
+            getSharedPreferences("tv", MODE_PRIVATE).edit().putString("room", r).apply();
+            h.post(MainActivity.this::loadPage);
+        }
+
+        @JavascriptInterface
+        public String room() { return MainActivity.this.room(); }
+    }
+}

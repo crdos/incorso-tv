@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INCORSO TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:Montserrat,Inter,sans-serif;color:#24272B;background:#F4F1EB}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center}
+.photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,25,.6) 0%,rgba(20,22,25,.3) 30%,rgba(20,22,25,.15) 55%,rgba(244,241,235,.95) 74%,#F4F1EB 80%)}
+body.open .photo::after{background:linear-gradient(180deg,rgba(20,22,25,.7) 0%,rgba(20,22,25,.55) 55%,rgba(244,241,235,.95) 80%,#F4F1EB 84%)}
+.top{position:absolute;top:60px;left:110px;right:110px;height:90px;display:flex;align-items:center;justify-content:space-between;color:#fff;z-index:3}
+.logo{width:250px}
+.clock{font-weight:300;font-size:44px;text-align:right;line-height:1}
+.clock small{display:block;font-size:16px;font-weight:500;letter-spacing:.22em;margin-top:8px;opacity:.9}
+.tabs{display:flex;gap:14px}
+.tab{height:66px;padding:0 30px;border-radius:33px;display:flex;align-items:center;gap:12px;font-size:21px;font-weight:600;letter-spacing:.12em;color:#fff;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.38);backdrop-filter:blur(8px)}
+.tab svg{width:24px;height:24px;flex:none}
+.tab.f{background:#fff;color:#24272B;border-color:#fff;box-shadow:0 0 0 5px #C4A46E}
+.tab.on{background:#fff;color:#24272B;border-color:#fff}
+.hero{position:absolute;top:290px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.35)}
+.hero .wel{font-size:26px;font-weight:500;letter-spacing:.42em}
+.hero .name{font-size:136px;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin-top:6px}
+.hero .sub{font-size:26px;font-weight:500;letter-spacing:.06em;margin-top:10px;opacity:.95}
+.hero .sub b{font-weight:600;letter-spacing:.3em}
+.card{position:absolute;top:200px;left:50%;transform:translateX(-50%);width:1300px;height:600px;background:#fff;border-radius:32px;box-shadow:0 30px 80px rgba(0,0,0,.30);display:flex;overflow:hidden;z-index:2}
+.card .txt{flex:1;padding:60px 64px}
+.card .k{font-size:20px;font-weight:600;letter-spacing:.3em;color:#A07D45}
+.card h2{font-size:52px;font-weight:600;margin-top:12px;line-height:1.1}
+.card .lead{font-size:25px;font-weight:500;color:#5B6068;margin-top:14px;line-height:1.4}
+.card .rows{margin-top:30px}
+.card .r{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-top:1.5px solid #ECE5D9}
+.card .r .l{font-size:23px;font-weight:500;color:#7A7F86}
+.card .r .v{font-size:31px;font-weight:600;text-align:right}
+.card .r .v small{font-size:21px;font-weight:500;color:#7A7F86}
+.card .qr{width:470px;background:#F4EEE3;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.card .qr img{width:330px;height:330px;border-radius:18px;background:#fff;padding:14px}
+.card .qr p{font-size:21px;font-weight:600;color:#5B6068;margin-top:22px;text-align:center;line-height:1.35}
+.card .qr p span{display:block;font-size:24px;color:#24272B}
+.back{position:absolute;top:812px;left:0;right:0;text-align:center;font-size:19px;font-weight:500;color:#7A7F86;letter-spacing:.04em}
+.help{position:absolute;left:0;right:0;top:812px;text-align:center;font-size:22px;font-weight:500;color:#5B6068}
+.help b{color:#24272B;font-weight:600}
+.apps{position:absolute;left:110px;right:110px;bottom:56px;display:flex;gap:18px}
+.a{flex:1;height:120px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:27px;font-weight:500;background:#E9E3D8}
+.a small{font-size:17px;font-weight:500;opacity:.75;margin-top:4px}
+.a.tv{flex:1.45;background:#24272B;color:#fff}
+.a.f{box-shadow:0 0 0 5px #C4A46E}
+
+.top .tabs{display:none}
+.hero{top:215px}
+.hero .wel{font-size:40px;font-weight:500;letter-spacing:.34em}
+.hero .name{font-size:104px;margin-top:4px}
+.hero .sub{font-size:34px;margin-top:12px}
+.hero .sub b{letter-spacing:.22em}
+.tiles{position:absolute;top:580px;left:110px;right:110px;display:flex;gap:22px}
+.tile{flex:1 1 0;height:210px;background:#fff;border-radius:28px;box-shadow:0 16px 44px rgba(36,39,43,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.tile svg{width:58px;height:58px;color:#A07D45}
+.tile b{font-size:34px;font-weight:600;letter-spacing:.06em}
+.tile small{font-size:21px;font-weight:500;color:#7A7F86}
+.tile.f{box-shadow:0 0 0 6px #C4A46E,0 16px 44px rgba(36,39,43,.18);transform:scale(1.03)}
+.card{top:170px}
+.back{top:790px}
+
+.hero{top:200px}
+.hero .wel{font-size:40px}
+.hero .name{font-size:104px}
+.hero .room2{font-size:30px;font-weight:600;letter-spacing:.3em;margin-top:6px}
+.hero .dates{font-size:34px;font-weight:500;margin-top:18px;letter-spacing:.02em}
+.tiles{top:742px;gap:18px}
+.tile{height:120px;border-radius:20px;flex-direction:row;gap:16px;background:#fff;border:2.5px solid #C4A46E;box-shadow:0 10px 30px rgba(36,39,43,.12)}
+.tile svg{width:38px;height:38px}
+.tile b{font-size:28px;letter-spacing:.03em}
+.tile small{display:none}
+.tile.f{transform:none;box-shadow:0 0 0 5px #C4A46E,0 10px 30px rgba(36,39,43,.16)}
+.card{height:640px;top:150px}
+.back{top:808px}
+.card .rows2{margin-top:22px}
+.card .r2{display:flex;gap:26px;padding:15px 0;border-top:1.5px solid #ECE5D9}
+.card .r2 .l{flex:0 0 170px;font-size:21px;font-weight:600;color:#A07D45;padding-top:6px}
+.card .r2 .v{font-size:28px;font-weight:600;line-height:1.25}
+.card .r2 .v small{display:block;font-size:20px;font-weight:500;color:#7A7F86;margin-top:3px;line-height:1.3}
+.card .txt{padding:52px 64px}.card .r2 .l{flex-basis:150px}.card.wide{width:1100px;height:auto;top:190px}.card.wide .txt{padding:56px 70px}.card .alt{font-size:20px;font-weight:500;font-style:italic;color:#7A7F86;margin-top:18px}.card .oth{margin-top:16px;background:#F7F2E9;border-left:5px solid #C4A46E;border-radius:12px;padding:14px 20px;font-size:21px;font-weight:500;color:#5B6068}.card .oth .ov2{font-size:24px;color:#24272B;margin-top:4px}.card .oth b{font-weight:700}.card.tx .r{padding:11px 0}.card.tx .lead{margin-top:8px}.card.tx .rows{margin-top:18px}.card.tx .alt{margin-top:12px;font-size:18px}.card.tx .lead{display:none}.card.tx .rows{margin-top:24px}.card .gl{margin-top:20px}.card .g{display:flex;align-items:center;gap:20px;padding:11px 0;border-top:1.5px solid #ECE5D9}.card .gi{width:52px;height:52px;border-radius:14px;background:#F4EEE3;display:flex;align-items:center;justify-content:center;font-size:27px;flex:none}.card .gt{flex:1;min-width:0}.card .gt b{display:block;font-size:26px;font-weight:600}.card .gt small{display:block;font-size:19px;font-weight:500;color:#7A7F86;margin-top:2px}.card .gd{font-size:22px;font-weight:600;color:#A07D45;white-space:nowrap}.card.gd2 .txt{padding-top:44px}.card.gd2 h2{font-size:46px}.card.gd2 .lead{margin-top:8px;font-size:23px}.card.gd2 .lead{display:none}.card.gd2 .gl{margin-top:16px}.card.gd2 .g{padding:6px 0;gap:16px}.card.gd2 .gi{width:44px;height:44px;font-size:23px;border-radius:12px}.card.gd2 .gt b{font-size:23px}.card.gd2 .gt small{font-size:17px;margin-top:0}.card.gd2 .gd{font-size:20px}.apps{gap:16px}.a.tv{flex:1.3}.a.br{color:#fff;font-weight:600}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#F4F1EB}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px}
+.a{position:relative;overflow:hidden}
+.a.has-img{background:#000!important;color:transparent}
+.a.has-img small{display:none}
+.hero .gen{font-size:120px;font-weight:600;line-height:1.1;margin-top:4px}
+.card.all{width:1500px;height:auto;top:170px}
+.card.all .txt{padding:48px 56px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:24px}
+.gapp{height:150px;border-radius:16px;background:#ECE5D9;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;position:relative;overflow:hidden;text-align:center;padding:8px}
+.gapp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gapp.f{box-shadow:0 0 0 5px #C4A46E}
+.empty{font-size:24px;color:#7A7F86;margin-top:24px}
+.toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:#24272B;color:#fff;padding:16px 30px;border-radius:14px;font-size:24px;font-weight:500;z-index:9;opacity:0;transition:opacity .3s}
+.toast.on{opacity:1}
+</style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+const lang=(q.get('lang')||'en')==='el'?'el':'en',room=q.get('room')||'202',name=q.get('name')||'',from=q.get('from')||'',to=q.get('to')||'';
+let focus=q.get('focus')||'tv',open=q.get('open')||null,gi=0;
+const T={
+ en:{wel:'Welcome',room:'Room',tabs:['Wi-Fi','Stay info','Transfers','Local guide'],tsub:['Scan to connect','Check-in · Check-out','Airport & port taxi','Around you'],
+  wifiT:'Connect to Wi-Fi',wifiL:'Free high-speed Wi-Fi in your room.',nw:'Network',pw:'Password',wifiQ:'Scan with your phone camera<span>to connect automatically</span>',
+  stayT:'Your stay',ciV:'from 14:00',ciS:'Self check-in at any hour · no reception',coV:'by 11:00',coS:'Just leave the room, no keys to return',pk:'Parking',pkV:'Free parking on the nearby side streets',pkS:'Please do not park on the pedestrian street in front of the main entrance',hl:'Need anything?',hlV:'WhatsApp +30 697 483 1090',hlS:'Christos · any time',ci:'Check-in',co:'Check-out',by:'by 11:00',rm:'Room',keys:'Just leave the room, no keys to return.',help:'Need anything?',stayQ:'Need anything? Scan to chat<span>WhatsApp · Christos<br>+30 697 483 1090</span>',
+  trT:'Airport & port taxi',trL:'Private taxi to and from Athens Airport and the ports.',ride:'Airport',price:'25 € per ride',pax:'Passengers',paxV:'1–4',hrs:'Available',hrsV:'24 hours a day',alt:'Alternatively, you can book Uber, Free Now or Bolt yourself.',oth:'Need a ride to central Athens or anywhere else?',othV:'Message our transfer partner on WhatsApp<br><b>Eleni Tzouli · +30 698 422 8224</b>',book:'Book online',trQ:'Scan to book<span>from your phone</span>',
+  lgT:'Around you, on foot',lgL:'Everything you need is a short walk away.',lgQ:'Beaches, sights, nightlife and more<span>Scan for the full local guide</span>',G:[['🛒','Mini market','AB Go · open until 23:00','50 m'],['☕','Fragos Cafe','Breakfast & coffee · main square','50 m'],['💊','Pharmacies & bakeries','Main square','100 m'],['🥙','Kalogiros','Souvlaki · main square','100 m'],['🍔','Sindetiras','Grill & burgers, courtyard · main square','200 m'],['🍲','Pame Petalo','Greek cuisine · main square','200 m'],['🏬','Supermarket','AB Vasilopoulos','600 m']],
+  back:'Press ← to go back',need:'Need anything? WhatsApp',chr:'Christos',tv:'Live TV',tvs:'TV channels',all:'All apps',loc:'en-GB'},
+ el:{wel:'Καλώς ήρθατε',room:'Δωμάτιο',tabs:['Wi-Fi','Διαμονή','Μεταφορές','Local guide'],tsub:['Σύνδεση με QR','Check-in · Check-out','Ταξί αεροδρόμιο & λιμάνια','Γύρω σας'],
+  wifiT:'Σύνδεση στο Wi-Fi',wifiL:'Δωρεάν γρήγορο Wi-Fi στο δωμάτιό σας.',nw:'Δίκτυο',pw:'Κωδικός',wifiQ:'Σκανάρετε με την κάμερα<span>για αυτόματη σύνδεση</span>',
+  stayT:'Η διαμονή σας',ciV:'από τις 14:00',ciS:'Self check-in οποιαδήποτε ώρα · χωρίς reception',coV:'έως τις 11:00',coS:'Απλώς αφήνετε το δωμάτιο, χωρίς κλειδιά',pk:'Parking',pkV:'Δωρεάν στους κοντινούς παράλληλους δρόμους',pkS:'Παρακαλούμε όχι στον πεζόδρομο μπροστά από την κεντρική είσοδο',hl:'Χρειάζεστε κάτι;',hlV:'WhatsApp +30 697 483 1090',hlS:'Χρήστος · οποιαδήποτε ώρα',ci:'Check-in',co:'Check-out',by:'έως 11:00',rm:'Δωμάτιο',keys:'Απλώς αφήνετε το δωμάτιο, χωρίς κλειδιά.',help:'Χρειάζεστε κάτι;',stayQ:'Χρειάζεστε κάτι; Σκανάρετε<span>WhatsApp · Χρήστος<br>+30 697 483 1090</span>',
+  trT:'Ταξί αεροδρόμιο & λιμάνια',trL:'Ιδιωτικό ταξί από και προς το αεροδρόμιο της Αθήνας και τα λιμάνια.',ride:'Αεροδρόμιο',price:'25 € η διαδρομή',pax:'Επιβάτες',paxV:'1–4',hrs:'Διαθέσιμο',hrsV:'24 ώρες το 24ωρο',alt:'Εναλλακτικά, μπορείτε να κλείσετε μόνοι σας Uber, Free Now ή Bolt.',oth:'Χρειάζεστε μεταφορά στο κέντρο της Αθήνας ή οπουδήποτε αλλού;',othV:'Στείλτε μήνυμα στο WhatsApp της συνεργάτιδάς μας<br><b>Ελένη Τζούλη · +30 698 422 8224</b>',book:'Κράτηση online',trQ:'Σκανάρετε για κράτηση<span>από το κινητό σας</span>',
+  lgT:'Γύρω σας, με τα πόδια',lgL:'Ό,τι χρειάζεστε είναι λίγα βήματα μακριά.',lgQ:'Παραλίες, αξιοθέατα, διασκέδαση και άλλα<span>Σκανάρετε για τον πλήρη οδηγό</span>',G:[['🛒','Mini market','AB Go · ανοιχτό έως τις 23:00','50 μ.'],['☕','Φράγκος Cafe','Πρωινό & καφές · πλατεία','50 μ.'],['💊','Φαρμακεία & φούρνοι','Κεντρική πλατεία','100 μ.'],['🥙','Καλόγηρος','Σουβλάκι · πλατεία','100 μ.'],['🍔','Συνδετήρας','Κρέατα & burgers, με αυλή · πλατεία','200 μ.'],['🍲','Πάμε Πέταλο','Ελληνική κουζίνα · πλατεία','200 μ.'],['🏬','Σούπερ μάρκετ','ΑΒ Βασιλόπουλος','600 μ.']],
+  back:'Πατήστε ← για επιστροφή',need:'Χρειάζεστε κάτι; WhatsApp',chr:'Χρήστος',tv:'Τηλεόραση',tvs:'Κανάλια',all:'Εφαρμογές',loc:'el-GR'}}[lang];
+const now0=q.get('now');
+const up=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+const dd=s=>new Date(s+'T12:00').toLocaleDateString(T.loc,{weekday:'short',day:'numeric',month:'short'}).replace(',','');
+const dl=s=>new Date(s+'T12:00').toLocaleDateString(T.loc,{weekday:'long',day:'numeric',month:'long'}).replace(',','');
+const IC={
+ wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg>',
+ stay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18M6 9V6h5v3M13 9V6h5v3M3 18v2M21 18v2"/></svg>',
+ taxi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M4 17v-4l2-5h12l2 5v4M8 5h8"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>',
+ guide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'};
+
+const ids=['wifi','stay','taxi','guide'];
+/* apps: key, label, colour, Android package names to look for */
+const APPS=[['tv',T.tv,'',[]],['youtube','YouTube','#E62117',['com.google.android.youtube.tv','com.google.android.youtube.googletv','com.google.android.youtube']],['netflix','Netflix','#141414',['com.netflix.ninja','com.netflix.mediaclient']],['prime','Prime Video','#1F2B3A',['com.amazon.amazonvideo.livingroom','com.amazon.avod.thirdpartyclient']],['disney','Disney+','#0B1C4A',['com.disney.disneyplus']],['ertflix','ERTFLIX','#0A2A5C',['gr.ert.ertflix','gr.ert.ertflix.tv','com.ertflix']],['all',T.all,'',[]]];
+const B=window.Incorso||null;let installed=[];
+try{if(B)installed=JSON.parse(B.apps());}catch(e){installed=[];}
+const findApp=pk=>installed.find(a=>pk.includes(a.pkg))||null;
+const findByLabel=l=>installed.find(a=>a.label.toUpperCase().replace(/\s/g,'')===l.toUpperCase().replace(/\s/g,''))||null;
+APPS.forEach(a=>{a.inst=a[3].length?(findApp(a[3])||findByLabel(a[1])):null;});
+const r2=(l,v,sm)=>`<div class="r2"><div class="l">${l}</div><div class="v">${v}<small>${sm}</small></div></div>`;
+const r=(l,v)=>`<div class="r"><div class="l">${l}</div><div class="v">${v}</div></div>`;
+function cards(){return{
+ wifi:[T.tabs[0],T.wifiT,T.wifiL,r(T.nw,'INCORSO')+r(T.pw,'stayincorso24'),'qr-wifi.svg',T.wifiQ],
+ stay:[T.tabs[1],T.stayT,from&&to?`${up(T.rm)} ${room} · ${dd(from)} → ${dd(to)}`:`${up(T.rm)} ${room}`,'<div class="rows2">'+r2(T.ci,T.ciV,T.ciS)+r2(T.co,T.coV,T.coS)+r2(T.pk,T.pkV,T.pkS)+'</div>','',''],
+ taxi:[T.tabs[2],T.trT,T.trL,r(T.ride,T.price)+r(T.pax,T.paxV)+r(T.hrs,T.hrsV)+r(T.book,'transfer.incorso.gr')+`<div class="oth"><div>${T.oth}</div><div class="ov2">${T.othV}</div></div><div class="alt">${T.alt}</div>`,'qr-taxi.svg',T.trQ],
+ guide:[T.tabs[3],T.lgT,T.lgL,'<div class="rows2 gl">'+T.G.map(g=>`<div class="g"><span class="gi">${g[0]}</span><div class="gt"><b>${g[1]}</b><small>${g[2]}</small></div><span class="gd">${g[3]}</span></div>`).join('')+'</div>','qr-guide.svg',T.lgQ]};}
+const ROOMS=['101','102','201','202','301'];let ri=Math.max(0,ROOMS.indexOf(room)),seq=[];
+function render(){
+ const now=now0?new Date(now0):new Date();
+ const time=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+ const day=up(now.toLocaleDateString(T.loc,{weekday:'long',day:'numeric',month:'long'}).replace(',',''));
+ const C=cards();let card='';
+ if(open==='room'){card=`<div class="card all"><div class="txt"><div class="k">SETUP</div><h2>${lang==='el'?'Δωμάτιο αυτής της τηλεόρασης':'Room of this TV'}</h2><div class="grid">${ROOMS.map((x,i)=>`<div class="gapp${i===ri?' f':''}" style="font-size:40px">${x}</div>`).join('')}</div></div></div><div class="back">OK = ${lang==='el'?'αποθήκευση':'save'} · ← ${lang==='el'?'ακύρωση':'cancel'}</div>`;}
+ else if(open==='all'){
+  const list=installed;
+  card=`<div class="card all"><div class="txt"><div class="k">${up(T.all)}</div>${list.length?`<div class="grid">${list.map((a,i)=>`<div class="gapp${i===gi?' f':''}">${a.img?`<img src="${a.img}">`:''}${a.img?'':a.label}</div>`).join('')}</div>`:`<div class="empty">${lang==='el'?'Οι εφαρμογές εμφανίζονται μόνο στην τηλεόραση.':'Apps are shown on the TV only.'}</div>`}</div></div><div class="back">${T.back}</div>`;
+ }else if(open&&C[open]){const c=C[open];
+  card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back">${T.back}</div>`;}
+ const tiles=`<div class="tiles">${ids.map((id,i)=>`<div class="tile${focus===id?' f':''}">${IC[id]}<b>${T.tabs[i]}</b></div>`).join('')}</div>`;
+ const heroTop=name?`<div class="wel">${up(T.wel)}</div><div class="name">${name}</div><div class="room2">${up(T.room)} ${room}</div>${from&&to?`<div class="dates">${dl(from)} → ${dl(to)}</div>`:''}`:`<div class="wel">${up(T.wel)}</div><div class="gen">INCORSO</div><div class="room2">${up(T.room)} ${room}</div>`;
+ const hero=open?'':`<div class="hero">${heroTop}</div>`+tiles;
+ const apps=`<div class="apps">${APPS.map(a=>{const img=a.inst&&a.inst.img;const k=a[0];const cls='a'+(k==='tv'?' tv':'')+(a[2]?' br':'')+(img?' has-img':'')+(focus===k?' f':'');return `<div class="${cls}" style="${a[2]&&!img?'background:'+a[2]:''}">${img?`<img src="${img}">`:''}${k==='tv'?'📺 '+a[1]+'<small>'+T.tvs+'</small>':a[1]}</div>`}).join('')}</div>`;
+ document.body.className=open?'open':'';
+ document.getElementById('app').innerHTML=`<div class="photo" style="background-image:url(bg-${room}.webp)"></div><div class="top"><img class="logo" src="logo-white.png"><div class="clock">${time}<small>${day}</small></div></div>${hero}${card}${apps}`;
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2500);}
+const appKeys=APPS.map(a=>a[0]);
+function activate(k){
+ if(ids.includes(k)){open=k;render();return;}
+ if(k==='all'){open='all';gi=0;render();return;}
+ if(k==='tv'){if(B)B.liveTv();else toast('Live TV');return;}
+ const a=APPS.find(x=>x[0]===k);
+ if(B&&a.inst)B.launch(a.inst.pkg);else toast(lang==='el'?a[1]+': η εφαρμογή δεν είναι εγκατεστημένη':a[1]+' is not installed');
+}
+function back(){if(open){open=null;render();return true;}return false;}
+window.tvBack=()=>{back();};
+document.addEventListener('keydown',e=>{
+ const k=e.key,c=e.keyCode;
+ if(open==='room'){if(k==='ArrowRight'||c===39)ri=Math.min(ROOMS.length-1,ri+1);else if(k==='ArrowLeft'||c===37)ri=Math.max(0,ri-1);else if(k==='Enter'||c===13||c===23){if(B)B.setRoom(ROOMS[ri]);else{location.search='?room='+ROOMS[ri];}}else if(k==='Escape'||k==='Backspace'||c===27||c===8){open=null;}else return;e.preventDefault();render();return;}
+ if(!open){seq.push(c);seq=seq.slice(-6);if(seq.join()==='38,38,38,40,40,40'){open='room';seq=[];render();e.preventDefault();return;}}
+ if(open==='all'&&installed.length){
+  const n=installed.length;
+  if(k==='ArrowRight'||c===39)gi=Math.min(n-1,gi+1);
+  else if(k==='ArrowLeft'||c===37)gi=Math.max(0,gi-1);
+  else if(k==='ArrowDown'||c===40)gi=Math.min(n-1,gi+5);
+  else if(k==='ArrowUp'||c===38)gi=Math.max(0,gi-5);
+  else if(k==='Enter'||c===13||c===23){if(B)B.launch(installed[gi].pkg);}
+  else if(k==='Escape'||k==='Backspace'||c===27||c===8){back();}
+  else return;
+  e.preventDefault();render();return;}
+ if(k==='Escape'||k==='Backspace'||c===27||c===8){back();e.preventDefault();return;}
+ if(open){if(k==='Enter'||c===13||c===23){back();e.preventDefault();}return;}
+ const inTiles=ids.includes(focus);
+ const row=inTiles?ids:appKeys;let i=row.indexOf(focus);
+ if(k==='ArrowRight'||c===39)i=Math.min(row.length-1,i+1);
+ else if(k==='ArrowLeft'||c===37)i=Math.max(0,i-1);
+ else if((k==='ArrowDown'||c===40)&&inTiles){focus=appKeys[Math.min(appKeys.length-1,Math.round(i*1.6)+1)];render();e.preventDefault();return;}
+ else if((k==='ArrowUp'||c===38)&&!inTiles){focus=ids[Math.max(0,Math.min(3,Math.round((i-1)/1.6)))];render();e.preventDefault();return;}
+ else if(k==='Enter'||c===13||c===23){activate(focus);e.preventDefault();return;}
+ else return;
+ focus=row[i];render();e.preventDefault();
+});
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=document.getElementById('stage');st.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`;}
+addEventListener('resize',fit);fit();render();
+setInterval(()=>{if(!open)render();},30000);
+</script></body></html>

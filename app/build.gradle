@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'gr.incorso.tv'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'gr.incorso.tv'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '0.1'
+    }
+    signingConfigs {
+        test {
+            storeFile file('incorso-test.keystore')
+            storePassword 'incorsotv'
+            keyAlias 'incorso'
+            keyPassword 'incorsotv'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.test }
+        debug { signingConfig signingConfigs.test }
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
