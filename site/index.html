@@ -96,6 +96,7 @@ html,body{margin:0;width:100%!important;height:100%!important;overflow:hidden;ba
 .empty{font-size:24px;color:#7A7F86;margin-top:24px}
 .toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:#24272B;color:#fff;padding:16px 30px;border-radius:14px;font-size:24px;font-weight:500;z-index:9;opacity:0;transition:opacity .3s}
 .toast.on{opacity:1}
+.photo::after{background:linear-gradient(180deg,rgba(20,22,25,.6) 0%,rgba(20,22,25,.3) 30%,rgba(20,22,25,.15) 55%,rgba(244,241,235,.95) 74%,#F4F1EB 80%),linear-gradient(90deg,rgba(20,22,25,0) 35%,rgba(20,22,25,.38) 100%),linear-gradient(180deg,rgba(20,22,25,.28) 0%,rgba(20,22,25,.28) 62%,rgba(20,22,25,0) 76%)}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
