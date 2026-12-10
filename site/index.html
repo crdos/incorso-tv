@@ -97,6 +97,7 @@ html,body{margin:0;width:100%!important;height:100%!important;overflow:hidden;ba
 .toast{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:#24272B;color:#fff;padding:16px 30px;border-radius:14px;font-size:24px;font-weight:500;z-index:9;opacity:0;transition:opacity .3s}
 .toast.on{opacity:1}
 .photo::after{background:linear-gradient(180deg,rgba(20,22,25,.6) 0%,rgba(20,22,25,.3) 30%,rgba(20,22,25,.15) 55%,rgba(244,241,235,.95) 74%,#F4F1EB 80%),linear-gradient(90deg,rgba(20,22,25,0) 35%,rgba(20,22,25,.38) 100%),linear-gradient(180deg,rgba(20,22,25,.28) 0%,rgba(20,22,25,.28) 62%,rgba(20,22,25,0) 76%)}
+.hero .genlogo{display:block;width:640px;margin:22px auto 26px;filter:drop-shadow(0 3px 18px rgba(0,0,0,.35))}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
@@ -140,20 +141,20 @@ function cards(){return{
  stay:[T.tabs[1],T.stayT,from&&to?`${up(T.rm)} ${room} · ${dd(from)} → ${dd(to)}`:`${up(T.rm)} ${room}`,'<div class="rows2">'+r2(T.ci,T.ciV,T.ciS)+r2(T.co,T.coV,T.coS)+r2(T.pk,T.pkV,T.pkS)+'</div>','',''],
  taxi:[T.tabs[2],T.trT,T.trL,r(T.ride,T.price)+r(T.pax,T.paxV)+r(T.hrs,T.hrsV)+r(T.book,'transfer.incorso.gr')+`<div class="oth"><div>${T.oth}</div><div class="ov2">${T.othV}</div></div><div class="alt">${T.alt}</div>`,'qr-taxi.svg',T.trQ],
  guide:[T.tabs[3],T.lgT,T.lgL,'<div class="rows2 gl">'+T.G.map(g=>`<div class="g"><span class="gi">${g[0]}</span><div class="gt"><b>${g[1]}</b><small>${g[2]}</small></div><span class="gd">${g[3]}</span></div>`).join('')+'</div>','qr-guide.svg',T.lgQ]};}
-const ROOMS=['101','102','201','202','301'];let ri=Math.max(0,ROOMS.indexOf(room)),seq=[];
+const ROOMS=['101','102','201','202','301'];const SETX=[['settings','⚙ '+(lang==='el'?'Ρυθμίσεις':'Settings')],['access',(lang==='el'?'Προσβασιμότητα':'Accessibility')]];let ri=Math.max(0,ROOMS.indexOf(room)),seq=[];
 function render(){
  const now=now0?new Date(now0):new Date();
  const time=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
  const day=up(now.toLocaleDateString(T.loc,{weekday:'long',day:'numeric',month:'long'}).replace(',',''));
  const C=cards();let card='';
- if(open==='room'){card=`<div class="card all"><div class="txt"><div class="k">SETUP</div><h2>${lang==='el'?'Δωμάτιο αυτής της τηλεόρασης':'Room of this TV'}</h2><div class="grid">${ROOMS.map((x,i)=>`<div class="gapp${i===ri?' f':''}" style="font-size:40px">${x}</div>`).join('')}</div></div></div><div class="back">OK = ${lang==='el'?'αποθήκευση':'save'} · ← ${lang==='el'?'ακύρωση':'cancel'}</div>`;}
+ if(open==='room'){card=`<div class="card all"><div class="txt"><div class="k">SETUP</div><h2>${lang==='el'?'Δωμάτιο αυτής της τηλεόρασης':'Room of this TV'}</h2><div class="grid">${ROOMS.map((x,i)=>`<div class="gapp${i===ri?' f':''}" style="font-size:40px">${x}</div>`).join('')}${SETX.map((x,j)=>`<div class="gapp${ROOMS.length+j===ri?' f':''}" style="font-size:24px">${x[1]}</div>`).join('')}</div></div></div><div class="back">OK = ${lang==='el'?'αποθήκευση':'save'} · ← ${lang==='el'?'ακύρωση':'cancel'}</div>`;}
  else if(open==='all'){
   const list=installed;
   card=`<div class="card all"><div class="txt"><div class="k">${up(T.all)}</div>${list.length?`<div class="grid">${list.map((a,i)=>`<div class="gapp${i===gi?' f':''}">${a.img?`<img src="${a.img}">`:''}${a.img?'':a.label}</div>`).join('')}</div>`:`<div class="empty">${lang==='el'?'Οι εφαρμογές εμφανίζονται μόνο στην τηλεόραση.':'Apps are shown on the TV only.'}</div>`}</div></div><div class="back">${T.back}</div>`;
  }else if(open&&C[open]){const c=C[open];
   card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back">${T.back}</div>`;}
  const tiles=`<div class="tiles">${ids.map((id,i)=>`<div class="tile${focus===id?' f':''}">${IC[id]}<b>${T.tabs[i]}</b></div>`).join('')}</div>`;
- const heroTop=name?`<div class="wel">${up(T.wel)}</div><div class="name">${name}</div><div class="room2">${up(T.room)} ${room}</div>${from&&to?`<div class="dates">${dl(from)} → ${dl(to)}</div>`:''}`:`<div class="wel">${up(T.wel)}</div><div class="gen">INCORSO</div><div class="room2">${up(T.room)} ${room}</div>`;
+ const heroTop=name?`<div class="wel">${up(T.wel)}</div><div class="name">${name}</div><div class="room2">${up(T.room)} ${room}</div>${from&&to?`<div class="dates">${dl(from)} → ${dl(to)}</div>`:''}`:`<div class="wel">${up(T.wel)}</div><img class="genlogo" src="logo-white.png" alt="INCORSO"><div class="room2">${up(T.room)} ${room}</div>`;
  const hero=open?'':`<div class="hero">${heroTop}</div>`+tiles;
  const apps=`<div class="apps">${APPS.map(a=>{const img=a.inst&&a.inst.img;const k=a[0];const cls='a'+(k==='tv'?' tv':'')+(a[2]?' br':'')+(img?' has-img':'')+(focus===k?' f':'');return `<div class="${cls}" style="${a[2]&&!img?'background:'+a[2]:''}">${img?`<img src="${img}">`:''}${k==='tv'?'📺 '+a[1]+'<small>'+T.tvs+'</small>':a[1]}</div>`}).join('')}</div>`;
  document.body.className=open?'open':'';
@@ -172,7 +173,7 @@ function back(){if(open){open=null;render();return true;}return false;}
 window.tvBack=()=>{back();};
 document.addEventListener('keydown',e=>{
  const k=e.key,c=e.keyCode;
- if(open==='room'){if(k==='ArrowRight'||c===39)ri=Math.min(ROOMS.length-1,ri+1);else if(k==='ArrowLeft'||c===37)ri=Math.max(0,ri-1);else if(k==='Enter'||c===13||c===23){if(B)B.setRoom(ROOMS[ri]);else{location.search='?room='+ROOMS[ri];}}else if(k==='Escape'||k==='Backspace'||c===27||c===8){open=null;}else return;e.preventDefault();render();return;}
+ if(open==='room'){const NR=ROOMS.length+SETX.length;if(k==='ArrowRight'||c===39)ri=Math.min(NR-1,ri+1);else if(k==='ArrowLeft'||c===37)ri=Math.max(0,ri-1);else if(k==='ArrowDown'||c===40)ri=Math.min(NR-1,ri+5);else if(k==='ArrowUp'||c===38)ri=Math.max(0,ri-5);else if(k==='Enter'||c===13||c===23){if(ri>=ROOMS.length){const sx=SETX[ri-ROOMS.length][0];if(B&&B.openSettings)B.openSettings(sx);open=null;}else if(B)B.setRoom(ROOMS[ri]);else{location.search='?room='+ROOMS[ri];}}else if(k==='Escape'||k==='Backspace'||c===27||c===8){open=null;}else return;e.preventDefault();render();return;}
  if(!open){seq.push(c);seq=seq.slice(-6);if(seq.join()==='38,38,38,40,40,40'){open='room';seq=[];render();e.preventDefault();return;}}
  if(open==='all'&&installed.length){
   const n=installed.length;

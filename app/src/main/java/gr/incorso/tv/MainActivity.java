@@ -195,5 +195,18 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String room() { return MainActivity.this.room(); }
+
+        @JavascriptInterface
+        public void openSettings(String which) {
+            h.post(() -> {
+                String a = "access".equals(which) ? android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS
+                        : android.provider.Settings.ACTION_SETTINGS;
+                try { open(new Intent(a)); }
+                catch (Exception e) { try { open(new Intent(android.provider.Settings.ACTION_SETTINGS)); } catch (Exception ignored) { } }
+            });
+        }
+
+        @JavascriptInterface
+        public String version() { return "0.3"; }
     }
 }
