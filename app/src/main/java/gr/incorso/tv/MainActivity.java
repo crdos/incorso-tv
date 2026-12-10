@@ -207,6 +207,6 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "0.3"; }
+        public String version() { return "0.4"; }
     }
 }
