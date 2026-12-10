@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INCORSO TV</title>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=1920,user-scalable=no"><title>INCORSO TV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +80,7 @@ body.open .photo::after{background:linear-gradient(180deg,rgba(20,22,25,.7) 0%,r
 .card .r2 .v{font-size:28px;font-weight:600;line-height:1.25}
 .card .r2 .v small{display:block;font-size:20px;font-weight:500;color:#7A7F86;margin-top:3px;line-height:1.3}
 .card .txt{padding:52px 64px}.card .r2 .l{flex-basis:150px}.card.wide{width:1100px;height:auto;top:190px}.card.wide .txt{padding:56px 70px}.card .alt{font-size:20px;font-weight:500;font-style:italic;color:#7A7F86;margin-top:18px}.card .oth{margin-top:16px;background:#F7F2E9;border-left:5px solid #C4A46E;border-radius:12px;padding:14px 20px;font-size:21px;font-weight:500;color:#5B6068}.card .oth .ov2{font-size:24px;color:#24272B;margin-top:4px}.card .oth b{font-weight:700}.card.tx .r{padding:11px 0}.card.tx .lead{margin-top:8px}.card.tx .rows{margin-top:18px}.card.tx .alt{margin-top:12px;font-size:18px}.card.tx .lead{display:none}.card.tx .rows{margin-top:24px}.card .gl{margin-top:20px}.card .g{display:flex;align-items:center;gap:20px;padding:11px 0;border-top:1.5px solid #ECE5D9}.card .gi{width:52px;height:52px;border-radius:14px;background:#F4EEE3;display:flex;align-items:center;justify-content:center;font-size:27px;flex:none}.card .gt{flex:1;min-width:0}.card .gt b{display:block;font-size:26px;font-weight:600}.card .gt small{display:block;font-size:19px;font-weight:500;color:#7A7F86;margin-top:2px}.card .gd{font-size:22px;font-weight:600;color:#A07D45;white-space:nowrap}.card.gd2 .txt{padding-top:44px}.card.gd2 h2{font-size:46px}.card.gd2 .lead{margin-top:8px;font-size:23px}.card.gd2 .lead{display:none}.card.gd2 .gl{margin-top:16px}.card.gd2 .g{padding:6px 0;gap:16px}.card.gd2 .gi{width:44px;height:44px;font-size:23px;border-radius:12px}.card.gd2 .gt b{font-size:23px}.card.gd2 .gt small{font-size:17px;margin-top:0}.card.gd2 .gd{font-size:20px}.apps{gap:16px}.a.tv{flex:1.3}.a.br{color:#fff;font-weight:600}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#F4F1EB}
+html,body{margin:0;width:100%!important;height:100%!important;overflow:hidden;background:#F4F1EB;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
 .a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px}
 .a{position:relative;overflow:hidden}
@@ -195,7 +195,7 @@ document.addEventListener('keydown',e=>{
  else return;
  focus=row[i];render();e.preventDefault();
 });
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=document.getElementById('stage');st.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`;}
-addEventListener('resize',fit);fit();render();
+function fit(){const W=document.documentElement.clientWidth||innerWidth,H=document.documentElement.clientHeight||innerHeight;if(!W||!H){setTimeout(fit,200);return;}const s=Math.min(W/1920,H/1080);const innerWidth_=W,innerHeight_=H;const st=document.getElementById('stage');st.style.transform=`translate(${(innerWidth_-1920*s)/2}px,${(innerHeight_-1080*s)/2}px) scale(${s})`;}
+addEventListener('resize',fit);addEventListener('load',fit);fit();render();setTimeout(fit,500);setTimeout(fit,2000);
 setInterval(()=>{if(!open)render();},30000);
 </script></body></html>
