@@ -42,6 +42,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private final Handler h = new Handler(Looper.getMainLooper());
     private String appsJson = null;
+    private long backDown = 0;
+    private boolean backLong = false;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -100,7 +102,18 @@ public class MainActivity extends Activity {
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         if (e.getKeyCode() == KeyEvent.KEYCODE_BACK) {
-            if (e.getAction() == KeyEvent.ACTION_UP) onBackPressed();
+            // Hold Back for 3 seconds = open the TV's Accessibility settings (way out for the owner)
+            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) backDown = e.getEventTime();
+            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() > 0 && !backLong
+                    && e.getEventTime() - backDown > 3000) {
+                backLong = true;
+                try { open(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)); }
+                catch (Exception x) { open(new Intent(android.provider.Settings.ACTION_SETTINGS)); }
+            }
+            if (e.getAction() == KeyEvent.ACTION_UP) {
+                if (!backLong) onBackPressed();
+                backLong = false;
+            }
             return true;
         }
         return super.dispatchKeyEvent(e);
@@ -207,6 +220,6 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "0.4"; }
+        public String version() { return "0.5"; }
     }
 }
