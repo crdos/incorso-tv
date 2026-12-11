@@ -164,6 +164,46 @@ public class MainActivity extends Activity {
         startActivity(i);
     }
 
+    private long dlId = -1;
+
+    private void startUpdate(String url) {
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+                open(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:" + getPackageName())));
+                Toast.makeText(this, "Allow INCORSO TV to install updates, then press Update again", Toast.LENGTH_LONG).show();
+                return;
+            }
+            final android.app.DownloadManager dm = (android.app.DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+            java.io.File old = new java.io.File(getExternalFilesDir(android.os.Environment.DIRECTORY_DOWNLOADS), "incorso-tv.apk");
+            if (old.exists()) old.delete();
+            android.app.DownloadManager.Request r = new android.app.DownloadManager.Request(Uri.parse(url));
+            r.setTitle("INCORSO TV update");
+            r.setMimeType("application/vnd.android.package-archive");
+            r.setDestinationInExternalFilesDir(this, android.os.Environment.DIRECTORY_DOWNLOADS, "incorso-tv.apk");
+            dlId = dm.enqueue(r);
+            android.content.BroadcastReceiver rcv = new android.content.BroadcastReceiver() {
+                @Override
+                public void onReceive(android.content.Context ctx, Intent in) {
+                    long id = in.getLongExtra(android.app.DownloadManager.EXTRA_DOWNLOAD_ID, -1);
+                    if (id != dlId) return;
+                    try { unregisterReceiver(this); } catch (Exception ignored) { }
+                    Uri u = dm.getUriForDownloadedFile(id);
+                    if (u == null) { Toast.makeText(MainActivity.this, "Update download failed", Toast.LENGTH_LONG).show(); return; }
+                    Intent inst = new Intent(Intent.ACTION_VIEW);
+                    inst.setDataAndType(u, "application/vnd.android.package-archive");
+                    inst.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(inst);
+                }
+            };
+            android.content.IntentFilter f = new android.content.IntentFilter(android.app.DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+            if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(rcv, f, android.content.Context.RECEIVER_EXPORTED);
+            else registerReceiver(rcv, f);
+        } catch (Exception e) {
+            Toast.makeText(this, "Update failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
     public class Bridge {
         @JavascriptInterface
         public String apps() {
@@ -239,6 +279,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "0.8"; }
+        public void update(String url) {
+            h.post(() -> startUpdate(url));
+        }
+
+        @JavascriptInterface
+        public String version() { return "0.9"; }
     }
 }
