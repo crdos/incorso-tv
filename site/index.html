@@ -438,6 +438,10 @@ document.addEventListener('keydown',e=>{
 function fit(){const W=document.documentElement.clientWidth||innerWidth,H=document.documentElement.clientHeight||innerHeight;if(!W||!H){setTimeout(fit,200);return;}const s=Math.min(W/1920,H/1080);const innerWidth_=W,innerHeight_=H;const st=document.getElementById('stage');st.style.transform=`translate(${(innerWidth_-1920*s)/2}px,${(innerHeight_-1080*s)/2}px) scale(${s})`;}
 addEventListener('resize',fit);addEventListener('load',fit);fit();render();setTimeout(fit,500);setTimeout(fit,2000);
 setInterval(()=>{if(!open&&Date.now()-lastKey>8000)render();},30000);
+/* auto update: every 5 min check for a newer page; reload when the guest is not using the remote */
+const BUILD='__BUILD__';let NEWB=null;
+setInterval(()=>{if(BUILD.startsWith('__'))return;fetch('build.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.b&&j.b!==BUILD)NEWB=j.b;}).catch(()=>{});},300000);
+setInterval(()=>{if(NEWB&&!open&&Date.now()-lastKey>120000){const u=new URL(location.href);u.searchParams.set('b',NEWB);location.replace(u.toString());}},20000);
 
 /* live guest data from INCORSO Daily (Supabase rpc tv_guest, needs the room PIN saved in the TV app) */
 const SB='https://eozsahfghxrdkkqpixxo.supabase.co',SK='sb_publishable_V_Cxtm5wj7UGOO1p3vEZgQ_MoYOQEYu';

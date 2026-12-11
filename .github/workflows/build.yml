@@ -37,6 +37,7 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk _site/incorso-tv.apk
           VN=$(grep -oP "versionName '\K[^']+" app/build.gradle); VC=$(grep -oP 'versionCode \K[0-9]+' app/build.gradle)
           echo "{\"version\":\"$VN\",\"code\":$VC}" > _site/version.json; cat _site/version.json
+          B=${GITHUB_SHA::10}; sed -i "s/__BUILD__/$B/" _site/index.html; echo "{\"b\":\"$B\"}" > _site/build.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
