@@ -185,19 +185,28 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void liveTv() {
             h.post(() -> {
-                try {
-                    open(new Intent(Intent.ACTION_VIEW, Uri.parse("content://android.media.tv/channel")));
-                    return;
-                } catch (Exception ignored) { }
-                String[] pkgs = {"com.tcl.tv", "com.google.android.tv", "com.tcl.esticker", "com.mediatek.wwtv.tvcenter", "com.droidlogic.tvinput"};
                 PackageManager pm = getPackageManager();
+                String saved = getSharedPreferences("tv", MODE_PRIVATE).getString("livetv", "");
+                String[] pkgs = {saved, "com.tcl.tv", "com.tcl.tvinput", "com.mediatek.wwtv.tvcenter",
+                        "com.google.android.tv", "com.droidlogic.tvinput"};
                 for (String p : pkgs) {
+                    if (p == null || p.isEmpty()) continue;
                     Intent i = pm.getLeanbackLaunchIntentForPackage(p);
                     if (i == null) i = pm.getLaunchIntentForPackage(p);
                     if (i != null) { open(i); return; }
                 }
-                Toast.makeText(MainActivity.this, "Live TV is not available on this device", Toast.LENGTH_LONG).show();
+                web.evaluateJavascript("window.tvNoLive&&tvNoLive()", null);
             });
+        }
+
+        @JavascriptInterface
+        public void setLiveTv(String pkg) {
+            getSharedPreferences("tv", MODE_PRIVATE).edit().putString("livetv", pkg).apply();
+        }
+
+        @JavascriptInterface
+        public String liveTvPkg() {
+            return getSharedPreferences("tv", MODE_PRIVATE).getString("livetv", "");
         }
 
         @JavascriptInterface
@@ -220,6 +229,6 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "0.5"; }
+        public String version() { return "0.6"; }
     }
 }

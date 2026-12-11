@@ -113,6 +113,33 @@ html,body{margin:0;width:100%!important;height:100%!important;overflow:hidden;ba
 .a.has-img{background:#111!important}
 .a img{object-fit:contain;border-radius:24px}
 .a.f{box-shadow:0 0 0 6px #C4A46E}
+
+/* v0.6: 16:9 app tiles in a scrolling row, box layout in Stay info / Local guide */
+.tiles{top:660px}
+.apps{left:110px;right:auto;width:1810px;bottom:46px;display:block;height:170px;overflow:visible}
+.track{display:flex;gap:18px;transition:transform .25s ease}
+.a,.a.tv{flex:0 0 288px;height:162px;border-radius:20px}
+.a img{object-fit:cover;border-radius:20px}
+.a.has-img{background:#111!important}
+.boxes{display:grid;gap:18px;margin-top:26px}
+.b3{grid-template-columns:repeat(3,1fr)}
+.b4{grid-template-columns:repeat(4,1fr)}
+.bx{background:#F7F2E9;border:1.5px solid #ECE3D3;border-radius:20px;padding:22px 24px}
+.bx .bi{font-size:34px;line-height:1}
+.bx .bl{font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#A07D45;margin-top:12px}
+.bx .bv{font-size:30px;font-weight:600;margin-top:6px;line-height:1.2}
+.bx .bs{font-size:18px;font-weight:500;color:#7A7F86;margin-top:8px;line-height:1.35}
+.card.wide{width:1300px}
+.card.wide .boxes{margin-top:30px}
+.card.gd2{width:1700px;height:auto;top:150px}
+.card.gd2 .qr{width:400px}
+.card.gd2 .txt{padding:44px 48px}
+.bx.gb{padding:18px 20px}
+.bx.gb .gtop{display:flex;justify-content:space-between;align-items:center}
+.bx.gb .gd{font-size:20px;font-weight:700;color:#A07D45}
+.bx.gb .bv{font-size:24px;margin-top:10px}
+.bx.gb .bs{font-size:16px;margin-top:4px}
+.photo.r201,.photo.r202{background-position:center 42%}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
@@ -149,14 +176,15 @@ try{if(B)installed=JSON.parse(B.apps());}catch(e){installed=[];}
 const findApp=pk=>installed.find(a=>pk.includes(a.pkg))||null;
 const findByLabel=l=>installed.find(a=>a.label.toUpperCase().replace(/\s/g,'')===l.toUpperCase().replace(/\s/g,''))||null;
 APPS.forEach(a=>{a.inst=a[3].length?(findApp(a[3])||findByLabel(a[1])):null;});
+const bx=(i,l,v,s)=>`<div class="bx"><span class="bi">${i}</span><div class="bl">${l}</div><div class="bv">${v}</div><div class="bs">${s}</div></div>`;
 const r2=(l,v,sm)=>`<div class="r2"><div class="l">${l}</div><div class="v">${v}<small>${sm}</small></div></div>`;
 const r=(l,v)=>`<div class="r"><div class="l">${l}</div><div class="v">${v}</div></div>`;
 function cards(){return{
  wifi:[T.tabs[0],T.wifiT,T.wifiL,r(T.nw,'INCORSO')+r(T.pw,'stayincorso24'),'qr-wifi.svg',T.wifiQ],
- stay:[T.tabs[1],T.stayT,from&&to?`${up(T.rm)} ${room} · ${dd(from)} → ${dd(to)}`:`${up(T.rm)} ${room}`,'<div class="rows2">'+r2(T.ci,T.ciV,T.ciS)+r2(T.co,T.coV,T.coS)+r2(T.pk,T.pkV,T.pkS)+'</div>','',''],
+ stay:[T.tabs[1],T.stayT,from&&to?`${up(T.rm)} ${room} · ${dd(from)} → ${dd(to)}`:`${up(T.rm)} ${room}`,'<div class="boxes b3">'+bx('🕑',T.ci,T.ciV,T.ciS)+bx('🔑',T.co,T.coV,T.coS)+bx('🅿️',T.pk,T.pkV,T.pkS)+'</div>','',''],
  taxi:[T.tabs[2],T.trT,T.trL,r(T.ride,T.price)+r(T.pax,T.paxV)+r(T.hrs,T.hrsV)+r(T.book,'transfer.incorso.gr')+`<div class="oth"><div>${T.oth}</div><div class="ov2">${T.othV}</div></div><div class="alt">${T.alt}</div>`,'qr-taxi.svg',T.trQ],
- guide:[T.tabs[3],T.lgT,T.lgL,'<div class="rows2 gl">'+T.G.map(g=>`<div class="g"><span class="gi">${g[0]}</span><div class="gt"><b>${g[1]}</b><small>${g[2]}</small></div><span class="gd">${g[3]}</span></div>`).join('')+'</div>','qr-guide.svg',T.lgQ]};}
-const ROOMS=['101','102','201','202','301'];const SETX=[['settings','⚙ '+(lang==='el'?'Ρυθμίσεις':'Settings')],['access',(lang==='el'?'Προσβασιμότητα':'Accessibility')]];let ri=Math.max(0,ROOMS.indexOf(room)),seq=[];
+ guide:[T.tabs[3],T.lgT,T.lgL,'<div class="boxes b4">'+T.G.map(g=>`<div class="bx gb"><div class="gtop"><span class="bi">${g[0]}</span><span class="gd">${g[3]}</span></div><div class="bv">${g[1]}</div><div class="bs">${g[2]}</div></div>`).join('')+'</div>','qr-guide.svg',T.lgQ]};}
+const ROOMS=['101','102','201','202','301'];const SETX=[['livetv','📺 '+(lang==='el'?'Εφαρμογή Live TV':'Live TV app')],['settings','⚙ '+(lang==='el'?'Ρυθμίσεις':'Settings')],['access',(lang==='el'?'Προσβασιμότητα':'Accessibility')]];let ri=Math.max(0,ROOMS.indexOf(room)),seq=[],pick=false;
 function render(){
  const now=now0?new Date(now0):new Date();
  const time=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
@@ -165,15 +193,16 @@ function render(){
  if(open==='room'){card=`<div class="card all"><div class="txt"><div class="k">SETUP</div><h2>${lang==='el'?'Δωμάτιο αυτής της τηλεόρασης':'Room of this TV'}</h2><div class="grid">${ROOMS.map((x,i)=>`<div class="gapp${i===ri?' f':''}" style="font-size:40px">${x}</div>`).join('')}${SETX.map((x,j)=>`<div class="gapp${ROOMS.length+j===ri?' f':''}" style="font-size:24px">${x[1]}</div>`).join('')}</div></div></div><div class="back">OK = ${lang==='el'?'αποθήκευση':'save'} · ← ${lang==='el'?'ακύρωση':'cancel'}</div>`;}
  else if(open==='all'){
   const list=installed;
-  card=`<div class="card all"><div class="txt"><div class="k">${up(T.all)}</div>${list.length?`<div class="grid">${list.map((a,i)=>`<div class="gapp${i===gi?' f':''}">${a.img?`<img src="${a.img}">`:''}${a.img?'':a.label}</div>`).join('')}</div>`:`<div class="empty">${lang==='el'?'Οι εφαρμογές εμφανίζονται μόνο στην τηλεόραση.':'Apps are shown on the TV only.'}</div>`}</div></div><div class="back">${T.back}</div>`;
+  card=`<div class="card all"><div class="txt"><div class="k">${pick?(lang==='el'?'ΕΠΙΛΕΞΤΕ ΤΗΝ ΕΦΑΡΜΟΓΗ LIVE TV':'CHOOSE THE LIVE TV APP'):up(T.all)}</div>${list.length?`<div class="grid">${list.map((a,i)=>`<div class="gapp${i===gi?' f':''}">${a.img?`<img src="${a.img}">`:''}${a.img?'':a.label}</div>`).join('')}</div>`:`<div class="empty">${lang==='el'?'Οι εφαρμογές εμφανίζονται μόνο στην τηλεόραση.':'Apps are shown on the TV only.'}</div>`}</div></div><div class="back">${T.back}</div>`;
  }else if(open&&C[open]){const c=C[open];
-  card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back">${T.back}</div>`;}
+  card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')||c[3].startsWith('<div class="boxes')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back">${T.back}</div>`;}
  const tiles=`<div class="tiles">${ids.map((id,i)=>`<div class="tile${focus===id?' f':''}">${IC[id]}<b>${T.tabs[i]}</b><small>${T.tsub[i]}</small></div>`).join('')}</div>`;
  const heroTop=name?`<div class="wel">${up(T.wel)}</div><div class="name">${name}</div><div class="room2">${up(T.room)} ${room}</div>${from&&to?`<div class="dates">${dl(from)} → ${dl(to)}</div>`:''}`:`<div class="wel">${up(T.wel)}</div><img class="genlogo" src="logo-white.png" alt="INCORSO"><div class="room2">${up(T.room)} ${room}</div>`;
  const hero=open?'':`<div class="hero">${heroTop}</div>`+tiles;
- const apps=`<div class="apps">${APPS.map(a=>{const img=a.inst&&a.inst.img;const k=a[0];const cls='a'+(k==='tv'?' tv':'')+(a[2]?' br':'')+(img?' has-img':'')+(focus===k?' f':'');return `<div class="${cls}" style="${a[2]&&!img?'background:'+a[2]:''}">${img?`<img src="${img}">`:''}${k==='tv'?'📺 '+a[1]+'<small>'+T.tvs+'</small>':a[1]}</div>`}).join('')}</div>`;
+ const fi=appKeys.indexOf(focus);const off=fi<0?0:Math.max(0,(fi+1)*306-18-1700);
+ const apps=`<div class="apps"><div class="track" style="transform:translateX(-${off}px)">${APPS.map(a=>{const img=a.inst&&a.inst.img;const k=a[0];const cls='a'+(k==='tv'?' tv':'')+(a[2]?' br':'')+(img?' has-img':'')+(focus===k?' f':'');return `<div class="${cls}" style="${a[2]&&!img?'background:'+a[2]:''}">${img?`<img src="${img}">`:''}${k==='tv'?'📺 '+a[1]+'<small>'+T.tvs+'</small>':a[1]}</div>`}).join('')}</div></div>`;
  document.body.className=open?'open':'';
- document.getElementById('app').innerHTML=`<div class="photo" style="background-image:url(bg-${room}.webp)"></div><div class="top"><img class="logo" src="logo-white.png"><div class="clock">${time}<small>${day}</small></div></div>${hero}${card}${apps}`;
+ document.getElementById('app').innerHTML=`<div class="photo r${room}" style="background-image:url(bg-${room}.webp)"></div><div class="top"><img class="logo" src="logo-white.png"><div class="clock">${time}<small>${day}</small></div></div>${hero}${card}${apps}`;
 }
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2500);}
 const appKeys=APPS.map(a=>a[0]);
@@ -185,10 +214,11 @@ function activate(k){
  if(B&&a.inst)B.launch(a.inst.pkg);else toast(lang==='el'?a[1]+': η εφαρμογή δεν είναι εγκατεστημένη':a[1]+' is not installed');
 }
 function back(){if(open){open=null;render();return true;}return false;}
-window.tvBack=()=>{back();};
+window.tvBack=()=>{pick=false;back();};
+window.tvNoLive=()=>toast(lang==='el'?'Ορίστε την εφαρμογή Live TV: ↑↑↑↓↓↓ → Εφαρμογή Live TV':'Set the Live TV app: ↑↑↑↓↓↓ → Live TV app');
 document.addEventListener('keydown',e=>{
  const k=e.key,c=e.keyCode;
- if(open==='room'){const NR=ROOMS.length+SETX.length;if(k==='ArrowRight'||c===39)ri=Math.min(NR-1,ri+1);else if(k==='ArrowLeft'||c===37)ri=Math.max(0,ri-1);else if(k==='ArrowDown'||c===40)ri=Math.min(NR-1,ri+5);else if(k==='ArrowUp'||c===38)ri=Math.max(0,ri-5);else if(k==='Enter'||c===13||c===23){if(ri>=ROOMS.length){const sx=SETX[ri-ROOMS.length][0];if(B&&B.openSettings)B.openSettings(sx);open=null;}else if(B)B.setRoom(ROOMS[ri]);else{location.search='?room='+ROOMS[ri];}}else if(k==='Escape'||k==='Backspace'||c===27||c===8){open=null;}else return;e.preventDefault();render();return;}
+ if(open==='room'){const NR=ROOMS.length+SETX.length;if(k==='ArrowRight'||c===39)ri=Math.min(NR-1,ri+1);else if(k==='ArrowLeft'||c===37)ri=Math.max(0,ri-1);else if(k==='ArrowDown'||c===40)ri=Math.min(NR-1,ri+5);else if(k==='ArrowUp'||c===38)ri=Math.max(0,ri-5);else if(k==='Enter'||c===13||c===23){if(ri>=ROOMS.length){const sx=SETX[ri-ROOMS.length][0];if(sx==='livetv'){open='all';pick=true;gi=0;}else{if(B&&B.openSettings)B.openSettings(sx);open=null;}}else if(B)B.setRoom(ROOMS[ri]);else{location.search='?room='+ROOMS[ri];}}else if(k==='Escape'||k==='Backspace'||c===27||c===8){open=null;}else return;e.preventDefault();render();return;}
  if(!open){seq.push(c);seq=seq.slice(-6);if(seq.join()==='38,38,38,40,40,40'){open='room';seq=[];render();e.preventDefault();return;}}
  if(open==='all'&&installed.length){
   const n=installed.length;
@@ -196,8 +226,8 @@ document.addEventListener('keydown',e=>{
   else if(k==='ArrowLeft'||c===37)gi=Math.max(0,gi-1);
   else if(k==='ArrowDown'||c===40)gi=Math.min(n-1,gi+5);
   else if(k==='ArrowUp'||c===38)gi=Math.max(0,gi-5);
-  else if(k==='Enter'||c===13||c===23){if(B)B.launch(installed[gi].pkg);}
-  else if(k==='Escape'||k==='Backspace'||c===27||c===8){back();}
+  else if(k==='Enter'||c===13||c===23){if(pick){if(B&&B.setLiveTv)B.setLiveTv(installed[gi].pkg);pick=false;open=null;toast((lang==='el'?'Live TV: ':'Live TV: ')+installed[gi].label);}else if(B)B.launch(installed[gi].pkg);}
+  else if(k==='Escape'||k==='Backspace'||c===27||c===8){pick=false;back();}
   else return;
   e.preventDefault();render();return;}
  if(k==='Escape'||k==='Backspace'||c===27||c===8){back();e.preventDefault();return;}
