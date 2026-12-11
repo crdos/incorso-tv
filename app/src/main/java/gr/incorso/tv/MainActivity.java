@@ -316,6 +316,16 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void openSettings(String which) {
             h.post(() -> {
+                if ("access".equals(which)) {
+                    PackageManager pm = getPackageManager();
+                    // Android 11+: straight to the INCORSO TV switch
+                    if (android.os.Build.VERSION.SDK_INT >= 30) {
+                        Intent d = new Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS");
+                        d.putExtra(Intent.EXTRA_COMPONENT_NAME, new android.content.ComponentName(MainActivity.this, HomeService.class).flattenToString());
+                        if (d.resolveActivity(pm) != null) { try { open(d); return; } catch (Exception ignored) { } }
+                    }
+                    Toast.makeText(MainActivity.this, "Accessibility → INCORSO TV → On", Toast.LENGTH_LONG).show();
+                }
                 String a = "access".equals(which) ? android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS
                         : android.provider.Settings.ACTION_SETTINGS;
                 try { open(new Intent(a)); }
@@ -329,6 +339,14 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "1.1"; }
+        public boolean accessOn() {
+            try {
+                String s = android.provider.Settings.Secure.getString(getContentResolver(), android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+                return s != null && s.contains(getPackageName() + "/");
+            } catch (Exception e) { return false; }
+        }
+
+        @JavascriptInterface
+        public String version() { return "1.2"; }
     }
 }

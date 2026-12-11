@@ -303,8 +303,8 @@ function cards(){return{
  guide:[T.tabs[3],T.lgT,T.lgL,'<div class="boxes b4">'+T.G.map(g=>`<div class="bx gb"><div class="gtop"><span class="bi">${g[0]}</span><span class="gd">${g[3]}</span></div><div class="bv">${g[1]}</div><div class="bs">${String(g[2]).split(' · ').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' · ')}</div></div>`).join('')+'</div>','qr-guide.svg',T.lgQ],
  book:[T.tabs[4],T.bkT,T.bkL,r(T.bkR,T.bkRV)+r(T.bkW,'www.incorso.gr'),'qr-book.svg',T.bkQ]};}
 const ROOMS=['101','102','201','202','301'];let LATEST=null;const instV=()=>{try{return B&&B.version?B.version():''}catch(e){return ''}};const newer=()=>LATEST&&instV()&&LATEST.code>Math.round(parseFloat(instV())*10);
-const SETX0=[['livetv','📺 '+(lang==='el'?'Εφαρμογή Live TV':'Live TV app')],['settings','⚙ '+(lang==='el'?'Ρυθμίσεις':'Settings')],['access',(lang==='el'?'Προσβασιμότητα':'Accessibility')]];
-let SETX=SETX0.slice();function setx(){SETX=SETX0.slice();if(newer())SETX.unshift(['update','⬆ '+(lang==='el'?'Ενημέρωση ':'Update ')+LATEST.version]);}
+let SETX0=[];const mkx=()=>SETX0=[['livetv','📺 '+(lang==='el'?'Εφαρμογή Live TV':'Live TV app')],['settings','⚙ '+(lang==='el'?'Ρυθμίσεις':'Settings')],['access',(lang==='el'?'Προσβασιμότητα':'Accessibility')+(()=>{try{return B&&B.accessOn?(B.accessOn()?' ✓':' · Off'):''}catch(e){return ''}})()]];
+mkx();let SETX=SETX0.slice();function setx(){mkx();SETX=SETX0.slice();if(newer())SETX.unshift(['update','⬆ '+(lang==='el'?'Ενημέρωση ':'Update ')+LATEST.version]);}
 fetch('version.json?'+Date.now()).then(r=>r.json()).then(j=>{LATEST=j;setx();}).catch(()=>{});let ri=Math.max(0,ROOMS.indexOf(room)),seq=[],pick=false,pinRoom=room,pin='',pk=0;const PK=['1','2','3','4','5','6','7','8','9','⌫','0','OK'];
 
 function times(){
@@ -387,7 +387,7 @@ document.addEventListener('keydown',e=>{
  const k=e.key,c=e.keyCode;
  if(open==='pin'){if(k==='ArrowRight'||c===39)pk=Math.min(11,pk+1);else if(k==='ArrowLeft'||c===37)pk=Math.max(0,pk-1);else if(k==='ArrowDown'||c===40)pk=Math.min(11,pk+3);else if(k==='ArrowUp'||c===38)pk=Math.max(0,pk-3);else if(/^[0-9]$/.test(k)){if(pin.length<6)pin+=k;}else if(k==='Enter'||c===13||c===23){const d=PK[pk];if(d==='⌫')pin=pin.slice(0,-1);else if(d==='OK'){if(pin.length===6){if(B&&B.setKey){B.setKey(pin);B.setRoom(pinRoom);}else location.search='?room='+pinRoom;open=null;}}else if(pin.length<6)pin+=d;}else if(k==='Escape'||k==='Backspace'||c===27||c===8){open='room';}else return;e.preventDefault();render();return;}
  if(open==='room'){const NR=ROOMS.length+SETX.length;if(k==='ArrowRight'||c===39)ri=Math.min(NR-1,ri+1);else if(k==='ArrowLeft'||c===37)ri=Math.max(0,ri-1);else if(k==='ArrowDown'||c===40)ri=Math.min(NR-1,ri+5);else if(k==='ArrowUp'||c===38)ri=Math.max(0,ri-5);else if(k==='Enter'||c===13||c===23){if(ri>=ROOMS.length){const sx=SETX[ri-ROOMS.length][0];if(sx==='update'){if(B&&B.update){B.update(location.origin+location.pathname.replace(/index\.html$/,'')+'incorso-tv.apk');toast(lang==='el'?'Κατέβασμα ενημέρωσης…':'Downloading update…');}open=null;}else if(sx==='livetv'){open='all';pick=true;gi=0;}else{if(B&&B.openSettings)B.openSettings(sx);open=null;}}else{pinRoom=ROOMS[ri];pin='';pk=0;open='pin';}}else if(k==='Escape'||k==='Backspace'||c===27||c===8){open=null;}else return;e.preventDefault();render();return;}
- if(!open){seq.push(c);seq=seq.slice(-6);if(seq.join()==='38,38,38,40,40,40'){open='room';seq=[];render();e.preventDefault();return;}}
+ if(!open){seq.push(c);seq=seq.slice(-6);if(seq.join()==='38,38,38,40,40,40'){setx();open='room';seq=[];render();e.preventDefault();return;}}
  if(open==='all'&&plist().length){
   const PL=plist(),n=PL.length;
   if(k==='ArrowRight'||c===39)gi=Math.min(n-1,gi+1);
