@@ -184,13 +184,14 @@ function cards(){return{
  stay:[T.tabs[1],T.stayT,from&&to?`${up(T.rm)} ${room} · ${dd(from)} → ${dd(to)}`:`${up(T.rm)} ${room}`,'<div class="boxes b3">'+bx('🕑',T.ci,T.ciV,T.ciS)+bx('🔑',T.co,T.coV,T.coS)+bx('🅿️',T.pk,T.pkV,T.pkS)+'</div>','',''],
  taxi:[T.tabs[2],T.trT,T.trL,r(T.ride,T.price)+r(T.pax,T.paxV)+r(T.hrs,T.hrsV)+r(T.book,'transfer.incorso.gr')+`<div class="oth"><div>${T.oth}</div><div class="ov2">${T.othV}</div></div><div class="alt">${T.alt}</div>`,'qr-taxi.svg',T.trQ],
  guide:[T.tabs[3],T.lgT,T.lgL,'<div class="boxes b4">'+T.G.map(g=>`<div class="bx gb"><div class="gtop"><span class="bi">${g[0]}</span><span class="gd">${g[3]}</span></div><div class="bv">${g[1]}</div><div class="bs">${g[2]}</div></div>`).join('')+'</div>','qr-guide.svg',T.lgQ]};}
-const ROOMS=['101','102','201','202','301'];const SETX=[['livetv','📺 '+(lang==='el'?'Εφαρμογή Live TV':'Live TV app')],['settings','⚙ '+(lang==='el'?'Ρυθμίσεις':'Settings')],['access',(lang==='el'?'Προσβασιμότητα':'Accessibility')]];let ri=Math.max(0,ROOMS.indexOf(room)),seq=[],pick=false;
+const ROOMS=['101','102','201','202','301'];const SETX=[['livetv','📺 '+(lang==='el'?'Εφαρμογή Live TV':'Live TV app')],['settings','⚙ '+(lang==='el'?'Ρυθμίσεις':'Settings')],['access',(lang==='el'?'Προσβασιμότητα':'Accessibility')]];let ri=Math.max(0,ROOMS.indexOf(room)),seq=[],pick=false,pinRoom=room,pin='',pk=0;const PK=['1','2','3','4','5','6','7','8','9','⌫','0','OK'];
 function render(){
  const now=now0?new Date(now0):new Date();
  const time=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
  const day=up(now.toLocaleDateString(T.loc,{weekday:'long',day:'numeric',month:'long'}).replace(',',''));
  const C=cards();let card='';
- if(open==='room'){card=`<div class="card all"><div class="txt"><div class="k">SETUP</div><h2>${lang==='el'?'Δωμάτιο αυτής της τηλεόρασης':'Room of this TV'}</h2><div class="grid">${ROOMS.map((x,i)=>`<div class="gapp${i===ri?' f':''}" style="font-size:40px">${x}</div>`).join('')}${SETX.map((x,j)=>`<div class="gapp${ROOMS.length+j===ri?' f':''}" style="font-size:24px">${x[1]}</div>`).join('')}</div></div></div><div class="back">OK = ${lang==='el'?'αποθήκευση':'save'} · ← ${lang==='el'?'ακύρωση':'cancel'}</div>`;}
+ if(open==='pin'){card=`<div class="card all" style="width:900px;left:510px;transform:none"><div class="txt"><div class="k">SETUP · ${up(T.room)} ${pinRoom}</div><h2>PIN</h2><div style="font-size:56px;font-weight:600;letter-spacing:.4em;margin:16px 0 6px;min-height:70px">${pin.replace(/./g,'●')||'&nbsp;'}</div><div class="grid" style="grid-template-columns:repeat(3,1fr)">${PK.map((d,i)=>`<div class="gapp${i===pk?' f':''}" style="font-size:40px;height:110px">${d}</div>`).join('')}</div></div></div>`;}
+ else if(open==='room'){card=`<div class="card all"><div class="txt"><div class="k">SETUP</div><h2>${lang==='el'?'Δωμάτιο αυτής της τηλεόρασης':'Room of this TV'}</h2><div class="grid">${ROOMS.map((x,i)=>`<div class="gapp${i===ri?' f':''}" style="font-size:40px">${x}</div>`).join('')}${SETX.map((x,j)=>`<div class="gapp${ROOMS.length+j===ri?' f':''}" style="font-size:24px">${x[1]}</div>`).join('')}</div></div></div><div class="back">OK = ${lang==='el'?'αποθήκευση':'save'} · ← ${lang==='el'?'ακύρωση':'cancel'}</div>`;}
  else if(open==='all'){
   const list=installed;
   card=`<div class="card all"><div class="txt"><div class="k">${pick?(lang==='el'?'ΕΠΙΛΕΞΤΕ ΤΗΝ ΕΦΑΡΜΟΓΗ LIVE TV':'CHOOSE THE LIVE TV APP'):up(T.all)}</div>${list.length?`<div class="grid">${list.map((a,i)=>`<div class="gapp${i===gi?' f':''}">${a.img?`<img src="${a.img}">`:''}${a.img?'':a.label}</div>`).join('')}</div>`:`<div class="empty">${lang==='el'?'Οι εφαρμογές εμφανίζονται μόνο στην τηλεόραση.':'Apps are shown on the TV only.'}</div>`}</div></div><div class="back">${T.back}</div>`;
@@ -218,7 +219,8 @@ window.tvBack=()=>{pick=false;back();};
 window.tvNoLive=()=>toast(lang==='el'?'Ορίστε την εφαρμογή Live TV: ↑↑↑↓↓↓ → Εφαρμογή Live TV':'Set the Live TV app: ↑↑↑↓↓↓ → Live TV app');
 document.addEventListener('keydown',e=>{
  const k=e.key,c=e.keyCode;
- if(open==='room'){const NR=ROOMS.length+SETX.length;if(k==='ArrowRight'||c===39)ri=Math.min(NR-1,ri+1);else if(k==='ArrowLeft'||c===37)ri=Math.max(0,ri-1);else if(k==='ArrowDown'||c===40)ri=Math.min(NR-1,ri+5);else if(k==='ArrowUp'||c===38)ri=Math.max(0,ri-5);else if(k==='Enter'||c===13||c===23){if(ri>=ROOMS.length){const sx=SETX[ri-ROOMS.length][0];if(sx==='livetv'){open='all';pick=true;gi=0;}else{if(B&&B.openSettings)B.openSettings(sx);open=null;}}else if(B)B.setRoom(ROOMS[ri]);else{location.search='?room='+ROOMS[ri];}}else if(k==='Escape'||k==='Backspace'||c===27||c===8){open=null;}else return;e.preventDefault();render();return;}
+ if(open==='pin'){if(k==='ArrowRight'||c===39)pk=Math.min(11,pk+1);else if(k==='ArrowLeft'||c===37)pk=Math.max(0,pk-1);else if(k==='ArrowDown'||c===40)pk=Math.min(11,pk+3);else if(k==='ArrowUp'||c===38)pk=Math.max(0,pk-3);else if(/^[0-9]$/.test(k)){if(pin.length<6)pin+=k;}else if(k==='Enter'||c===13||c===23){const d=PK[pk];if(d==='⌫')pin=pin.slice(0,-1);else if(d==='OK'){if(pin.length===6){if(B&&B.setKey){B.setKey(pin);B.setRoom(pinRoom);}else location.search='?room='+pinRoom;open=null;}}else if(pin.length<6)pin+=d;}else if(k==='Escape'||k==='Backspace'||c===27||c===8){open='room';}else return;e.preventDefault();render();return;}
+ if(open==='room'){const NR=ROOMS.length+SETX.length;if(k==='ArrowRight'||c===39)ri=Math.min(NR-1,ri+1);else if(k==='ArrowLeft'||c===37)ri=Math.max(0,ri-1);else if(k==='ArrowDown'||c===40)ri=Math.min(NR-1,ri+5);else if(k==='ArrowUp'||c===38)ri=Math.max(0,ri-5);else if(k==='Enter'||c===13||c===23){if(ri>=ROOMS.length){const sx=SETX[ri-ROOMS.length][0];if(sx==='livetv'){open='all';pick=true;gi=0;}else{if(B&&B.openSettings)B.openSettings(sx);open=null;}}else{pinRoom=ROOMS[ri];pin='';pk=0;open='pin';}}else if(k==='Escape'||k==='Backspace'||c===27||c===8){open=null;}else return;e.preventDefault();render();return;}
  if(!open){seq.push(c);seq=seq.slice(-6);if(seq.join()==='38,38,38,40,40,40'){open='room';seq=[];render();e.preventDefault();return;}}
  if(open==='all'&&installed.length){
   const n=installed.length;
@@ -245,4 +247,19 @@ document.addEventListener('keydown',e=>{
 function fit(){const W=document.documentElement.clientWidth||innerWidth,H=document.documentElement.clientHeight||innerHeight;if(!W||!H){setTimeout(fit,200);return;}const s=Math.min(W/1920,H/1080);const innerWidth_=W,innerHeight_=H;const st=document.getElementById('stage');st.style.transform=`translate(${(innerWidth_-1920*s)/2}px,${(innerHeight_-1080*s)/2}px) scale(${s})`;}
 addEventListener('resize',fit);addEventListener('load',fit);fit();render();setTimeout(fit,500);setTimeout(fit,2000);
 setInterval(()=>{if(!open)render();},30000);
+
+/* live guest data from INCORSO Daily (Supabase rpc tv_guest, needs the room PIN saved in the TV app) */
+const SB='https://eozsahfghxrdkkqpixxo.supabase.co',SK='sb_publishable_V_Cxtm5wj7UGOO1p3vEZgQ_MoYOQEYu';
+async function syncGuest(){
+ if(!B||!B.key)return;let p='';try{p=B.key();}catch(e){}if(!p)return;
+ try{const r=await fetch(SB+'/rest/v1/rpc/tv_guest',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({p_room:room,p_pin:p})});
+  const j=await r.json();if(!j||!j.ok){if(j&&j.ok===false)toast(lang==='el'?'Λάθος PIN δωματίου':'Wrong room PIN');return;}
+  const g=j.guest||{name:'',from:'',to:'',lang:'en'};
+  if((g.name||'')!==name||(g.from||'')!==from||(g.to||'')!==to||(g.lang||'en')!==lang){
+   if(open)return;const u=new URLSearchParams(location.search);
+   [['name',g.name],['from',g.from],['to',g.to],['lang',g.lang]].forEach(([kk,v])=>{if(v)u.set(kk,v);else u.delete(kk);});
+   location.replace(location.pathname+'?'+u.toString());}
+ }catch(e){}
+}
+syncGuest();setInterval(syncGuest,120000);
 </script></body></html>

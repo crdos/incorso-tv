@@ -219,6 +219,16 @@ public class MainActivity extends Activity {
         public String room() { return MainActivity.this.room(); }
 
         @JavascriptInterface
+        public void setKey(String k) {
+            getSharedPreferences("tv", MODE_PRIVATE).edit().putString("pin", k).apply();
+        }
+
+        @JavascriptInterface
+        public String key() {
+            return getSharedPreferences("tv", MODE_PRIVATE).getString("pin", "");
+        }
+
+        @JavascriptInterface
         public void openSettings(String which) {
             h.post(() -> {
                 String a = "access".equals(which) ? android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS
@@ -229,6 +239,6 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "0.6"; }
+        public String version() { return "0.7"; }
     }
 }
