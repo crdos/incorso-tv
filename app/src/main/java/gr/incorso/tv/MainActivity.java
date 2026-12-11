@@ -326,8 +326,19 @@ public class MainActivity extends Activity {
                     }
                     Toast.makeText(MainActivity.this, "Accessibility → INCORSO TV → On", Toast.LENGTH_LONG).show();
                 }
-                String a = "access".equals(which) ? android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS
-                        : android.provider.Settings.ACTION_SETTINGS;
+                PackageManager pm2 = getPackageManager();
+                java.util.List<Intent> tries = new java.util.ArrayList<>();
+                if ("access".equals(which)) {
+                    tries.add(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS));
+                    tries.add(new Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.accessibility.AccessibilityActivity"));
+                    tries.add(new Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.system.AccessibilityActivity"));
+                }
+                tries.add(new Intent(android.provider.Settings.ACTION_SETTINGS));
+                for (Intent t : tries) {
+                    if (t.resolveActivity(pm2) == null) continue;
+                    try { open(t); return; } catch (Exception ignored) { }
+                }
+                String a = android.provider.Settings.ACTION_SETTINGS;
                 try { open(new Intent(a)); }
                 catch (Exception e) { try { open(new Intent(android.provider.Settings.ACTION_SETTINGS)); } catch (Exception ignored) { } }
             });
@@ -347,6 +358,6 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "1.2"; }
+        public String version() { return "1.3"; }
     }
 }

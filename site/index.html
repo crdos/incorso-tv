@@ -285,7 +285,7 @@ const APPS=[['tv',T.tv,'',[]],['youtube','YouTube','#E62117',['com.google.androi
 const B=window.Incorso||null;let installed=[];
 try{if(B)installed=JSON.parse(B.apps());}catch(e){installed=[];}
 let sources=[];try{if(B&&B.inputs)sources=JSON.parse(B.inputs()).map(s=>({src:s.id,pass:!!s.pass,tuner:s.type===0,label:'📡 '+s.label}));}catch(e){sources=[];}
-const tuners=sources.filter(s=>s.tuner);
+const tuners=sources.filter(s=>s.tuner&&!/^com\.google\.android\.videos/.test(s.src)&&!/google play/i.test(s.label));
 // antenna only: the picker shows just the TV's tuner sources; with none found it falls back to all sources and apps
 const plist=()=>pick?(tuners.length?tuners:sources.concat(installed)):installed;
 // a new TV picks its antenna by itself, no setup needed
