@@ -176,6 +176,35 @@ body.dark .card{background:rgba(20,22,25,.80);-webkit-backdrop-filter:blur(16px)
 body.dark .card .qr{background:rgba(255,255,255,.05)}
 body.dark .bx,body.dark .card .oth{background:rgba(255,255,255,.06)!important}
 body.dark .gapp{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(196,164,110,.35)}
+
+/* ===== Apple TV style ===== */
+body.dark{background:#000}
+body.dark .photo::after{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.18) 26%,rgba(0,0,0,.1) 46%,rgba(0,0,0,.5) 70%,rgba(0,0,0,.82) 100%),linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.3) 100%)}
+body.dark.open .photo::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.45) 60%,rgba(0,0,0,.8))}
+body.dark .tile{background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:none;border-radius:28px;box-shadow:0 12px 34px rgba(0,0,0,.28);transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+body.dark .tile b{color:#fff}
+body.dark .tile small{color:rgba(255,255,255,.66)}
+body.dark .tile svg{color:#fff}
+body.dark .tile.f{background:#fff;transform:scale(1.07);box-shadow:0 26px 56px rgba(0,0,0,.5)}
+body.dark .tile.f b{color:#1d1d1f}
+body.dark .tile.f small{color:#6e6e73}
+body.dark .tile.f svg{color:#A07D45}
+body.dark .a{box-shadow:0 12px 28px rgba(0,0,0,.4);transition:transform .2s ease,box-shadow .2s ease}
+body.dark .a.f{transform:scale(1.1);box-shadow:0 28px 56px rgba(0,0,0,.6);z-index:2;position:relative}
+body.dark .card{background:rgba(30,30,34,.58);-webkit-backdrop-filter:blur(44px) saturate(180%);backdrop-filter:blur(44px) saturate(180%);border:1px solid rgba(255,255,255,.14);border-radius:38px;box-shadow:0 40px 110px rgba(0,0,0,.55)}
+body.dark .card .k{color:#D9BC88}
+body.dark .card .lead,body.dark .card .alt{color:rgba(255,255,255,.66)}
+body.dark .card .r,body.dark .card .r2{border-top-color:rgba(255,255,255,.12)}
+body.dark .card .r .l{color:rgba(255,255,255,.55)}
+body.dark .card .qr{background:rgba(255,255,255,.05);border-left:1px solid rgba(255,255,255,.1)}
+body.dark .card .qr p{color:rgba(255,255,255,.6)}
+body.dark .card .qr img{border-radius:22px}
+body.dark .bx,body.dark .card .oth{background:rgba(255,255,255,.08)!important;border:none!important;border-radius:22px}
+body.dark .bx .bl,body.dark .bx.gb .gd{color:#D9BC88}
+body.dark .gapp{background:rgba(255,255,255,.1);border:none;color:#fff;transition:transform .18s ease}
+body.dark .gapp.f{background:#fff;color:#1d1d1f;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:scale(1.05)}
+body.dark .hero .gpick{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.22);color:#fff}
+body.dark .back{color:rgba(255,255,255,.6)}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
