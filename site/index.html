@@ -240,10 +240,18 @@ body.dark .back{color:rgba(255,255,255,.6)}
 .back .dots i{display:inline-block;width:10px;height:10px;border-radius:5px;margin:0 6px;background:rgba(255,255,255,.3);transition:all .2s}
 .back .dots i.on{width:30px;background:#fff}
 .k .ver{float:right;letter-spacing:.08em;font-size:20px;color:rgba(255,255,255,.7);text-transform:none}
+
+.gnote{position:absolute;right:0;top:140px;width:360px;padding:24px 28px 20px;border-radius:26px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 44px rgba(0,0,0,.3);color:#fff;text-align:left}
+.gnote .nk{font-size:14px;font-weight:600;letter-spacing:.22em;color:#E3C893}
+.gnote p{margin:12px 0 10px;font-size:24px;font-style:italic;font-weight:400;line-height:1.4}
+.gnote .ns{font-size:19px;font-style:italic;color:#E3C893;text-align:right}
+.gnote.ns-b{background:#FAF6EE;color:#2a2a2c;border:none;border-radius:6px;transform:rotate(-2deg);box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.gnote.ns-b::before{content:'';position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(227,200,147,.75);transform:rotate(3deg)}
+.gnote.ns-b .nk,.gnote.ns-b .ns{color:#A07D45}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
-const lang=(q.get('lang')||'en')==='el'?'el':'en',room=q.get('room')||'202',name=q.get('name')||'',from=q.get('from')||'',to=q.get('to')||'',gci=q.get('ci')||'',gco=q.get('co')||'',gpk=q.get('pk')||'';
+const lang=(q.get('lang')||'en')==='el'?'el':'en',room=q.get('room')||'202',name=q.get('name')||'',from=q.get('from')||'',to=q.get('to')||'',gci=q.get('ci')||'',gco=q.get('co')||'',gpk=q.get('pk')||'',gnote=q.get('note')||'',gns=q.get('ns')||'a';
 let focus=q.get('focus')||'tv',open=q.get('open')||null,gi=0;
 const T={
  en:{wel:'Welcome',room:'Room',tabs:['Wi-Fi','Stay info','Transfers','Local guide','Book online'],tsub:['Scan to connect','Check-in · Check-out','Airport & Ports Taxi','Around you','Your next stay'],pkL:'YOUR RIDE',bkT:'Book your next stay',bkL:'Coming back? Book directly with INCORSO.',bkR:'Online booking',bkRV:'Live availability for all rooms',bkW:'Website',bkQ:'Scan to book<span>your next stay at INCORSO</span>',
@@ -274,6 +282,8 @@ const TI=['wifi','stay','taxi','guide','book'],ids=['stay','book','wifi','taxi',
 const APPS=[['tv',T.tv,'',[]],['youtube','YouTube','#E62117',['com.google.android.youtube.tv','com.google.android.youtube.googletv','com.google.android.youtube']],['netflix','Netflix','#141414',['com.netflix.ninja','com.netflix.mediaclient']],['prime','Prime Video','#1F2B3A',['com.amazon.amazonvideo.livingroom','com.amazon.avod.thirdpartyclient']],['spotify','Spotify','#1DB954',['com.spotify.tv.android','com.spotify.music']],['ertflix','ERTFLIX','#0A2A5C',['gr.ert.ertflix','gr.ert.ertflix.tv','com.ertflix']],['all',T.all,'',[]]];
 const B=window.Incorso||null;let installed=[];
 try{if(B)installed=JSON.parse(B.apps());}catch(e){installed=[];}
+let sources=[];try{if(B&&B.inputs)sources=JSON.parse(B.inputs()).map(s=>({src:s.id,pass:!!s.pass,label:'📡 '+s.label}));}catch(e){sources=[];}
+const plist=()=>pick?sources.concat(installed):installed;
 const findApp=pk=>installed.find(a=>pk.includes(a.pkg))||null;
 const findByLabel=l=>installed.find(a=>a.label.toUpperCase().replace(/\s/g,'')===l.toUpperCase().replace(/\s/g,''))||null;
 APPS.forEach(a=>{a.inst=a[3].length?(findApp(a[3])||findByLabel(a[1])):null;});
@@ -342,8 +352,8 @@ function render(){
  else if(open==='pin'){card=`<div class="card all" style="width:900px;left:510px;transform:none"><div class="txt"><div class="k">SETUP · ${up(T.room)} ${pinRoom}</div><h2>PIN</h2><div style="font-size:56px;font-weight:600;letter-spacing:.4em;margin:16px 0 6px;min-height:70px">${pin.replace(/./g,'●')||'&nbsp;'}</div><div class="grid" style="grid-template-columns:repeat(3,1fr)">${PK.map((d,i)=>`<div class="gapp${i===pk?' f':''}" style="font-size:40px;height:110px">${d}</div>`).join('')}</div></div></div>`;}
  else if(open==='room'){card=`<div class="card all"><div class="txt"><div class="k">SETUP<span class="ver">${lang==='el'?'Έκδοση εφαρμογής':'App version'} ${(()=>{try{return B&&B.version?B.version():'—'}catch(e){return '—'}})()}${LATEST&&newer()?` · ${lang==='el'?'νέα':'new'} ${LATEST.version}`:''}</span></div><h2>${lang==='el'?'Δωμάτιο αυτής της τηλεόρασης':'Room of this TV'}</h2><div class="grid">${ROOMS.map((x,i)=>`<div class="gapp${i===ri?' f':''}" style="font-size:40px">${x}</div>`).join('')}${SETX.map((x,j)=>`<div class="gapp${ROOMS.length+j===ri?' f':''}" style="font-size:24px">${x[1]}</div>`).join('')}</div></div></div><div class="back">OK = ${lang==='el'?'αποθήκευση':'save'} · ← ${lang==='el'?'ακύρωση':'cancel'}</div>`;}
  else if(open==='all'){
-  const list=installed;
-  card=`<div class="card all"><div class="txt"><div class="k">${pick?(lang==='el'?'ΕΠΙΛΕΞΤΕ ΤΗΝ ΕΦΑΡΜΟΓΗ LIVE TV':'CHOOSE THE LIVE TV APP'):up(T.all)}</div>${list.length?`<div class="grid">${list.map((a,i)=>`<div class="gapp${i===gi?' f':''}">${a.img?`<img src="${a.img}">`:''}${a.img?'':a.label}</div>`).join('')}</div>`:`<div class="empty">${lang==='el'?'Οι εφαρμογές εμφανίζονται μόνο στην τηλεόραση.':'Apps are shown on the TV only.'}</div>`}</div></div><div class="back">${T.back}</div>`;
+  const list=plist();
+  card=`<div class="card all"><div class="txt"><div class="k">${pick?(lang==='el'?'ΕΠΙΛΕΞΤΕ ΠΗΓΗ (📡) Ή ΕΦΑΡΜΟΓΗ ΓΙΑ ΤΟ LIVE TV':'CHOOSE A SOURCE (📡) OR APP FOR LIVE TV'):up(T.all)}</div>${list.length?`<div class="grid">${list.map((a,i)=>`<div class="gapp${i===gi?' f':''}">${a.img?`<img src="${a.img}">`:''}${a.img?'':a.label}</div>`).join('')}</div>`:`<div class="empty">${lang==='el'?'Οι εφαρμογές εμφανίζονται μόνο στην τηλεόραση.':'Apps are shown on the TV only.'}</div>`}</div></div><div class="back">${T.back}</div>`;
  }else if(open&&C[open]){const c=C[open];
   card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')||c[3].startsWith('<div class="boxes')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back"><span class="dots">${ids.map(d=>`<i class="${d===open?'on':''}"></i>`).join('')}</span>${T.browse}</div>`;}
  const tiles=`<div class="tiles">${ids.map((id,i)=>`<div class="tile${focus===id?' f':''}">${IC[id]}<b>${T.tabs[TI.indexOf(id)]}</b><small>${T.tsub[TI.indexOf(id)]}</small></div>`).join('')}</div>`;
@@ -352,7 +362,7 @@ function render(){
  const fi=appKeys.indexOf(focus);const off=fi<0?0:Math.max(0,(fi+1)*306-18-1700);
  const apps=`<div class="apps"><div class="track" style="transform:translateX(-${off}px)">${APPS.map(a=>{const img=a.inst&&a.inst.img;const k=a[0];const cls='a'+(k==='tv'?' tv':'')+(a[2]?' br':'')+(img?' has-img':'')+(focus===k?' f':'');return `<div class="${cls}" style="${a[2]&&!img?'background:'+a[2]:''}">${img?`<img src="${img}">`:''}${k==='tv'?'📺 '+a[1]+'<small>'+T.tvs+'</small>':a[1]}</div>`}).join('')}</div></div>`;
  document.body.className=(open?'open':'')+(name?'':' noguest')+' dark';
- document.getElementById('app').innerHTML=`<div class="photo r201" style="background-image:url(bg-201.webp)"></div><div class="top"><img class="logo" src="logo-white.png"><div class="tr">${wxHtml()}<div class="clock">${time}<small>${day}</small></div></div></div>${hero}${card}${apps}`;
+ document.getElementById('app').innerHTML=`<div class="photo r201" style="background-image:url(bg-201.webp)"></div><div class="top"><img class="logo" src="logo-white.png">${gnote&&name&&!open?`<div class="gnote ns-${gns}"><div class="nk">✉ ${lang==='el'?'ΣΗΜΕΙΩΣΗ ΓΙΑ ΕΣΑΣ':'A NOTE FOR YOU'}</div><p>${gnote.replace(/</g,'&lt;')}</p><div class="ns">— Christos</div></div>`:''}<div class="tr">${wxHtml()}<div class="clock">${time}<small>${day}</small></div></div></div>${hero}${card}${apps}`;
 }
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2500);}
 const appKeys=APPS.map(a=>a[0]);
@@ -372,13 +382,13 @@ document.addEventListener('keydown',e=>{
  if(open==='pin'){if(k==='ArrowRight'||c===39)pk=Math.min(11,pk+1);else if(k==='ArrowLeft'||c===37)pk=Math.max(0,pk-1);else if(k==='ArrowDown'||c===40)pk=Math.min(11,pk+3);else if(k==='ArrowUp'||c===38)pk=Math.max(0,pk-3);else if(/^[0-9]$/.test(k)){if(pin.length<6)pin+=k;}else if(k==='Enter'||c===13||c===23){const d=PK[pk];if(d==='⌫')pin=pin.slice(0,-1);else if(d==='OK'){if(pin.length===6){if(B&&B.setKey){B.setKey(pin);B.setRoom(pinRoom);}else location.search='?room='+pinRoom;open=null;}}else if(pin.length<6)pin+=d;}else if(k==='Escape'||k==='Backspace'||c===27||c===8){open='room';}else return;e.preventDefault();render();return;}
  if(open==='room'){const NR=ROOMS.length+SETX.length;if(k==='ArrowRight'||c===39)ri=Math.min(NR-1,ri+1);else if(k==='ArrowLeft'||c===37)ri=Math.max(0,ri-1);else if(k==='ArrowDown'||c===40)ri=Math.min(NR-1,ri+5);else if(k==='ArrowUp'||c===38)ri=Math.max(0,ri-5);else if(k==='Enter'||c===13||c===23){if(ri>=ROOMS.length){const sx=SETX[ri-ROOMS.length][0];if(sx==='update'){if(B&&B.update){B.update(location.origin+location.pathname.replace(/index\.html$/,'')+'incorso-tv.apk');toast(lang==='el'?'Κατέβασμα ενημέρωσης…':'Downloading update…');}open=null;}else if(sx==='livetv'){open='all';pick=true;gi=0;}else{if(B&&B.openSettings)B.openSettings(sx);open=null;}}else{pinRoom=ROOMS[ri];pin='';pk=0;open='pin';}}else if(k==='Escape'||k==='Backspace'||c===27||c===8){open=null;}else return;e.preventDefault();render();return;}
  if(!open){seq.push(c);seq=seq.slice(-6);if(seq.join()==='38,38,38,40,40,40'){open='room';seq=[];render();e.preventDefault();return;}}
- if(open==='all'&&installed.length){
-  const n=installed.length;
+ if(open==='all'&&plist().length){
+  const PL=plist(),n=PL.length;
   if(k==='ArrowRight'||c===39)gi=Math.min(n-1,gi+1);
   else if(k==='ArrowLeft'||c===37)gi=Math.max(0,gi-1);
   else if(k==='ArrowDown'||c===40)gi=Math.min(n-1,gi+5);
   else if(k==='ArrowUp'||c===38)gi=Math.max(0,gi-5);
-  else if(k==='Enter'||c===13||c===23){if(pick){if(B&&B.setLiveTv)B.setLiveTv(installed[gi].pkg);pick=false;open=null;toast((lang==='el'?'Live TV: ':'Live TV: ')+installed[gi].label);}else if(B)B.launch(installed[gi].pkg);}
+  else if(k==='Enter'||c===13||c===23){const it=PL[gi];if(pick){if(it.src){if(B&&B.setLiveInput)B.setLiveInput(it.src,it.pass);}else{if(B&&B.setLiveTv)B.setLiveTv(it.pkg);if(B&&B.setLiveInput)B.setLiveInput('',false);}pick=false;open=null;toast('Live TV: '+it.label);}else if(B)B.launch(it.pkg);}
   else if(k==='Escape'||k==='Backspace'||c===27||c===8){pick=false;back();}
   else return;
   e.preventDefault();render();return;}

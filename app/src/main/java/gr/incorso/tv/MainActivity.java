@@ -227,7 +227,22 @@ public class MainActivity extends Activity {
         public void liveTv() {
             h.post(() -> {
                 PackageManager pm = getPackageManager();
-                String saved = getSharedPreferences("tv", MODE_PRIVATE).getString("livetv", "");
+                SharedPreferences sp = getSharedPreferences("tv", MODE_PRIVATE);
+                String saved = sp.getString("livetv", "");
+                String in = sp.getString("liveinput", "");
+                if (!in.isEmpty()) {
+                    try {
+                        Uri u = sp.getBoolean("liveinputpass", false)
+                                ? android.media.tv.TvContract.buildChannelUriForPassthroughInput(in)
+                                : android.media.tv.TvContract.buildChannelsUriForInput(in);
+                        Intent i = new Intent(Intent.ACTION_VIEW, u);
+                        if (!saved.isEmpty()) {
+                            Intent t = new Intent(i).setPackage(saved);
+                            if (t.resolveActivity(pm) != null) i = t;
+                        }
+                        if (i.resolveActivity(pm) != null) { open(i); return; }
+                    } catch (Exception ignored) { }
+                }
                 String[] pkgs = {saved, "com.tcl.tv", "com.tcl.tvinput", "com.mediatek.wwtv.tvcenter",
                         "com.google.android.tv", "com.droidlogic.tvinput"};
                 for (String p : pkgs) {
@@ -238,6 +253,35 @@ public class MainActivity extends Activity {
                 }
                 web.evaluateJavascript("window.tvNoLive&&tvNoLive()", null);
             });
+        }
+
+        @JavascriptInterface
+        public String inputs() {
+            JSONArray a = new JSONArray();
+            try {
+                android.media.tv.TvInputManager m = (android.media.tv.TvInputManager) getSystemService(TV_INPUT_SERVICE);
+                if (m != null) for (android.media.tv.TvInputInfo t : m.getTvInputList()) {
+                    JSONObject o = new JSONObject();
+                    o.put("id", t.getId());
+                    CharSequence l = null;
+                    try { l = t.loadLabel(MainActivity.this); } catch (Exception ignored) { }
+                    o.put("label", l == null ? t.getId() : l.toString());
+                    o.put("type", t.getType());
+                    o.put("pass", t.isPassthroughInput());
+                    a.put(o);
+                }
+            } catch (Exception ignored) { }
+            return a.toString();
+        }
+
+        @JavascriptInterface
+        public void setLiveInput(String id, boolean pass) {
+            getSharedPreferences("tv", MODE_PRIVATE).edit().putString("liveinput", id).putBoolean("liveinputpass", pass).apply();
+        }
+
+        @JavascriptInterface
+        public String liveInput() {
+            return getSharedPreferences("tv", MODE_PRIVATE).getString("liveinput", "");
         }
 
         @JavascriptInterface
@@ -285,6 +329,6 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "1.0"; }
+        public String version() { return "1.1"; }
     }
 }
