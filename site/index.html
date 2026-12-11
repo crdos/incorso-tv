@@ -142,10 +142,14 @@ html,body{margin:0;width:100%!important;height:100%!important;overflow:hidden;ba
 .photo.r201,.photo.r202{background-position:center 42%}
 body.noguest .top .logo{visibility:hidden}
 .hero .wel.big{font-size:52px;letter-spacing:.36em}
+
+.hero .gtimes{font-size:26px;font-weight:300;letter-spacing:.22em;margin-top:18px;opacity:.95}
+.hero .gtimes i,.hero .gpick i{font-style:normal;margin:0 .7em;opacity:.7}
+.hero .gpick{display:inline-block;margin-top:16px;font-size:24px;font-weight:400;letter-spacing:.18em;padding:10px 26px;border:1.5px solid rgba(196,164,110,.9);border-radius:40px;background:rgba(20,22,25,.35);color:#F3E6CC;text-shadow:none}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
-const lang=(q.get('lang')||'en')==='el'?'el':'en',room=q.get('room')||'202',name=q.get('name')||'',from=q.get('from')||'',to=q.get('to')||'';
+const lang=(q.get('lang')||'en')==='el'?'el':'en',room=q.get('room')||'202',name=q.get('name')||'',from=q.get('from')||'',to=q.get('to')||'',gci=q.get('ci')||'',gco=q.get('co')||'',gpk=q.get('pk')||'';
 let focus=q.get('focus')||'tv',open=q.get('open')||null,gi=0;
 const T={
  en:{wel:'Welcome',room:'Room',tabs:['Wi-Fi','Stay info','Transfers','Local guide'],tsub:['Scan to connect','Check-in · Check-out','Airport & Ports Taxi','Around you'],
@@ -190,6 +194,16 @@ const ROOMS=['101','102','201','202','301'];let LATEST=null;const instV=()=>{try
 const SETX0=[['livetv','📺 '+(lang==='el'?'Εφαρμογή Live TV':'Live TV app')],['settings','⚙ '+(lang==='el'?'Ρυθμίσεις':'Settings')],['access',(lang==='el'?'Προσβασιμότητα':'Accessibility')]];
 let SETX=SETX0.slice();function setx(){SETX=SETX0.slice();if(newer())SETX.unshift(['update','⬆ '+(lang==='el'?'Ενημέρωση ':'Update ')+LATEST.version]);}
 fetch('version.json?'+Date.now()).then(r=>r.json()).then(j=>{LATEST=j;setx();}).catch(()=>{});let ri=Math.max(0,ROOMS.indexOf(room)),seq=[],pick=false,pinRoom=room,pin='',pk=0;const PK=['1','2','3','4','5','6','7','8','9','⌫','0','OK'];
+
+function times(){
+ if(!name)return '';
+ const ci=gci||(lang==='el'?'ΑΠΟ 14:00':'FROM 14:00'),co=gco||(lang==='el'?'ΕΩΣ 11:00':'BY 11:00');
+ let s=`<div class="gtimes">CHECK-IN ${ci}<i>·</i>CHECK-OUT ${co}</div>`;
+ if(gpk){const p=gpk.split('|');const d=p[0]?up(new Date(p[0]+'T12:00').toLocaleDateString(T.loc,{weekday:'short',day:'numeric',month:'short'}).replace(',','')):'';
+  const dest=(p[2]||'').split(/→|->/).pop().trim();
+  s+=`<div class="gpick">🚖 ${lang==='el'?'ΠΑΡΑΛΑΒΗ ΤΑΞΙ':'TRANSFER PICK-UP'}<i>·</i>${d}<i>·</i>${p[1]||''}${dest?'<i>·</i>→ '+up(dest):''}</div>`;}
+ return s;
+}
 function render(){
  const now=now0?new Date(now0):new Date();
  const time=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
@@ -203,7 +217,7 @@ function render(){
  }else if(open&&C[open]){const c=C[open];
   card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')||c[3].startsWith('<div class="boxes')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back">${T.back}</div>`;}
  const tiles=`<div class="tiles">${ids.map((id,i)=>`<div class="tile${focus===id?' f':''}">${IC[id]}<b>${T.tabs[i]}</b><small>${T.tsub[i]}</small></div>`).join('')}</div>`;
- const heroTop=name?`<div class="wel">${up(T.wel)}</div><div class="name">${name}</div><div class="room2">${up(T.room)} ${room}</div>${from&&to?`<div class="dates">${dl(from)} → ${dl(to)}</div>`:''}`:`<div class="wel big">${up(T.wel)}</div><img class="genlogo" src="logo-white.png" alt="INCORSO"><div class="room2">${up(T.room)} ${room}</div>`;
+ const heroTop=name?`<div class="wel">${up(T.wel)}</div><div class="name">${name}</div><div class="room2">${up(T.room)} ${room}</div>${from&&to?`<div class="dates">${dl(from)} → ${dl(to)}</div>`:''}${times()}`:`<div class="wel big">${up(T.wel)}</div><img class="genlogo" src="logo-white.png" alt="INCORSO"><div class="room2">${up(T.room)} ${room}</div>`;
  const hero=open?'':`<div class="hero">${heroTop}</div>`+tiles;
  const fi=appKeys.indexOf(focus);const off=fi<0?0:Math.max(0,(fi+1)*306-18-1700);
  const apps=`<div class="apps"><div class="track" style="transform:translateX(-${off}px)">${APPS.map(a=>{const img=a.inst&&a.inst.img;const k=a[0];const cls='a'+(k==='tv'?' tv':'')+(a[2]?' br':'')+(img?' has-img':'')+(focus===k?' f':'');return `<div class="${cls}" style="${a[2]&&!img?'background:'+a[2]:''}">${img?`<img src="${img}">`:''}${k==='tv'?'📺 '+a[1]+'<small>'+T.tvs+'</small>':a[1]}</div>`}).join('')}</div></div>`;
@@ -259,10 +273,10 @@ async function syncGuest(){
  if(!B||!B.key)return;let p='';try{p=B.key();}catch(e){}if(!p)return;
  try{const r=await fetch(SB+'/rest/v1/rpc/tv_guest',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({p_room:room,p_pin:p})});
   const j=await r.json();if(!j||!j.ok){if(j&&j.ok===false)toast(lang==='el'?'Λάθος PIN δωματίου':'Wrong room PIN');return;}
-  const g=j.guest||{name:'',from:'',to:'',lang:'en'};
-  if((g.name||'')!==name||(g.from||'')!==from||(g.to||'')!==to||(g.lang||'en')!==lang){
+  const g=j.guest||{name:'',from:'',to:'',lang:'en'};const gp=g.pickup?[g.pickup.date||'',g.pickup.time||'',g.pickup.route||''].join('|'):'';
+  if((g.name||'')!==name||(g.from||'')!==from||(g.to||'')!==to||(g.lang||'en')!==lang||(g.ci||'')!==gci||(g.co||'')!==gco||gp!==gpk){
    if(open)return;const u=new URLSearchParams(location.search);
-   [['name',g.name],['from',g.from],['to',g.to],['lang',g.lang]].forEach(([kk,v])=>{if(v)u.set(kk,v);else u.delete(kk);});
+   [['name',g.name],['from',g.from],['to',g.to],['lang',g.lang],['ci',g.ci],['co',g.co],['pk',gp]].forEach(([kk,v])=>{if(v)u.set(kk,v);else u.delete(kk);});
    location.replace(location.pathname+'?'+u.toString());}
  }catch(e){}
 }
