@@ -248,19 +248,22 @@ body.dark .back{color:rgba(255,255,255,.6)}
 .gnote.ns-b{background:#FAF6EE;color:#2a2a2c;border:none;border-radius:6px;transform:rotate(-2deg);box-shadow:0 22px 50px rgba(0,0,0,.45)}
 .gnote.ns-b::before{content:'';position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(227,200,147,.75);transform:rotate(3deg)}
 .gnote.ns-b .nk,.gnote.ns-b .ns{color:#A07D45}
+.tiles .tile b{font-size:29px;letter-spacing:.02em;text-align:center;white-space:nowrap}
+.tiles .tile small{font-size:17px;white-space:nowrap}
+.tiles{gap:16px}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
 const lang=(q.get('lang')||'en')==='el'?'el':'en',room=q.get('room')||'202',name=q.get('name')||'',from=q.get('from')||'',to=q.get('to')||'',gci=q.get('ci')||'',gco=q.get('co')||'',gpk=q.get('pk')||'',gnote=q.get('note')||'',gns=q.get('ns')||'b';
 let focus=q.get('focus')||'tv',open=q.get('open')||null,gi=0;
 const T={
- en:{wel:'Welcome',room:'Room',tabs:['Wi-Fi','Stay info','Transfers','Local guide','Book online'],tsub:['Scan to connect','Check-in · Check-out','Airport & Ports Taxi','Around you','Your next stay'],pkL:'YOUR RIDE',bkT:'Book your next stay',bkL:'Coming back? Book directly with INCORSO.',bkR:'Online booking',bkRV:'Live availability for all rooms',bkW:'Website',bkQ:'Scan to book<span>your next stay at INCORSO</span>',
+ en:{wel:'Welcome',room:'Room',tabs:['Wi-Fi','Stay info','Transfers','Local guide','Book online','Weather'],tsub:['Scan to connect','Check-in · Check-out','Airport & Ports Taxi','Around you','Your next stay','Next 3 days'],pkL:'YOUR RIDE',bkT:'Book your next stay',bkL:'Coming back? Book directly with INCORSO.',bkR:'Online booking',bkRV:'Live availability for all rooms',bkW:'Website',bkQ:'Scan to book<span>your next stay at INCORSO</span>',
   wifiT:'Connect to Wi-Fi',wifiL:'Free high-speed Wi-Fi in your room.',nw:'Network',pw:'Password',wifiQ:'Scan with your phone camera<span>to connect automatically</span>',
   stayT:'Your stay',ciV:'from 14:00',ciS:'Self check-in at any hour · no reception',coV:'by 11:00',coS:'Just leave the room, no keys to return',pk:'Parking',pkV:'Free parking on the nearby side streets',pkS:'Please do not park on the pedestrian street in front of the main entrance',hl:'Need anything?',hlV:'WhatsApp +30 697 483 1090',hlS:'Christos · any time',ci:'Check-in',co:'Check-out',by:'by 11:00',rm:'Room',keys:'Just leave the room, no keys to return.',help:'Need anything?',stayQ:'Need anything? Scan to chat<span>WhatsApp · Christos<br>+30 697 483 1090</span>',
   trT:'Airport & Ports Taxi',trL:'Private taxi to and from Athens Airport and the ports.',ride:'Airport',price:'25 € per ride',pax:'Passengers',paxV:'1–4',hrs:'Available',hrsV:'24 hours a day',alt:'Alternatively, you can book Uber, Free Now or Bolt yourself.',oth:'Need a ride to central Athens or anywhere else?',othV:'Message our transfer partner on WhatsApp<br><b>Eleni Tzouli · +30 698 422 8224</b>',book:'Book online',trQ:'Scan to book<span>from your phone</span>',
   lgT:'Around you, on foot',lgL:'Everything you need is a short walk away.',lgQ:'Beaches, sights, nightlife and more<span>Scan for the full local guide</span>',G:[['🛒','Mini market','AB Go · open until 23:00','50 m'],['☕','Fragos Cafe','Breakfast & coffee · main square','50 m'],['💊','Pharmacies & bakeries','Main square','100 m'],['⛪','Church of St John','Main square · design by Ziller','100 m'],['🥙','Kalogiros','Souvlaki · main square','100 m'],['🍔','Sindetiras','Grill & burgers, courtyard · main square','200 m'],['🍲','Pame Petalo','Greek cuisine · main square','200 m'],['🏬','Supermarket','AB Vasilopoulos','600 m']],
   back:'Press ← to go back',browse:'◀ ▶ more cards · Back to close',need:'Need anything? WhatsApp',chr:'Christos',tv:'Live TV',tvs:'TV channels',all:'All apps',loc:'en-GB'},
- el:{wel:'Καλώς ήρθατε',room:'Δωμάτιο',tabs:['Wi-Fi','Διαμονή','Μεταφορές','Local guide','Κράτηση online'],tsub:['Σύνδεση με QR','Check-in · Check-out','Ταξί αεροδρόμιο & λιμάνια','Γύρω σας','Η επόμενη διαμονή σας'],pkL:'Η ΜΕΤΑΦΟΡΑ ΣΑΣ',bkT:'Κλείστε την επόμενη διαμονή σας',bkL:'Θα ξανάρθετε; Κάντε κράτηση απευθείας στο INCORSO.',bkR:'Κράτηση',bkRV:'Online, για όλα τα δωμάτια',bkW:'Website',bkQ:'Σκανάρετε για κράτηση<span>της επόμενης διαμονής σας</span>',
+ el:{wel:'Καλώς ήρθατε',room:'Δωμάτιο',tabs:['Wi-Fi','Διαμονή','Μεταφορές','Local guide','Κράτηση online','Καιρός'],tsub:['Σύνδεση με QR','Check-in · Check-out','Ταξί αεροδρόμιο & λιμάνια','Γύρω σας','Η επόμενη διαμονή σας','Επόμενες 3 ημέρες'],pkL:'Η ΜΕΤΑΦΟΡΑ ΣΑΣ',bkT:'Κλείστε την επόμενη διαμονή σας',bkL:'Θα ξανάρθετε; Κάντε κράτηση απευθείας στο INCORSO.',bkR:'Κράτηση',bkRV:'Online, για όλα τα δωμάτια',bkW:'Website',bkQ:'Σκανάρετε για κράτηση<span>της επόμενης διαμονής σας</span>',
   wifiT:'Σύνδεση στο Wi-Fi',wifiL:'Δωρεάν γρήγορο Wi-Fi στο δωμάτιό σας.',nw:'Δίκτυο',pw:'Κωδικός',wifiQ:'Σκανάρετε με την κάμερα<span>για αυτόματη σύνδεση</span>',
   stayT:'Η διαμονή σας',ciV:'από τις 14:00',ciS:'Self check-in οποιαδήποτε ώρα · χωρίς reception',coV:'έως τις 11:00',coS:'Απλώς αφήνετε το δωμάτιο, χωρίς κλειδιά',pk:'Parking',pkV:'Δωρεάν στους κοντινούς παράλληλους δρόμους',pkS:'Παρακαλούμε όχι στον πεζόδρομο μπροστά από την κεντρική είσοδο',hl:'Χρειάζεστε κάτι;',hlV:'WhatsApp +30 697 483 1090',hlS:'Χρήστος · οποιαδήποτε ώρα',ci:'Check-in',co:'Check-out',by:'έως 11:00',rm:'Δωμάτιο',keys:'Απλώς αφήνετε το δωμάτιο, χωρίς κλειδιά.',help:'Χρειάζεστε κάτι;',stayQ:'Χρειάζεστε κάτι; Σκανάρετε<span>WhatsApp · Χρήστος<br>+30 697 483 1090</span>',
   trT:'Ταξί αεροδρόμιο & λιμάνια',trL:'Ιδιωτικό ταξί από και προς το αεροδρόμιο της Αθήνας και τα λιμάνια.',ride:'Αεροδρόμιο',price:'25 € η διαδρομή',pax:'Επιβάτες',paxV:'1–4',hrs:'Διαθέσιμο',hrsV:'24 ώρες το 24ωρο',alt:'Εναλλακτικά, μπορείτε να κλείσετε μόνοι σας Uber, Free Now ή Bolt.',oth:'Χρειάζεστε μεταφορά στο κέντρο της Αθήνας ή οπουδήποτε αλλού;',othV:'Στείλτε μήνυμα στο WhatsApp της συνεργάτιδάς μας<br><b>Ελένη Τζούλη · +30 698 422 8224</b>',book:'Κράτηση online',trQ:'Σκανάρετε για κράτηση<span>από το κινητό σας</span>',
@@ -277,9 +280,10 @@ const IC={
  stay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 15h18M6 9V6h5v3M13 9V6h5v3M3 18v2M21 18v2"/></svg>',
  taxi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M4 17v-4l2-5h12l2 5v4M8 5h8"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>',
  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>',
+ weather:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5v1.6M3.6 8H2M4.9 4.9l1.1 1.1M12.1 4.9l-1.1 1.1"/><path d="M5.6 10.4A3.4 3.4 0 0 1 11.4 7"/><path d="M8.5 20h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.2A2.9 2.9 0 0 0 8.5 20z"/></svg>',
  guide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'};
 
-const TI=['wifi','stay','taxi','guide','book'],ids=['stay','book','wifi','taxi','guide'];
+const TI=['wifi','stay','taxi','guide','book','weather'],ids=['stay','book','weather','wifi','taxi','guide'];
 /* apps: key, label, colour, Android package names to look for */
 const APPS=[['tv',T.tv,'',[]],['youtube','YouTube','#E62117',['com.google.android.youtube.tv','com.google.android.youtube.googletv','com.google.android.youtube']],['netflix','Netflix','#141414',['com.netflix.ninja','com.netflix.mediaclient']],['prime','Prime Video','#1F2B3A',['com.amazon.amazonvideo.livingroom','com.amazon.avod.thirdpartyclient']],['spotify','Spotify','#1DB954',['com.spotify.tv.android','com.spotify.music']],['ertflix','ERTFLIX','#0A2A5C',['gr.ert.ertflix','gr.ert.ertflix.tv','com.ertflix']],['all',T.all,'',[]]];
 const B=window.Incorso||null;let installed=[];
@@ -346,7 +350,7 @@ function wxCard(){if(!WX||!WX.hr)return `<div class="card all"><div class="txt">
  <div class="wxnow">${wxSvg(WX.c,WX.d,96)}<div class="wxt">${Math.round(WX.t)}°</div><div class="wxd"><b>${wxDesc(WX.c)}</b><span>↑ ${Math.round(WX.h)}° · ↓ ${Math.round(WX.l)}°${WX.w!=null?` · ${lang==='el'?'Άνεμος':'Wind'} ${Math.round(WX.w)} km/h`:''}</span></div></div>
  <div class="wxh">${hrs.map((r,i)=>`<div><small>${i===0?(lang==='el'?'Τώρα':'Now'):r[0].slice(11,13)}</small>${wxSvg(r[2],r[4],44)}<b>${Math.round(r[1])}°</b><i>${r[3]>=20?r[3]+'%':'&nbsp;'}</i></div>`).join('')}</div>
  <div class="wxdays">${WX.dy.slice(0,3).map((d,i)=>{const L=(d[3]-tmin)/(tmax-tmin||1)*100,W=(d[2]-d[3])/(tmax-tmin||1)*100;return `<div class="wxr"><b>${dn(d[0],i)}</b>${wxSvg(d[1],1,48)}<i>${d[4]>=20?'💧 '+d[4]+'%':''}</i><span>${Math.round(d[3])}°</span><div class="bar"><u style="left:${L}%;width:${Math.max(W,4)}%"></u></div><span>${Math.round(d[2])}°</span></div>`}).join('')}</div>
- </div><div class="back">${T.back}</div>`;}
+ </div><div class="back">${open==='weather'?`<span class="dots">${ids.map(d=>`<i class="${d===open?'on':''}"></i>`).join('')}</span>${T.browse}`:T.back}</div>`;}
 function wxHtml(){if(!WX||Date.now()-WX.at>6*3600e3)return '';
  return `<div class="wx${focus==='wx'?' f':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${WI[wxIcon(WX.c,WX.d)]}</svg><div><b>${Math.round(WX.t)}°</b><small>↑ ${Math.round(WX.h)}° · ↓ ${Math.round(WX.l)}°</small></div></div>`;}
 function wxLoad(){if(q.get('wx'))return;fetch('https://api.open-meteo.com/v1/forecast?latitude=37.8857&longitude=23.9306&current=temperature_2m,weather_code,is_day,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FAthens&forecast_days=4')
@@ -362,7 +366,7 @@ function render(){
  const time=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
  const day=up(now.toLocaleDateString(T.loc,{weekday:'long',day:'numeric',month:'long'}).replace(',',''));
  const C=cards();let card='';
- if(open==='wx'){card=wxCard();}
+ if(open==='wx'||open==='weather'){card=wxCard();}
  else if(open==='pin'){card=`<div class="card all" style="width:900px;left:510px;transform:none"><div class="txt"><div class="k">SETUP · ${up(T.room)} ${pinRoom}</div><h2>PIN</h2><div style="font-size:56px;font-weight:600;letter-spacing:.4em;margin:16px 0 6px;min-height:70px">${pin.replace(/./g,'●')||'&nbsp;'}</div><div class="grid" style="grid-template-columns:repeat(3,1fr)">${PK.map((d,i)=>`<div class="gapp${i===pk?' f':''}" style="font-size:40px;height:110px">${d}</div>`).join('')}</div></div></div>`;}
  else if(open==='room'){card=`<div class="card all"><div class="txt"><div class="k">SETUP<span class="ver">${lang==='el'?'Έκδοση εφαρμογής':'App version'} ${(()=>{try{return B&&B.version?B.version():'—'}catch(e){return '—'}})()}${LATEST&&newer()?` · ${lang==='el'?'νέα':'new'} ${LATEST.version}`:''}</span></div><h2>${lang==='el'?'Δωμάτιο αυτής της τηλεόρασης':'Room of this TV'}</h2><div class="grid">${ROOMS.map((x,i)=>`<div class="gapp${i===ri?' f':''}" style="font-size:40px">${x}</div>`).join('')}${SETX.map((x,j)=>`<div class="gapp${ROOMS.length+j===ri?' f':''}" style="font-size:24px">${x[1]}</div>`).join('')}</div></div></div><div class="back">OK = ${lang==='el'?'αποθήκευση':'save'} · ← ${lang==='el'?'ακύρωση':'cancel'}</div>`;}
  else if(open==='all'){
@@ -415,8 +419,8 @@ document.addEventListener('keydown',e=>{
  const row=inTiles?ids:appKeys;let i=row.indexOf(focus);
  if(k==='ArrowRight'||c===39)i=Math.min(row.length-1,i+1);
  else if(k==='ArrowLeft'||c===37)i=Math.max(0,i-1);
- else if((k==='ArrowDown'||c===40)&&inTiles){focus=appKeys[Math.min(appKeys.length-1,Math.round(i*1.6)+1)];lite();e.preventDefault();return;}
- else if((k==='ArrowUp'||c===38)&&!inTiles){focus=ids[Math.max(0,Math.min(4,Math.round((i-1)/1.6)))];lite();e.preventDefault();return;}
+ else if((k==='ArrowDown'||c===40)&&inTiles){focus=appKeys[Math.min(appKeys.length-1,Math.round(i*(appKeys.length-1)/(ids.length-1)))];lite();e.preventDefault();return;}
+ else if((k==='ArrowUp'||c===38)&&!inTiles){focus=ids[Math.max(0,Math.min(ids.length-1,Math.round(i*(ids.length-1)/(appKeys.length-1))))];lite();e.preventDefault();return;}
  else if(k==='Enter'||c===13||c===23){activate(focus);e.preventDefault();return;}
  else return;
  focus=row[i];lite();e.preventDefault();
