@@ -52,7 +52,11 @@ public class HomeService extends AccessibilityService {
     public void onAccessibilityEvent(AccessibilityEvent e) {
         if (e == null || e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
         CharSequence p = e.getPackageName();
-        if (p != null && launchers.contains(p.toString())) openIncorso();
+        if (p == null || !launchers.contains(p.toString())) return;
+        if (p.toString().equals(getSharedPreferences("tv", MODE_PRIVATE).getString("livetv", ""))) return;
+        long at = getSharedPreferences("tv", MODE_PRIVATE).getLong("launchAt", 0);
+        if (SystemClock.elapsedRealtime() - at < 6000) return; // an app we just opened (e.g. Live TV) is starting
+        openIncorso();
     }
 
     @Override

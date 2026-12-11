@@ -160,6 +160,7 @@ public class MainActivity extends Activity {
     }
 
     private void open(Intent i) {
+        getSharedPreferences("tv", MODE_PRIVATE).edit().putLong("launchAt", android.os.SystemClock.elapsedRealtime()).apply();
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(i);
     }
@@ -284,6 +285,6 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "0.9"; }
+        public String version() { return "1.0"; }
     }
 }
