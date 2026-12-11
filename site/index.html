@@ -258,9 +258,15 @@ body.dark:not(.noguest) .hero{top:150px!important;padding:20px 0}
 body.dark:not(.noguest) .hero::before{content:'';position:absolute;left:50%;top:50%;width:1500px;height:620px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.55) 0%,rgba(0,0,0,.38) 45%,rgba(0,0,0,0) 74%);z-index:-1;pointer-events:none}
 body.dark:not(.noguest) .hero{isolation:isolate;text-shadow:0 2px 4px rgba(0,0,0,.55),0 4px 28px rgba(0,0,0,.55)}
 body.dark:not(.noguest) .hero .gtimes{color:#fff!important;opacity:1!important;font-weight:500}
-body.dark:not(.noguest) .hero .gpick{background:rgba(0,0,0,.38);border-color:rgba(255,255,255,.22);display:inline-flex;white-space:nowrap;font-size:23px;letter-spacing:.12em;margin-top:14px;padding:10px 30px}
+body.dark:not(.noguest) .hero .gpick{background:rgba(0,0,0,.38);border-color:rgba(255,255,255,.22);display:inline-flex;white-space:nowrap;font-size:23px;letter-spacing:.12em;margin-top:14px;padding:11px 54px}
 
 .bx .bs .pw{display:block;margin-top:8px;font-weight:600;color:#C4A46E}
+
+.hero .dates2{display:flex;justify-content:center;align-items:flex-end;gap:34px;margin-top:22px}
+.hero .dates2 .dk{font-size:20px;letter-spacing:.26em;font-weight:600;color:#E3C88E;margin-bottom:6px}
+.hero .dates2 .dv{font-size:34px;font-weight:500}
+.hero .dates2 .da{font-size:34px;opacity:.8;padding-bottom:2px}
+.hero .dates2+.gpick{margin-top:34px!important}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
@@ -326,7 +332,7 @@ fetch('version.json?'+Date.now()).then(r=>r.json()).then(j=>{LATEST=j;setx();}).
 function times(){
  if(!name)return '';
  const ci=gci||(lang==='el'?'ΑΠΟ 14:00':'FROM 14:00'),co=gco||(lang==='el'?'ΕΩΣ 11:00':'BY 11:00');
- let s=`<div class="gtimes">CHECK-IN ${ci}<i>·</i>CHECK-OUT ${co}</div>`;
+ let s='';
  if(gpk){const p=gpk.split('|');const d=p[0]?up(new Date(p[0]+'T12:00').toLocaleDateString(T.loc,{weekday:'short',day:'numeric',month:'short'}).replace(',','')):'';
   const dest=(p[2]||'').split(/→|->/).pop().trim();
   s+=`<div class="gpick">🚖 ${T.pkL}<b class="ok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2EAD5B"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b><i>·</i>${d}<i>·</i>${p[1]||''}${dest?'<i>·</i>→ '+up(dest):''}</div>`;}
@@ -385,7 +391,7 @@ function render(){
  }else if(open&&C[open]){const c=C[open];
   card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')||c[3].startsWith('<div class="boxes')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back"><span class="dots">${ids.map(d=>`<i class="${d===open?'on':''}"></i>`).join('')}</span>${T.browse}</div>`;}
  const tiles=`<div class="tiles">${ids.map((id,i)=>`<div class="tile${focus===id?' f':''}">${IC[id]}<b>${T.tabs[TI.indexOf(id)]}</b><small>${T.tsub[TI.indexOf(id)]}</small></div>`).join('')}</div>`;
- const heroTop=name?`<div class="wel">${up(T.wel)}</div><div class="name">${name.charAt(0).toUpperCase()+name.slice(1)}</div><div class="room2">${up(T.room)} ${room}</div>${from&&to?`<div class="dates">${dl(from)} → ${dl(to)}</div>`:''}${times()}`:`<div class="wel big">${up(T.wel)}</div><img class="genlogo" src="logo-white.webp" alt="INCORSO"><div class="room2">${up(T.room)} ${room}</div>`;
+ const heroTop=name?`<div class="wel">${up(T.wel)}</div><div class="name">${name.charAt(0).toUpperCase()+name.slice(1)}</div><div class="room2">${up(T.room)} ${room}</div>${from&&to?`<div class="dates2"><div class="dc"><div class="dk">CHECK-IN</div><div class="dv">${dl(from)}</div></div><div class="da">→</div><div class="dc"><div class="dk">CHECK-OUT · ${(gco||(lang==='el'?'ΕΩΣ 11:00':'BY 11:00'))}</div><div class="dv">${dl(to)}</div></div></div>`:''}${times()}`:`<div class="wel big">${up(T.wel)}</div><img class="genlogo" src="logo-white.webp" alt="INCORSO"><div class="room2">${up(T.room)} ${room}</div>`;
  const hero=open?'':`<div class="hero">${heroTop}</div>`+tiles;
  const fi=appKeys.indexOf(focus);const off=fi<0?0:Math.max(0,(fi+1)*306-18-1700);
  const apps=`<div class="apps"><div class="track" style="transform:translateX(-${off}px)">${APPS.map(a=>{const img=a.inst&&a.inst.img;const k=a[0];const cls='a'+(k==='tv'?' tv':'')+(a[2]?' br':'')+(img?' has-img':'')+(focus===k?' f':'');return `<div class="${cls}" style="${a[2]&&!img?'background:'+a[2]:''}">${img?`<img src="${img}">`:''}${k==='tv'?'📺 '+a[1]+'<small>'+T.tvs+'</small>':a[1]}</div>`}).join('')}</div></div>`;
