@@ -284,8 +284,12 @@ const TI=['wifi','stay','taxi','guide','book'],ids=['stay','book','wifi','taxi',
 const APPS=[['tv',T.tv,'',[]],['youtube','YouTube','#E62117',['com.google.android.youtube.tv','com.google.android.youtube.googletv','com.google.android.youtube']],['netflix','Netflix','#141414',['com.netflix.ninja','com.netflix.mediaclient']],['prime','Prime Video','#1F2B3A',['com.amazon.amazonvideo.livingroom','com.amazon.avod.thirdpartyclient']],['spotify','Spotify','#1DB954',['com.spotify.tv.android','com.spotify.music']],['ertflix','ERTFLIX','#0A2A5C',['gr.ert.ertflix','gr.ert.ertflix.tv','com.ertflix']],['all',T.all,'',[]]];
 const B=window.Incorso||null;let installed=[];
 try{if(B)installed=JSON.parse(B.apps());}catch(e){installed=[];}
-let sources=[];try{if(B&&B.inputs)sources=JSON.parse(B.inputs()).map(s=>({src:s.id,pass:!!s.pass,label:'📡 '+s.label}));}catch(e){sources=[];}
-const plist=()=>pick?sources.concat(installed):installed;
+let sources=[];try{if(B&&B.inputs)sources=JSON.parse(B.inputs()).map(s=>({src:s.id,pass:!!s.pass,tuner:s.type===0,label:'📡 '+s.label}));}catch(e){sources=[];}
+const tuners=sources.filter(s=>s.tuner);
+// antenna only: the picker shows just the TV's tuner sources; with none found it falls back to all sources and apps
+const plist=()=>pick?(tuners.length?tuners:sources.concat(installed)):installed;
+// a new TV picks its antenna by itself, no setup needed
+try{if(B&&B.liveInput&&B.setLiveInput&&!B.liveInput()&&tuners.length){B.setLiveInput(tuners[0].src,false);}}catch(e){}
 const findApp=pk=>installed.find(a=>pk.includes(a.pkg))||null;
 const findByLabel=l=>installed.find(a=>a.label.toUpperCase().replace(/\s/g,'')===l.toUpperCase().replace(/\s/g,''))||null;
 APPS.forEach(a=>{a.inst=a[3].length?(findApp(a[3])||findByLabel(a[1])):null;});
@@ -355,7 +359,7 @@ function render(){
  else if(open==='room'){card=`<div class="card all"><div class="txt"><div class="k">SETUP<span class="ver">${lang==='el'?'Έκδοση εφαρμογής':'App version'} ${(()=>{try{return B&&B.version?B.version():'—'}catch(e){return '—'}})()}${LATEST&&newer()?` · ${lang==='el'?'νέα':'new'} ${LATEST.version}`:''}</span></div><h2>${lang==='el'?'Δωμάτιο αυτής της τηλεόρασης':'Room of this TV'}</h2><div class="grid">${ROOMS.map((x,i)=>`<div class="gapp${i===ri?' f':''}" style="font-size:40px">${x}</div>`).join('')}${SETX.map((x,j)=>`<div class="gapp${ROOMS.length+j===ri?' f':''}" style="font-size:24px">${x[1]}</div>`).join('')}</div></div></div><div class="back">OK = ${lang==='el'?'αποθήκευση':'save'} · ← ${lang==='el'?'ακύρωση':'cancel'}</div>`;}
  else if(open==='all'){
   const list=plist();
-  card=`<div class="card all"><div class="txt"><div class="k">${pick?(lang==='el'?'ΕΠΙΛΕΞΤΕ ΠΗΓΗ (📡) Ή ΕΦΑΡΜΟΓΗ ΓΙΑ ΤΟ LIVE TV':'CHOOSE A SOURCE (📡) OR APP FOR LIVE TV'):up(T.all)}</div>${list.length?`<div class="grid">${list.map((a,i)=>`<div class="gapp${i===gi?' f':''}">${a.img?`<img src="${a.img}">`:''}${a.img?'':a.label}</div>`).join('')}</div>`:`<div class="empty">${lang==='el'?'Οι εφαρμογές εμφανίζονται μόνο στην τηλεόραση.':'Apps are shown on the TV only.'}</div>`}</div></div><div class="back">${T.back}</div>`;
+  card=`<div class="card all"><div class="txt"><div class="k">${pick?(lang==='el'?(tuners.length?'ΚΕΡΑΙΑ ΓΙΑ ΤΟ LIVE TV':'ΕΠΙΛΕΞΤΕ ΠΗΓΗ (📡) Ή ΕΦΑΡΜΟΓΗ ΓΙΑ ΤΟ LIVE TV'):(tuners.length?'ANTENNA FOR LIVE TV':'CHOOSE A SOURCE (📡) OR APP FOR LIVE TV')):up(T.all)}</div>${list.length?`<div class="grid">${list.map((a,i)=>`<div class="gapp${i===gi?' f':''}">${a.img?`<img src="${a.img}">`:''}${a.img?'':a.label}</div>`).join('')}</div>`:`<div class="empty">${lang==='el'?'Οι εφαρμογές εμφανίζονται μόνο στην τηλεόραση.':'Apps are shown on the TV only.'}</div>`}</div></div><div class="back">${T.back}</div>`;
  }else if(open&&C[open]){const c=C[open];
   card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')||c[3].startsWith('<div class="boxes')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back"><span class="dots">${ids.map(d=>`<i class="${d===open?'on':''}"></i>`).join('')}</span>${T.browse}</div>`;}
  const tiles=`<div class="tiles">${ids.map((id,i)=>`<div class="tile${focus===id?' f':''}">${IC[id]}<b>${T.tabs[TI.indexOf(id)]}</b><small>${T.tsub[TI.indexOf(id)]}</small></div>`).join('')}</div>`;
