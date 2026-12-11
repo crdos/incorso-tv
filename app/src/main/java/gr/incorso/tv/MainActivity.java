@@ -107,8 +107,7 @@ public class MainActivity extends Activity {
             if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() > 0 && !backLong
                     && e.getEventTime() - backDown > 3000) {
                 backLong = true;
-                try { open(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)); }
-                catch (Exception x) { open(new Intent(android.provider.Settings.ACTION_SETTINGS)); }
+                new Bridge().openSettings("access");
             }
             if (e.getAction() == KeyEvent.ACTION_UP) {
                 if (!backLong) onBackPressed();
@@ -358,6 +357,6 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "1.3"; }
+        public String version() { return "1.4"; }
     }
 }
