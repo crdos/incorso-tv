@@ -253,10 +253,13 @@ body.dark .back{color:rgba(255,255,255,.6)}
 .tiles{gap:16px}
 
 /* welcome block on dark frosted glass */
-body.dark:not(.noguest) .hero{left:50%!important;right:auto!important;transform:translateX(-50%);width:auto;min-width:900px;padding:34px 70px 30px;border-radius:36px;background:rgba(18,18,20,.30);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.32)}
-body.dark:not(.noguest) .hero{top:150px!important;padding:28px 64px 24px}
-body.dark.hasnote:not(.open) .hero{left:calc(50% - 170px)!important}
-body.dark:not(.noguest) .hero .gpick{white-space:nowrap;font-size:23px;letter-spacing:.12em;margin-top:14px;padding:10px 30px}
+/* welcome text straight on the wood: soft dark halo, no panel */
+body.dark:not(.noguest) .hero{top:150px!important;padding:20px 0}
+body.dark:not(.noguest) .hero::before{content:'';position:absolute;left:50%;top:50%;width:1500px;height:620px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.55) 0%,rgba(0,0,0,.38) 45%,rgba(0,0,0,0) 74%);z-index:-1;pointer-events:none}
+body.dark:not(.noguest) .hero{isolation:isolate;text-shadow:0 2px 4px rgba(0,0,0,.55),0 4px 28px rgba(0,0,0,.55)}
+body.dark.hasnote:not(.open) .hero{left:-340px!important}
+body.dark:not(.noguest) .hero .gtimes{color:#fff!important;opacity:1!important;font-weight:500}
+body.dark:not(.noguest) .hero .gpick{background:rgba(0,0,0,.38);border-color:rgba(255,255,255,.22);display:inline-flex;white-space:nowrap;font-size:23px;letter-spacing:.12em;margin-top:14px;padding:10px 30px}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
