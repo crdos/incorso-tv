@@ -251,7 +251,7 @@ body.dark .back{color:rgba(255,255,255,.6)}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
-const lang=(q.get('lang')||'en')==='el'?'el':'en',room=q.get('room')||'202',name=q.get('name')||'',from=q.get('from')||'',to=q.get('to')||'',gci=q.get('ci')||'',gco=q.get('co')||'',gpk=q.get('pk')||'',gnote=q.get('note')||'',gns=q.get('ns')||'a';
+const lang=(q.get('lang')||'en')==='el'?'el':'en',room=q.get('room')||'202',name=q.get('name')||'',from=q.get('from')||'',to=q.get('to')||'',gci=q.get('ci')||'',gco=q.get('co')||'',gpk=q.get('pk')||'',gnote=q.get('note')||'',gns=q.get('ns')||'b';
 let focus=q.get('focus')||'tv',open=q.get('open')||null,gi=0;
 const T={
  en:{wel:'Welcome',room:'Room',tabs:['Wi-Fi','Stay info','Transfers','Local guide','Book online'],tsub:['Scan to connect','Check-in · Check-out','Airport & Ports Taxi','Around you','Your next stay'],pkL:'YOUR RIDE',bkT:'Book your next stay',bkL:'Coming back? Book directly with INCORSO.',bkR:'Online booking',bkRV:'Live availability for all rooms',bkW:'Website',bkQ:'Scan to book<span>your next stay at INCORSO</span>',
@@ -417,9 +417,9 @@ async function syncGuest(){
  try{const r=await fetch(SB+'/rest/v1/rpc/tv_guest',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({p_room:room,p_pin:p})});
   const j=await r.json();if(!j||!j.ok){if(j&&j.ok===false)toast(lang==='el'?'Λάθος PIN δωματίου':'Wrong room PIN');return;}
   const g=j.guest||{name:'',from:'',to:'',lang:'en'};const gp=g.pickup?[g.pickup.date||'',g.pickup.time||'',g.pickup.route||''].join('|'):'';
-  if((g.name||'')!==name||(g.from||'')!==from||(g.to||'')!==to||(g.lang||'en')!==lang||(g.ci||'')!==gci||(g.co||'')!==gco||gp!==gpk){
+  if((g.name||'')!==name||(g.from||'')!==from||(g.to||'')!==to||(g.lang||'en')!==lang||(g.ci||'')!==gci||(g.co||'')!==gco||gp!==gpk||(g.note||'')!==gnote){
    if(open)return;const u=new URLSearchParams(location.search);
-   [['name',g.name],['from',g.from],['to',g.to],['lang',g.lang],['ci',g.ci],['co',g.co],['pk',gp]].forEach(([kk,v])=>{if(v)u.set(kk,v);else u.delete(kk);});
+   [['name',g.name],['from',g.from],['to',g.to],['lang',g.lang],['ci',g.ci],['co',g.co],['pk',gp],['note',g.note]].forEach(([kk,v])=>{if(v)u.set(kk,v);else u.delete(kk);});
    location.replace(location.pathname+'?'+u.toString());}
  }catch(e){}
 }
