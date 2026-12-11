@@ -239,6 +239,7 @@ body.dark .back{color:rgba(255,255,255,.6)}
 .back .dots{display:inline-block;margin:0 22px 0 0;vertical-align:2px}
 .back .dots i{display:inline-block;width:10px;height:10px;border-radius:5px;margin:0 6px;background:rgba(255,255,255,.3);transition:all .2s}
 .back .dots i.on{width:30px;background:#fff}
+.k .ver{float:right;letter-spacing:.08em;font-size:20px;color:rgba(255,255,255,.7);text-transform:none}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
@@ -339,7 +340,7 @@ function render(){
  const C=cards();let card='';
  if(open==='wx'){card=wxCard();}
  else if(open==='pin'){card=`<div class="card all" style="width:900px;left:510px;transform:none"><div class="txt"><div class="k">SETUP · ${up(T.room)} ${pinRoom}</div><h2>PIN</h2><div style="font-size:56px;font-weight:600;letter-spacing:.4em;margin:16px 0 6px;min-height:70px">${pin.replace(/./g,'●')||'&nbsp;'}</div><div class="grid" style="grid-template-columns:repeat(3,1fr)">${PK.map((d,i)=>`<div class="gapp${i===pk?' f':''}" style="font-size:40px;height:110px">${d}</div>`).join('')}</div></div></div>`;}
- else if(open==='room'){card=`<div class="card all"><div class="txt"><div class="k">SETUP</div><h2>${lang==='el'?'Δωμάτιο αυτής της τηλεόρασης':'Room of this TV'}</h2><div class="grid">${ROOMS.map((x,i)=>`<div class="gapp${i===ri?' f':''}" style="font-size:40px">${x}</div>`).join('')}${SETX.map((x,j)=>`<div class="gapp${ROOMS.length+j===ri?' f':''}" style="font-size:24px">${x[1]}</div>`).join('')}</div></div></div><div class="back">OK = ${lang==='el'?'αποθήκευση':'save'} · ← ${lang==='el'?'ακύρωση':'cancel'}</div>`;}
+ else if(open==='room'){card=`<div class="card all"><div class="txt"><div class="k">SETUP<span class="ver">${lang==='el'?'Έκδοση εφαρμογής':'App version'} ${(()=>{try{return B&&B.version?B.version():'—'}catch(e){return '—'}})()}${LATEST&&newer()?` · ${lang==='el'?'νέα':'new'} ${LATEST.version}`:''}</span></div><h2>${lang==='el'?'Δωμάτιο αυτής της τηλεόρασης':'Room of this TV'}</h2><div class="grid">${ROOMS.map((x,i)=>`<div class="gapp${i===ri?' f':''}" style="font-size:40px">${x}</div>`).join('')}${SETX.map((x,j)=>`<div class="gapp${ROOMS.length+j===ri?' f':''}" style="font-size:24px">${x[1]}</div>`).join('')}</div></div></div><div class="back">OK = ${lang==='el'?'αποθήκευση':'save'} · ← ${lang==='el'?'ακύρωση':'cancel'}</div>`;}
  else if(open==='all'){
   const list=installed;
   card=`<div class="card all"><div class="txt"><div class="k">${pick?(lang==='el'?'ΕΠΙΛΕΞΤΕ ΤΗΝ ΕΦΑΡΜΟΓΗ LIVE TV':'CHOOSE THE LIVE TV APP'):up(T.all)}</div>${list.length?`<div class="grid">${list.map((a,i)=>`<div class="gapp${i===gi?' f':''}">${a.img?`<img src="${a.img}">`:''}${a.img?'':a.label}</div>`).join('')}</div>`:`<div class="empty">${lang==='el'?'Οι εφαρμογές εμφανίζονται μόνο στην τηλεόραση.':'Apps are shown on the TV only.'}</div>`}</div></div><div class="back">${T.back}</div>`;
