@@ -107,7 +107,8 @@ public class MainActivity extends Activity {
             if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() > 0 && !backLong
                     && e.getEventTime() - backDown > 3000) {
                 backLong = true;
-                new Bridge().openSettings("access");
+                boolean now = !getSharedPreferences("tv", MODE_PRIVATE).getBoolean("paused", false);
+                new Bridge().setPaused(now);
             }
             if (e.getAction() == KeyEvent.ACTION_UP) {
                 if (!backLong) onBackPressed();
@@ -349,6 +350,27 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public boolean paused() { return getSharedPreferences("tv", MODE_PRIVATE).getBoolean("paused", false); }
+
+        @JavascriptInterface
+        public void setPaused(boolean p) {
+            getSharedPreferences("tv", MODE_PRIVATE).edit().putBoolean("paused", p).apply();
+            h.post(() -> {
+                Toast.makeText(MainActivity.this, p ? "INCORSO Home: OFF · Home goes to the Google TV menu" : "INCORSO Home: ON", Toast.LENGTH_LONG).show();
+                if (p) {
+                    // go to the TV's own home screen
+                    Intent hm = new Intent(Intent.ACTION_MAIN); hm.addCategory(Intent.CATEGORY_HOME);
+                    for (ResolveInfo r : getPackageManager().queryIntentActivities(hm, 0)) {
+                        if (getPackageName().equals(r.activityInfo.packageName)) continue;
+                        Intent g = new Intent(Intent.ACTION_MAIN); g.addCategory(Intent.CATEGORY_HOME);
+                        g.setClassName(r.activityInfo.packageName, r.activityInfo.name);
+                        try { open(g); return; } catch (Exception ignored) { }
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
         public boolean accessOn() {
             try {
                 String s = android.provider.Settings.Secure.getString(getContentResolver(), android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
@@ -357,6 +379,6 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "1.4"; }
+        public String version() { return "1.5"; }
     }
 }
