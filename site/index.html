@@ -251,6 +251,12 @@ body.dark .back{color:rgba(255,255,255,.6)}
 .tiles .tile b{font-size:29px;letter-spacing:.02em;text-align:center;white-space:nowrap}
 .tiles .tile small{font-size:17px;white-space:nowrap}
 .tiles{gap:16px}
+
+/* welcome block on dark frosted glass */
+body.dark:not(.noguest) .hero{left:50%!important;right:auto!important;transform:translateX(-50%);width:auto;min-width:900px;padding:34px 70px 30px;border-radius:36px;background:rgba(18,18,20,.30);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.32)}
+body.dark:not(.noguest) .hero{top:150px!important;padding:28px 64px 24px}
+body.dark.hasnote:not(.open) .hero{left:calc(50% - 170px)!important}
+body.dark:not(.noguest) .hero .gpick{white-space:nowrap;font-size:23px;letter-spacing:.12em;margin-top:14px;padding:10px 30px}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
@@ -379,7 +385,7 @@ function render(){
  const hero=open?'':`<div class="hero">${heroTop}</div>`+tiles;
  const fi=appKeys.indexOf(focus);const off=fi<0?0:Math.max(0,(fi+1)*306-18-1700);
  const apps=`<div class="apps"><div class="track" style="transform:translateX(-${off}px)">${APPS.map(a=>{const img=a.inst&&a.inst.img;const k=a[0];const cls='a'+(k==='tv'?' tv':'')+(a[2]?' br':'')+(img?' has-img':'')+(focus===k?' f':'');return `<div class="${cls}" style="${a[2]&&!img?'background:'+a[2]:''}">${img?`<img src="${img}">`:''}${k==='tv'?'📺 '+a[1]+'<small>'+T.tvs+'</small>':a[1]}</div>`}).join('')}</div></div>`;
- document.body.className=(open?'open':'')+(name?'':' noguest')+' dark';
+ document.body.className=(open?'open':'')+(name?'':' noguest')+' dark'+(gnote&&name?' hasnote':'');
  document.getElementById('app').innerHTML=`<div class="photo r201" style="background-image:url(bg-201.webp)"></div><div class="top"><img class="logo" src="logo-white.webp">${gnote&&name&&!open?`<div class="gnote ns-${gns}"><div class="nk">✉ ${lang==='el'?'ΣΗΜΕΙΩΣΗ ΓΙΑ ΕΣΑΣ':'A NOTE FOR YOU'}</div><p>${gnote.replace(/</g,'&lt;')}</p><div class="ns">— Christos</div></div>`:''}<div class="tr">${wxHtml()}<div class="clock">${time}<small>${day}</small></div></div></div>${hero}${card}${apps}`;
 }
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2500);}
