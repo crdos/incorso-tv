@@ -235,6 +235,10 @@ body.dark .back{color:rgba(255,255,255,.6)}
 .wxr span{text-align:center;color:rgba(255,255,255,.8)}
 .wxr .bar{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}
 .wxr .bar u{position:absolute;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#7CC4F5,#F5C06B)}
+
+.back .dots{display:inline-block;margin:0 22px 0 0;vertical-align:2px}
+.back .dots i{display:inline-block;width:10px;height:10px;border-radius:5px;margin:0 6px;background:rgba(255,255,255,.3);transition:all .2s}
+.back .dots i.on{width:30px;background:#fff}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
@@ -246,13 +250,13 @@ const T={
   stayT:'Your stay',ciV:'from 14:00',ciS:'Self check-in at any hour · no reception',coV:'by 11:00',coS:'Just leave the room, no keys to return',pk:'Parking',pkV:'Free parking on the nearby side streets',pkS:'Please do not park on the pedestrian street in front of the main entrance',hl:'Need anything?',hlV:'WhatsApp +30 697 483 1090',hlS:'Christos · any time',ci:'Check-in',co:'Check-out',by:'by 11:00',rm:'Room',keys:'Just leave the room, no keys to return.',help:'Need anything?',stayQ:'Need anything? Scan to chat<span>WhatsApp · Christos<br>+30 697 483 1090</span>',
   trT:'Airport & Ports Taxi',trL:'Private taxi to and from Athens Airport and the ports.',ride:'Airport',price:'25 € per ride',pax:'Passengers',paxV:'1–4',hrs:'Available',hrsV:'24 hours a day',alt:'Alternatively, you can book Uber, Free Now or Bolt yourself.',oth:'Need a ride to central Athens or anywhere else?',othV:'Message our transfer partner on WhatsApp<br><b>Eleni Tzouli · +30 698 422 8224</b>',book:'Book online',trQ:'Scan to book<span>from your phone</span>',
   lgT:'Around you, on foot',lgL:'Everything you need is a short walk away.',lgQ:'Beaches, sights, nightlife and more<span>Scan for the full local guide</span>',G:[['🛒','Mini market','AB Go · open until 23:00','50 m'],['☕','Fragos Cafe','Breakfast & coffee · main square','50 m'],['💊','Pharmacies & bakeries','Main square','100 m'],['⛪','Church of St John','Main square · design by Ziller','100 m'],['🥙','Kalogiros','Souvlaki · main square','100 m'],['🍔','Sindetiras','Grill & burgers, courtyard · main square','200 m'],['🍲','Pame Petalo','Greek cuisine · main square','200 m'],['🏬','Supermarket','AB Vasilopoulos','600 m']],
-  back:'Press ← to go back',need:'Need anything? WhatsApp',chr:'Christos',tv:'Live TV',tvs:'TV channels',all:'All apps',loc:'en-GB'},
+  back:'Press ← to go back',browse:'◀ ▶ more cards · Back to close',need:'Need anything? WhatsApp',chr:'Christos',tv:'Live TV',tvs:'TV channels',all:'All apps',loc:'en-GB'},
  el:{wel:'Καλώς ήρθατε',room:'Δωμάτιο',tabs:['Wi-Fi','Διαμονή','Μεταφορές','Local guide','Κράτηση online'],tsub:['Σύνδεση με QR','Check-in · Check-out','Ταξί αεροδρόμιο & λιμάνια','Γύρω σας','Η επόμενη διαμονή σας'],pkL:'Η ΜΕΤΑΦΟΡΑ ΣΑΣ',bkT:'Κλείστε την επόμενη διαμονή σας',bkL:'Θα ξανάρθετε; Κάντε κράτηση απευθείας στο INCORSO.',bkR:'Κράτηση',bkRV:'Online, για όλα τα δωμάτια',bkW:'Website',bkQ:'Σκανάρετε για κράτηση<span>της επόμενης διαμονής σας</span>',
   wifiT:'Σύνδεση στο Wi-Fi',wifiL:'Δωρεάν γρήγορο Wi-Fi στο δωμάτιό σας.',nw:'Δίκτυο',pw:'Κωδικός',wifiQ:'Σκανάρετε με την κάμερα<span>για αυτόματη σύνδεση</span>',
   stayT:'Η διαμονή σας',ciV:'από τις 14:00',ciS:'Self check-in οποιαδήποτε ώρα · χωρίς reception',coV:'έως τις 11:00',coS:'Απλώς αφήνετε το δωμάτιο, χωρίς κλειδιά',pk:'Parking',pkV:'Δωρεάν στους κοντινούς παράλληλους δρόμους',pkS:'Παρακαλούμε όχι στον πεζόδρομο μπροστά από την κεντρική είσοδο',hl:'Χρειάζεστε κάτι;',hlV:'WhatsApp +30 697 483 1090',hlS:'Χρήστος · οποιαδήποτε ώρα',ci:'Check-in',co:'Check-out',by:'έως 11:00',rm:'Δωμάτιο',keys:'Απλώς αφήνετε το δωμάτιο, χωρίς κλειδιά.',help:'Χρειάζεστε κάτι;',stayQ:'Χρειάζεστε κάτι; Σκανάρετε<span>WhatsApp · Χρήστος<br>+30 697 483 1090</span>',
   trT:'Ταξί αεροδρόμιο & λιμάνια',trL:'Ιδιωτικό ταξί από και προς το αεροδρόμιο της Αθήνας και τα λιμάνια.',ride:'Αεροδρόμιο',price:'25 € η διαδρομή',pax:'Επιβάτες',paxV:'1–4',hrs:'Διαθέσιμο',hrsV:'24 ώρες το 24ωρο',alt:'Εναλλακτικά, μπορείτε να κλείσετε μόνοι σας Uber, Free Now ή Bolt.',oth:'Χρειάζεστε μεταφορά στο κέντρο της Αθήνας ή οπουδήποτε αλλού;',othV:'Στείλτε μήνυμα στο WhatsApp της συνεργάτιδάς μας<br><b>Ελένη Τζούλη · +30 698 422 8224</b>',book:'Κράτηση online',trQ:'Σκανάρετε για κράτηση<span>από το κινητό σας</span>',
   lgT:'Γύρω σας, με τα πόδια',lgL:'Ό,τι χρειάζεστε είναι λίγα βήματα μακριά.',lgQ:'Παραλίες, αξιοθέατα, διασκέδαση και άλλα<span>Σκανάρετε για τον πλήρη οδηγό</span>',G:[['🛒','Mini market','AB Go · ανοιχτό έως τις 23:00','50 μ.'],['☕','Φράγκος Cafe','Πρωινό & καφές · πλατεία','50 μ.'],['💊','Φαρμακεία & φούρνοι','Κεντρική πλατεία','100 μ.'],['⛪','Άγιος Ιωάννης','Ναός στην πλατεία · σχέδιο Ziller','100 μ.'],['🥙','Καλόγηρος','Σουβλάκι · πλατεία','100 μ.'],['🍔','Συνδετήρας','Κρέατα & burgers, με αυλή · πλατεία','200 μ.'],['🍲','Πάμε Πέταλο','Ελληνική κουζίνα · πλατεία','200 μ.'],['🏬','Σούπερ μάρκετ','ΑΒ Βασιλόπουλος','600 μ.']],
-  back:'Πατήστε ← για επιστροφή',need:'Χρειάζεστε κάτι; WhatsApp',chr:'Χρήστος',tv:'Τηλεόραση',tvs:'Κανάλια',all:'Εφαρμογές',loc:'el-GR'}}[lang];
+  back:'Πατήστε ← για επιστροφή',browse:'◀ ▶ περισσότερες κάρτες · Back για κλείσιμο',need:'Χρειάζεστε κάτι; WhatsApp',chr:'Χρήστος',tv:'Τηλεόραση',tvs:'Κανάλια',all:'Εφαρμογές',loc:'el-GR'}}[lang];
 const now0=q.get('now');
 const up=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
 const dd=s=>new Date(s+'T12:00').toLocaleDateString(T.loc,{weekday:'short',day:'numeric',month:'short'}).replace(',','');
@@ -279,7 +283,7 @@ function cards(){return{
  wifi:[T.tabs[0],T.wifiT,T.wifiL,r(T.nw,'INCORSO')+r(T.pw,'stayincorso24'),'qr-wifi.svg',T.wifiQ],
  stay:[T.tabs[1],T.stayT,from&&to?`${up(T.rm)} ${room} · ${dd(from)} → ${dd(to)}`:`${up(T.rm)} ${room}`,'<div class="boxes b3">'+bx('🕑',T.ci,T.ciV,T.ciS)+bx('🔑',T.co,T.coV,T.coS)+bx('🅿️',T.pk,T.pkV,T.pkS)+'</div>','',''],
  taxi:[T.tabs[2],T.trT,T.trL,r(T.ride,T.price)+r(T.pax,T.paxV)+r(T.hrs,T.hrsV)+r(T.book,'transfer.incorso.gr')+`<div class="oth"><div>${T.oth}</div><div class="ov2">${T.othV}</div></div><div class="alt">${T.alt}</div>`,'qr-taxi.svg',T.trQ],
- guide:[T.tabs[3],T.lgT,T.lgL,'<div class="boxes b4">'+T.G.map(g=>`<div class="bx gb"><div class="gtop"><span class="bi">${g[0]}</span><span class="gd">${g[3]}</span></div><div class="bv">${g[1]}</div><div class="bs">${g[2]}</div></div>`).join('')+'</div>','qr-guide.svg',T.lgQ],
+ guide:[T.tabs[3],T.lgT,T.lgL,'<div class="boxes b4">'+T.G.map(g=>`<div class="bx gb"><div class="gtop"><span class="bi">${g[0]}</span><span class="gd">${g[3]}</span></div><div class="bv">${g[1]}</div><div class="bs">${String(g[2]).split(' · ').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' · ')}</div></div>`).join('')+'</div>','qr-guide.svg',T.lgQ],
  book:[T.tabs[4],T.bkT,T.bkL,r(T.bkR,T.bkRV)+r(T.bkW,'www.incorso.gr'),'qr-book.svg',T.bkQ]};}
 const ROOMS=['101','102','201','202','301'];let LATEST=null;const instV=()=>{try{return B&&B.version?B.version():''}catch(e){return ''}};const newer=()=>LATEST&&instV()&&LATEST.code>Math.round(parseFloat(instV())*10);
 const SETX0=[['livetv','📺 '+(lang==='el'?'Εφαρμογή Live TV':'Live TV app')],['settings','⚙ '+(lang==='el'?'Ρυθμίσεις':'Settings')],['access',(lang==='el'?'Προσβασιμότητα':'Accessibility')]];
@@ -340,7 +344,7 @@ function render(){
   const list=installed;
   card=`<div class="card all"><div class="txt"><div class="k">${pick?(lang==='el'?'ΕΠΙΛΕΞΤΕ ΤΗΝ ΕΦΑΡΜΟΓΗ LIVE TV':'CHOOSE THE LIVE TV APP'):up(T.all)}</div>${list.length?`<div class="grid">${list.map((a,i)=>`<div class="gapp${i===gi?' f':''}">${a.img?`<img src="${a.img}">`:''}${a.img?'':a.label}</div>`).join('')}</div>`:`<div class="empty">${lang==='el'?'Οι εφαρμογές εμφανίζονται μόνο στην τηλεόραση.':'Apps are shown on the TV only.'}</div>`}</div></div><div class="back">${T.back}</div>`;
  }else if(open&&C[open]){const c=C[open];
-  card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')||c[3].startsWith('<div class="boxes')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back">${T.back}</div>`;}
+  card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')||c[3].startsWith('<div class="boxes')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back"><span class="dots">${ids.map(d=>`<i class="${d===open?'on':''}"></i>`).join('')}</span>${T.browse}</div>`;}
  const tiles=`<div class="tiles">${ids.map((id,i)=>`<div class="tile${focus===id?' f':''}">${IC[id]}<b>${T.tabs[TI.indexOf(id)]}</b><small>${T.tsub[TI.indexOf(id)]}</small></div>`).join('')}</div>`;
  const heroTop=name?`<div class="wel">${up(T.wel)}</div><div class="name">${name}</div><div class="room2">${up(T.room)} ${room}</div>${from&&to?`<div class="dates">${dl(from)} → ${dl(to)}</div>`:''}${times()}`:`<div class="wel big">${up(T.wel)}</div><img class="genlogo" src="logo-white.png" alt="INCORSO"><div class="room2">${up(T.room)} ${room}</div>`;
  const hero=open?'':`<div class="hero">${heroTop}</div>`+tiles;
@@ -378,7 +382,7 @@ document.addEventListener('keydown',e=>{
   else return;
   e.preventDefault();render();return;}
  if(k==='Escape'||k==='Backspace'||c===27||c===8){back();e.preventDefault();return;}
- if(open){if(k==='Enter'||c===13||c===23){back();e.preventDefault();}return;}
+ if(open){if(ids.includes(open)&&(k==='ArrowRight'||c===39||k==='ArrowLeft'||c===37)){const j=ids.indexOf(open)+((k==='ArrowRight'||c===39)?1:-1);if(j>=0&&j<ids.length){open=ids[j];focus=open;render();}e.preventDefault();return;}if(k==='Enter'||c===13||c===23){back();e.preventDefault();}return;}
  if(focus==='wx'){if(k==='ArrowDown'||c===40){focus=lastTile||'stay';render();}else if(k==='Enter'||c===13||c===23)activate('wx');e.preventDefault();return;}
  if((k==='ArrowUp'||c===38)&&ids.includes(focus)&&WX){lastTile=focus;focus='wx';render();e.preventDefault();return;}
  const inTiles=ids.includes(focus);
