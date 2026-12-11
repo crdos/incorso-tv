@@ -205,6 +205,36 @@ body.dark .gapp{background:rgba(255,255,255,.1);border:none;color:#fff;transitio
 body.dark .gapp.f{background:#fff;color:#1d1d1f;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:scale(1.05)}
 body.dark .hero .gpick{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.22);color:#fff}
 body.dark .back{color:rgba(255,255,255,.6)}
+
+.top .tr{display:flex;align-items:center;gap:34px}
+.wx{display:flex;align-items:center;gap:14px;padding-right:34px;border-right:1px solid rgba(255,255,255,.35);height:62px}
+.wx svg{width:46px;height:46px;color:#fff}
+.wx b{display:block;font-weight:300;font-size:44px;line-height:1}
+.wx small{display:block;font-size:16px;font-weight:500;letter-spacing:.14em;margin-top:8px;opacity:.9}
+
+.wx{transition:transform .2s ease,background .2s ease;border-radius:22px}
+.wx.f{height:auto;background:#fff;color:#1d1d1f;padding:12px 26px;border-right:none;transform:scale(1.06);box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.wx.f svg{color:#A07D45}
+.card.wxc{width:1500px;left:210px;transform:none;padding:40px 60px 30px;display:block;top:160px;height:auto;bottom:auto}
+.wxc .k{margin-bottom:14px}
+.wxnow{display:flex;align-items:center;gap:26px;color:#fff}
+.wxnow svg{color:#fff}
+.wxt{font-size:86px;font-weight:200;line-height:1}
+.wxd b{display:block;font-size:40px;font-weight:600}
+.wxd span{display:block;font-size:22px;color:rgba(255,255,255,.66);margin-top:8px;letter-spacing:.04em}
+.wxh{display:grid;grid-template-columns:repeat(12,1fr);margin-top:22px;padding:16px 10px;background:rgba(255,255,255,.07);border-radius:24px;text-align:center;color:#fff}
+.wxh small{display:block;font-size:20px;font-weight:600;color:rgba(255,255,255,.7)}
+.wxh svg{margin:8px auto 6px;display:block}
+.wxh b{display:block;font-size:28px;font-weight:500}
+.wxh i{display:block;font-style:normal;font-size:17px;color:#8EC9FF;margin-top:4px}
+.wxdays{margin-top:10px}
+.wxr{display:grid;grid-template-columns:240px 70px 130px 70px 1fr 70px;align-items:center;gap:18px;padding:9px 10px;border-top:1px solid rgba(255,255,255,.12);color:#fff;font-size:28px}
+.wxr:first-child{border-top:none}
+.wxr b{font-weight:600}
+.wxr i{font-style:normal;font-size:20px;color:#8EC9FF}
+.wxr span{text-align:center;color:rgba(255,255,255,.8)}
+.wxr .bar{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}
+.wxr .bar u{position:absolute;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#7CC4F5,#F5C06B)}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
@@ -265,12 +295,46 @@ function times(){
   s+=`<div class="gpick">🚖 ${T.pkL}<b class="ok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2EAD5B"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b><i>·</i>${d}<i>·</i>${p[1]||''}${dest?'<i>·</i>→ '+up(dest):''}</div>`;}
  return s;
 }
+
+const nowD=()=>now0?new Date(now0):new Date();
+let WX=null,lastTile='stay';try{WX=JSON.parse(localStorage.getItem('wx')||'null')}catch(e){}
+if(q.get('wx')){const a=q.get('wx').split(',').map(Number);WX={c:a[0],t:a[1],h:a[2],l:a[3],d:a[4]??1,w:12,at:Date.now(),hr:[],dy:[]};
+ const b=nowD();b.setMinutes(0,0,0);const cs=[0,0,1,2,2,3,3,2,1,0,0,0];for(let i=-1;i<60;i++){const t=new Date(b.getTime()+i*3600e3);const hh=t.getHours();WX.hr.push([t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')+'T'+String(hh).padStart(2,'0')+':00',a[1]+Math.sin((hh-9)/24*6.28)*4-2,cs[(i+12)%12],i>20&&i<30?60:10,hh>=7&&hh<17?1:0]);}
+ for(let i=0;i<4;i++){const t=new Date(nowD().getTime()+i*864e5);WX.dy.push([t.toISOString().slice(0,10),[0,61,2,3][i],a[2]-[0,4,1,0][i],a[3]-[0,2,1,0][i],[5,80,20,10][i]]);}}
+const WI={sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+ pc:'<path d="M8 3.5v1.6M3.6 8H2M4.9 4.9l1.1 1.1M12.1 4.9l-1.1 1.1"/><path d="M5.6 10.4A3.4 3.4 0 0 1 11.4 7"/><path d="M8.5 20h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.2A2.9 2.9 0 0 0 8.5 20z"/>',
+ cloud:'<path d="M7 19h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 19z"/>',
+ fog:'<path d="M4 9h16M3 13h18M5 17h14"/>',
+ rain:'<path d="M7 15h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5"/>',
+ snow:'<path d="M7 15h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M8 19h.01M12 20h.01M16 19h.01"/>',
+ storm:'<path d="M7 15h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M12.5 15l-2 3.5h3l-2 3"/>'};
+function wxIcon(c,d){if(c<=1)return d?'sun':'moon';if(c<=2)return d?'pc':'cloud';if(c<=3)return 'cloud';if(c<=48)return 'fog';if(c>=95)return 'storm';if((c>=71&&c<=77)||c===85||c===86)return 'snow';return 'rain';}
+
+const WD={en:{0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',51:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',80:'Showers',95:'Thunderstorm'},el:{0:'Αίθριος',1:'Κυρίως αίθριος',2:'Λίγα σύννεφα',3:'Συννεφιά',45:'Ομίχλη',51:'Ψιχάλα',61:'Βροχή',63:'Βροχή',65:'Δυνατή βροχή',71:'Χιόνι',80:'Μπόρες',95:'Καταιγίδα'}};
+function wxDesc(c){const m=WD[lang];const ks=Object.keys(m).map(Number).filter(k=>k<=c);return m[ks[ks.length-1]]||'';}
+function wxSvg(c,d,s){return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${WI[wxIcon(c,d)]}</svg>`;}
+function wxCard(){if(!WX||!WX.hr)return `<div class="card all"><div class="txt"><div class="k">${lang==='el'?'ΚΑΙΡΟΣ':'WEATHER'}</div><h2>${lang==='el'?'Δεν υπάρχουν δεδομένα ακόμα':'No data yet'}</h2></div></div>`;
+ const pad=n=>String(n).padStart(2,'0'),nowKey=`${nowD().getFullYear()}-${pad(nowD().getMonth()+1)}-${pad(nowD().getDate())}T${pad(nowD().getHours())}:00`;
+ let s=WX.hr.findIndex(r=>r[0]===nowKey);if(s<0)s=0;const hrs=WX.hr.slice(s,s+12);
+ const tmin=Math.min(...WX.dy.slice(0,3).map(d=>d[3])),tmax=Math.max(...WX.dy.slice(0,3).map(d=>d[2]));
+ const dn=(d,i)=>i===0?(lang==='el'?'Σήμερα':'Today'):i===1?(lang==='el'?'Αύριο':'Tomorrow'):new Date(d+'T12:00').toLocaleDateString(T.loc,{weekday:'long'});
+ return `<div class="card wxc"><div class="k">${lang==='el'?'ΚΑΙΡΟΣ · ΜΑΡΚΟΠΟΥΛΟ':'WEATHER · MARKOPOULO'}</div>
+ <div class="wxnow">${wxSvg(WX.c,WX.d,96)}<div class="wxt">${Math.round(WX.t)}°</div><div class="wxd"><b>${wxDesc(WX.c)}</b><span>↑ ${Math.round(WX.h)}° · ↓ ${Math.round(WX.l)}°${WX.w!=null?` · ${lang==='el'?'Άνεμος':'Wind'} ${Math.round(WX.w)} km/h`:''}</span></div></div>
+ <div class="wxh">${hrs.map((r,i)=>`<div><small>${i===0?(lang==='el'?'Τώρα':'Now'):r[0].slice(11,13)}</small>${wxSvg(r[2],r[4],44)}<b>${Math.round(r[1])}°</b><i>${r[3]>=20?r[3]+'%':'&nbsp;'}</i></div>`).join('')}</div>
+ <div class="wxdays">${WX.dy.slice(0,3).map((d,i)=>{const L=(d[3]-tmin)/(tmax-tmin||1)*100,W=(d[2]-d[3])/(tmax-tmin||1)*100;return `<div class="wxr"><b>${dn(d[0],i)}</b>${wxSvg(d[1],1,48)}<i>${d[4]>=20?'💧 '+d[4]+'%':''}</i><span>${Math.round(d[3])}°</span><div class="bar"><u style="left:${L}%;width:${Math.max(W,4)}%"></u></div><span>${Math.round(d[2])}°</span></div>`}).join('')}</div>
+ </div><div class="back">${T.back}</div>`;}
+function wxHtml(){if(!WX||Date.now()-WX.at>6*3600e3)return '';
+ return `<div class="wx${focus==='wx'?' f':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${WI[wxIcon(WX.c,WX.d)]}</svg><div><b>${Math.round(WX.t)}°</b><small>↑ ${Math.round(WX.h)}° · ↓ ${Math.round(WX.l)}°</small></div></div>`;}
+function wxLoad(){if(q.get('wx'))return;fetch('https://api.open-meteo.com/v1/forecast?latitude=37.8857&longitude=23.9306&current=temperature_2m,weather_code,is_day,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FAthens&forecast_days=4')
+ .then(r=>r.json()).then(j=>{WX={c:j.current.weather_code,t:j.current.temperature_2m,h:j.daily.temperature_2m_max[0],l:j.daily.temperature_2m_min[0],d:j.current.is_day,w:j.current.wind_speed_10m,at:Date.now(),hr:j.hourly.time.map((t,i)=>[t,j.hourly.temperature_2m[i],j.hourly.weather_code[i],j.hourly.precipitation_probability[i],j.hourly.is_day[i]]),dy:j.daily.time.map((t,i)=>[t,j.daily.weather_code[i],j.daily.temperature_2m_max[i],j.daily.temperature_2m_min[i],j.daily.precipitation_probability_max[i]])};try{localStorage.setItem('wx',JSON.stringify(WX))}catch(e){}if(!open)render();}).catch(()=>{});}
 function render(){
  const now=now0?new Date(now0):new Date();
  const time=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
  const day=up(now.toLocaleDateString(T.loc,{weekday:'long',day:'numeric',month:'long'}).replace(',',''));
  const C=cards();let card='';
- if(open==='pin'){card=`<div class="card all" style="width:900px;left:510px;transform:none"><div class="txt"><div class="k">SETUP · ${up(T.room)} ${pinRoom}</div><h2>PIN</h2><div style="font-size:56px;font-weight:600;letter-spacing:.4em;margin:16px 0 6px;min-height:70px">${pin.replace(/./g,'●')||'&nbsp;'}</div><div class="grid" style="grid-template-columns:repeat(3,1fr)">${PK.map((d,i)=>`<div class="gapp${i===pk?' f':''}" style="font-size:40px;height:110px">${d}</div>`).join('')}</div></div></div>`;}
+ if(open==='wx'){card=wxCard();}
+ else if(open==='pin'){card=`<div class="card all" style="width:900px;left:510px;transform:none"><div class="txt"><div class="k">SETUP · ${up(T.room)} ${pinRoom}</div><h2>PIN</h2><div style="font-size:56px;font-weight:600;letter-spacing:.4em;margin:16px 0 6px;min-height:70px">${pin.replace(/./g,'●')||'&nbsp;'}</div><div class="grid" style="grid-template-columns:repeat(3,1fr)">${PK.map((d,i)=>`<div class="gapp${i===pk?' f':''}" style="font-size:40px;height:110px">${d}</div>`).join('')}</div></div></div>`;}
  else if(open==='room'){card=`<div class="card all"><div class="txt"><div class="k">SETUP</div><h2>${lang==='el'?'Δωμάτιο αυτής της τηλεόρασης':'Room of this TV'}</h2><div class="grid">${ROOMS.map((x,i)=>`<div class="gapp${i===ri?' f':''}" style="font-size:40px">${x}</div>`).join('')}${SETX.map((x,j)=>`<div class="gapp${ROOMS.length+j===ri?' f':''}" style="font-size:24px">${x[1]}</div>`).join('')}</div></div></div><div class="back">OK = ${lang==='el'?'αποθήκευση':'save'} · ← ${lang==='el'?'ακύρωση':'cancel'}</div>`;}
  else if(open==='all'){
   const list=installed;
@@ -283,11 +347,12 @@ function render(){
  const fi=appKeys.indexOf(focus);const off=fi<0?0:Math.max(0,(fi+1)*306-18-1700);
  const apps=`<div class="apps"><div class="track" style="transform:translateX(-${off}px)">${APPS.map(a=>{const img=a.inst&&a.inst.img;const k=a[0];const cls='a'+(k==='tv'?' tv':'')+(a[2]?' br':'')+(img?' has-img':'')+(focus===k?' f':'');return `<div class="${cls}" style="${a[2]&&!img?'background:'+a[2]:''}">${img?`<img src="${img}">`:''}${k==='tv'?'📺 '+a[1]+'<small>'+T.tvs+'</small>':a[1]}</div>`}).join('')}</div></div>`;
  document.body.className=(open?'open':'')+(name?'':' noguest')+' dark';
- document.getElementById('app').innerHTML=`<div class="photo r201" style="background-image:url(bg-201.webp)"></div><div class="top"><img class="logo" src="logo-white.png"><div class="clock">${time}<small>${day}</small></div></div>${hero}${card}${apps}`;
+ document.getElementById('app').innerHTML=`<div class="photo r201" style="background-image:url(bg-201.webp)"></div><div class="top"><img class="logo" src="logo-white.png"><div class="tr">${wxHtml()}<div class="clock">${time}<small>${day}</small></div></div></div>${hero}${card}${apps}`;
 }
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2500);}
 const appKeys=APPS.map(a=>a[0]);
 function activate(k){
+ if(k==='wx'){open='wx';render();return;}
  if(ids.includes(k)){open=k;render();return;}
  if(k==='all'){open='all';gi=0;render();return;}
  if(k==='tv'){if(B)B.liveTv();else toast('Live TV');return;}
@@ -314,6 +379,8 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();render();return;}
  if(k==='Escape'||k==='Backspace'||c===27||c===8){back();e.preventDefault();return;}
  if(open){if(k==='Enter'||c===13||c===23){back();e.preventDefault();}return;}
+ if(focus==='wx'){if(k==='ArrowDown'||c===40){focus=lastTile||'stay';render();}else if(k==='Enter'||c===13||c===23)activate('wx');e.preventDefault();return;}
+ if((k==='ArrowUp'||c===38)&&ids.includes(focus)&&WX){lastTile=focus;focus='wx';render();e.preventDefault();return;}
  const inTiles=ids.includes(focus);
  const row=inTiles?ids:appKeys;let i=row.indexOf(focus);
  if(k==='ArrowRight'||c===39)i=Math.min(row.length-1,i+1);
@@ -341,5 +408,5 @@ async function syncGuest(){
    location.replace(location.pathname+'?'+u.toString());}
  }catch(e){}
 }
-syncGuest();setInterval(syncGuest,120000);
+syncGuest();setInterval(syncGuest,120000);wxLoad();setInterval(wxLoad,1800000);
 </script></body></html>
