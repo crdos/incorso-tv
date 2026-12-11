@@ -25,7 +25,11 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Build APK
-        run: gradle :app:assembleRelease --no-daemon --stacktrace
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          if [ -z "$KS_PASS" ]; then echo 'KS_PASS secret missing'; exit 1; fi
+          gradle :app:assembleRelease --no-daemon --stacktrace
       - name: Prepare site
         run: |
           mkdir -p _site

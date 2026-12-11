@@ -6,15 +6,15 @@ android {
         applicationId 'gr.incorso.tv'
         minSdk 21
         targetSdk 34
-        versionCode 7
-        versionName '0.7'
+        versionCode 8
+        versionName '0.8'
     }
     signingConfigs {
         test {
-            storeFile file('incorso-test.keystore')
-            storePassword 'incorsotv'
+            storeFile file('incorso-release.keystore')
+            storePassword (System.getenv('KS_PASS') ?: '')
             keyAlias 'incorso'
-            keyPassword 'incorsotv'
+            keyPassword (System.getenv('KS_PASS') ?: '')
         }
     }
     buildTypes {
