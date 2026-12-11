@@ -41,7 +41,9 @@ public class MainActivity extends Activity {
     private static final String BASE = "https://crdos.github.io/incorso-tv/";
     private WebView web;
     private final Handler h = new Handler(Looper.getMainLooper());
-    private String appsJson = null;
+    private volatile String appsJson = null;
+    private long lastLoad = 0;
+    private volatile boolean pkgChanged = false;
     private long backDown = 0;
     private boolean backLong = false;
 
@@ -50,7 +52,7 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         web = new WebView(this);
         setContentView(web);
-        web.setBackgroundColor(0xFFF4F1EB);
+        web.setBackgroundColor(0xFF000000);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -70,6 +72,27 @@ public class MainActivity extends Activity {
         });
         web.setFocusable(true);
         web.requestFocus(View.FOCUS_DOWN);
+        // speed: the app banners are prepared in the background while the page loads
+        new Thread(() -> { try { String j = buildApps(); if (appsJson == null) appsJson = j; } catch (Exception ignored) { } }).start();
+        // an app installed or removed: rebuild the list on the next return
+        try {
+            android.content.IntentFilter f = new android.content.IntentFilter();
+            f.addAction(Intent.ACTION_PACKAGE_ADDED); f.addAction(Intent.ACTION_PACKAGE_REMOVED); f.addAction(Intent.ACTION_PACKAGE_REPLACED);
+            f.addDataScheme("package");
+            android.content.BroadcastReceiver rc = new android.content.BroadcastReceiver() {
+                @Override public void onReceive(android.content.Context c, Intent i) { pkgChanged = true; appsJson = null; }
+            };
+            if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(rc, f, android.content.Context.RECEIVER_EXPORTED);
+            else registerReceiver(rc, f);
+        } catch (Exception ignored) { }
+    }
+
+    private boolean online() {
+        try {
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            android.net.NetworkInfo n = cm == null ? null : cm.getActiveNetworkInfo();
+            return n != null && n.isConnected();
+        } catch (Exception e) { return true; }
     }
 
     private String room() {
@@ -78,14 +101,21 @@ public class MainActivity extends Activity {
     }
 
     private void loadPage() {
+        lastLoad = android.os.SystemClock.elapsedRealtime();
+        // no internet: show the last saved copy of the page instead of an error
+        web.getSettings().setCacheMode(online() ? WebSettings.LOAD_DEFAULT : WebSettings.LOAD_CACHE_ELSE_NETWORK);
         web.loadUrl(BASE + "?room=" + room() + "&tv=1&t=" + (System.currentTimeMillis() / 600000));
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        appsJson = null;
-        if (web != null) loadPage();
+        if (web != null) {
+            long now = android.os.SystemClock.elapsedRealtime();
+            // speed: back from Netflix / Live TV within 10 minutes = no full reload, just a quick refresh
+            if (lastLoad == 0 || pkgChanged || now - lastLoad > 600000) { pkgChanged = false; loadPage(); }
+            else web.evaluateJavascript("window.tvResume&&tvResume()", null);
+        }
         hideBars();
     }
 
@@ -326,6 +356,7 @@ public class MainActivity extends Activity {
                     }
                     Toast.makeText(MainActivity.this, "Accessibility → INCORSO TV → On", Toast.LENGTH_LONG).show();
                 }
+                getSharedPreferences("tv", MODE_PRIVATE).edit().putLong("graceUntil", android.os.SystemClock.elapsedRealtime() + 15 * 60000).apply();
                 PackageManager pm2 = getPackageManager();
                 java.util.List<Intent> tries = new java.util.ArrayList<>();
                 if ("access".equals(which)) {
@@ -379,6 +410,6 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "1.5"; }
+        public String version() { return "1.6"; }
     }
 }

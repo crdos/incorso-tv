@@ -54,6 +54,7 @@ public class HomeService extends AccessibilityService {
         CharSequence p = e.getPackageName();
         if (p == null || !launchers.contains(p.toString())) return;
         if (getSharedPreferences("tv", MODE_PRIVATE).getBoolean("paused", false)) return; // owner paused it from the hidden menu
+        if (SystemClock.elapsedRealtime() < getSharedPreferences("tv", MODE_PRIVATE).getLong("graceUntil", 0)) return; // owner is in Settings (opened from the hidden menu)
         if (p.toString().equals(getSharedPreferences("tv", MODE_PRIVATE).getString("livetv", ""))) return;
         long at = getSharedPreferences("tv", MODE_PRIVATE).getLong("launchAt", 0);
         if (SystemClock.elapsedRealtime() - at < 6000) return; // an app we just opened (e.g. Live TV) is starting
@@ -63,7 +64,7 @@ public class HomeService extends AccessibilityService {
     @Override
     protected boolean onKeyEvent(KeyEvent e) {
         if (e.getKeyCode() == KeyEvent.KEYCODE_HOME && !getSharedPreferences("tv", MODE_PRIVATE).getBoolean("paused", false)) {
-            if (e.getAction() == KeyEvent.ACTION_UP) openIncorso();
+            if (e.getAction() == KeyEvent.ACTION_UP) { getSharedPreferences("tv", MODE_PRIVATE).edit().putLong("graceUntil", 0).apply(); openIncorso(); }
             return true;
         }
         return false;
