@@ -347,6 +347,13 @@ body.dark:not(.noguest) .hero .gpick{background:rgba(0,0,0,.38);border-color:rgb
 .card.card.tx .r .v{font-size:34px}
 .card.card .ytr .yv{font-size:40px}
 .card.card.bk .lead .pct{font-size:36px}
+/* 14/12 · Local guide: same card size and QR as the other cards */
+.card.card.gd2{width:1640px;height:640px}
+.card.card.gd2 .qr{width:420px}
+.card.card.gd2 .qr img{width:300px;height:300px}
+.card.card.gd2 .txt{display:flex;flex-direction:column;justify-content:center}
+/* QR always at the same height on every card, whatever the caption length */
+.card.card .qr{justify-content:flex-start;padding-top:129px}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
