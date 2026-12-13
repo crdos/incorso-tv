@@ -130,6 +130,47 @@ html,body{margin:0;width:100%!important;height:100%!important;overflow:hidden;ba
 .bx .bv{font-size:30px;font-weight:600;margin-top:6px;line-height:1.2}
 .bx .bs{font-size:18px;font-weight:500;color:#7A7F86;margin-top:8px;line-height:1.35}
 .card.wide{width:1300px}
+.ymore.tour{margin-top:34px}
+/* 14/12 · Transfers as three boxes, like the Local guide */
+.card.tx{width:1640px}.card.tx .qr{width:400px}.card.tx .qr img{width:280px;height:280px}
+.card.tx .txt:has(.txb){display:flex;flex-direction:column;justify-content:center}
+.card .txt .txb{margin-top:34px;gap:22px}
+.card .txt .txb .gb{padding:26px 26px 28px}
+.card .txt .txb .gb .bi{font-size:40px}
+.card .txt .txb .gb .gd{font-size:22px}
+.card .txt .txb .gb .bv{white-space:nowrap;font-size:36px;margin-top:16px;line-height:1.15}
+.card .txt .txb .gb .bs{font-size:22px;line-height:1.5;margin-top:14px;color:#C9CDD2}
+.card .txt .txb .gb .bs i{font-size:19px;color:#9A9EA5}
+.card .txt .txb .gb .bs .tp{display:inline-block;margin-top:10px;font-size:19px;color:#9A9EA5}
+.card .txt .txb .gb{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.card .txt .txb .gb .bs b{color:#E7CF9F;font-weight:600}
+.card .txt .txbook{margin-top:30px;font-size:26px;color:#B9BDC3}
+.card .txt .txbook b{color:#fff;font-weight:600}
+/* 14/12 · every card except the Local guide: text centred */
+.card:not(.gd2):not(.wx) .txt{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.card:not(.gd2):not(.wx) .boxes{width:100%}
+.card:not(.gd2):not(.wx) .bx{text-align:center}
+.card:not(.gd2):not(.wx) .bx .gtop{flex-direction:column;align-items:center;gap:10px}
+.card:not(.gd2):not(.wx) .rows,.card:not(.gd2):not(.wx) .ytr,.card:not(.gd2):not(.wx) .r{width:100%}
+.card:not(.gd2):not(.wx) .ytr{text-align:center}
+.card.tx .r{justify-content:center;gap:22px}
+/* 14/12 · Wi-Fi: centred like Book online */
+.card.wf .txt{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:52px 70px}
+.card.wf h2{font-size:60px}
+.card.wf .lead{font-size:27px;margin-top:18px}
+.card.wf .rows{width:100%;max-width:560px;margin-top:34px}
+.card.wf .r{justify-content:center;gap:22px;border:0;padding:12px 0}
+.card.wf .r .l{font-size:24px}
+.card.wf .r .v{font-size:40px}
+.lead .pct{display:inline-block;margin-top:14px;font-size:30px;font-weight:600;color:#E7CF9F}
+/* 14/12 · Book online: text centred in the left pane, bigger, less empty dark space */
+.card.bk .txt{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:52px 70px}
+.card.bk h2{font-size:60px}
+.card.bk .lead{font-size:27px;margin-top:18px}
+.card.bk .lead .pct{display:block;margin:26px auto 0;padding:16px 26px;border:2px solid rgba(231,207,159,.55);border-radius:18px;font-size:34px;line-height:1.25}
+.card.bk .rows{width:100%;max-width:520px;margin-top:30px}
+.card.bk .r{justify-content:center;gap:18px;border:0}
+.card.bk .r .v{font-size:32px}
 .card.wide .boxes{margin-top:30px}
 .card.gd2{width:1700px;height:auto;top:150px}
 .card.gd2 .qr{width:400px}
@@ -290,16 +331,16 @@ const q=new URLSearchParams(location.search);
 const lang=(q.get('lang')||'en')==='el'?'el':'en',room=q.get('room')||'202',name=q.get('name')||'',from=q.get('from')||'',to=q.get('to')||'',gci=q.get('ci')||'',gco=q.get('co')||'',gpk=q.get('pk')||'',gnote=q.get('note')||'',gns=q.get('ns')||'b';
 let focus=q.get('focus')||'tv',open=q.get('open')||null,gi=0;
 const T={
- en:{wel:'Welcome',room:'Room',tabs:['Wi-Fi','Stay info','Transfers','Local guide','Book online','Weather'],tsub:['Scan to connect','Check-in · Check-out','Airport & Ports Taxi','Around you','Your next stay','Next 3 days'],pkL:'YOUR RIDE',pkLs:'YOUR RIDES',bkT:'Book your next stay',bkL:'Coming back? Book directly with INCORSO.',bkR:'Online booking',bkRV:'Best price, booking direct',bkW:'Website',bkQ:'Scan to book<span>your next stay at INCORSO</span>',
+ en:{wel:'Welcome',room:'Room',tabs:['Wi-Fi','Stay info','Transfers','Local guide','Book online','Weather'],tsub:['Scan to connect','Check-in · Check-out','Airport & Ports Taxi','Around you','Your next stay','Next 3 days'],pkL:'YOUR RIDE',pkLs:'YOUR RIDES',bkT:'Book your next stay',bkL:'Coming back? Book direct with INCORSO<br><b class="pct">Up to 20% less than booking sites</b>',bkR:'Online booking',bkRV:'Up to 20% less than booking sites',bkW:'Website',bkQ:'Scan to book<span>your next stay at INCORSO</span>',
   wifiT:'Connect to Wi-Fi',wifiL:'Free high-speed Wi-Fi in your room.',nw:'Network',pw:'Password',wifiQ:'Scan with your phone camera<span>to connect automatically</span>',
   stayT:'Your stay',ciV:'from 14:00',ciS:'Anytime you wish · No reception',coV:'by 11:00',coS:'Just leave the room, nothing else needed',pk:'Free parking',pkV:'On nearby streets',pkS:'No payment – No ticket needed<br><b class="pw">Please do not park on the pedestrian street at the entrance</b>',hl:'Need anything?',hlV:'WhatsApp +30 697 483 1090',hlS:'Christos · any time',ci:'Check-in',co:'Check-out',by:'by 11:00',rm:'Room',keys:'Just leave the room, no keys to return.',help:'Need anything?',stayQ:'Need anything? Scan to chat<span>WhatsApp · Christos<br>+30 697 483 1090</span>',
-  yT:'Your transfer',yTs:'Your transfers',yB:'BOOKED',yBs:'BOOKED RIDES',yM:'Want to book another ride?',paxS:'passengers',trT:'Airport & Ports Taxi',trL:'Private taxi to and from Athens Airport and the ports.',ride:'Airport',price:'25 € per ride',pax:'Passengers',paxV:'1–4',hrs:'Available',hrsV:'24 hours a day',alt:'Alternatively, you can book Uber, Free Now or Bolt yourself.',oth:'Need a ride to central Athens or anywhere else?',othV:'Message our transfer partner on WhatsApp<br><b>Eleni Tzouli · +30 698 422 8224</b>',book:'Book online',tour:'Athens tour & other rides',tourV:'<span style="white-space:nowrap">WhatsApp +30 698 422 8224</span>',trQ:'Scan to book<span>Airport & Port taxi only</span>',
+  yT:'Your transfer',yTs:'Your transfers',yB:'BOOKED',yBs:'BOOKED RIDES',yM:'Want to book another ride?',paxS:'passengers',trT:'Airport & Ports Taxi',trL:'Private taxi to and from Athens Airport and the ports.',ride:'Airport',price:'25 € per ride',pax:'Passengers',paxV:'1–4',hrs:'Available',hrsV:'24 hours a day',alt:'Alternatively, you can book Uber, Free Now or Bolt yourself.',oth:'Need a ride to central Athens or anywhere else?',othV:'Message our transfer partner on WhatsApp<br><b>Eleni Tzouli · +30 698 422 8224</b>',book:'Book online',tour:'Other rides · Porto Rafti, Athens Center, Sounio',xA:'Airport',xAv:'25 €',xAs:'Athens Airport<br>Per ride · 1–4 passengers<br>Day or night, 24/7',xP:'Ports',xPv:'from 40 €',xPs:'Rafina 40 €<br>Lavrio 45 €<br>Piraeus 60 €<br><i>Indicative prices</i>',xT:'Taxi',xTv:'Other rides',xTs:'Porto Rafti · Sounio<br>Athens Center<br>or anywhere you wish<br><span class="tp">Eleni Tzouli · taxi partner</span><br><b style="white-space:nowrap">WhatsApp +30 698 422 8224</b>',xB:'Book online · <b>transfer.incorso.gr</b>',tp:'Taxi partner',tpV:'Eleni Tzouli',tourV:'+30 698 422 8224',trQ:'Scan to book<span>Airport & Port taxi only</span>',
   lgT:'Around you, on foot',lgL:'Everything you need is a short walk away.',lgQ:'Beaches, sights, nightlife and more<span>Scan for the full local guide</span>',G:[['🛒','Mini market','AB Go · open until 23:00','50 m'],['☕','Fragos Cafe','Breakfast & coffee · main square','50 m'],['💊','Pharmacies & bakeries','Main square','100 m'],['⛪','Church of St John','Main square · design by Ziller','100 m'],['🥙','Kalogiros','Souvlaki · main square','100 m'],['🍔','Sindetiras','Grill & burgers, courtyard · main square','200 m'],['🍲','Pame Petalo','Greek cuisine · main square','200 m'],['🏬','Supermarket','AB Vasilopoulos','600 m']],
   back:'Press ← to go back',browse:'◀ ▶ more cards · Back to close',need:'Need anything? WhatsApp',chr:'Christos',tv:'Live TV',tvs:'TV channels',all:'All apps',loc:'en-GB'},
- el:{wel:'Καλώς ήρθατε',room:'Δωμάτιο',tabs:['Wi-Fi','Διαμονή','Μεταφορές','Local guide','Κράτηση online','Καιρός'],tsub:['Σύνδεση με QR','Check-in · Check-out','Ταξί αεροδρόμιο & λιμάνια','Γύρω σας','Η επόμενη διαμονή σας','Επόμενες 3 ημέρες'],pkL:'Η ΜΕΤΑΦΟΡΑ ΣΑΣ',pkLs:'ΟΙ ΜΕΤΑΦΟΡΕΣ ΣΑΣ',bkT:'Κλείστε την επόμενη διαμονή σας',bkL:'Θα ξανάρθετε; Κάντε κράτηση απευθείας στο INCORSO.',bkR:'Κράτηση',bkRV:'Καλύτερη τιμή απευθείας',bkW:'Website',bkQ:'Σκανάρετε για κράτηση<span>της επόμενης διαμονής σας</span>',
+ el:{wel:'Καλώς ήρθατε',room:'Δωμάτιο',tabs:['Wi-Fi','Διαμονή','Μεταφορές','Local guide','Κράτηση online','Καιρός'],tsub:['Σύνδεση με QR','Check-in · Check-out','Ταξί αεροδρόμιο & λιμάνια','Γύρω σας','Η επόμενη διαμονή σας','Επόμενες 3 ημέρες'],pkL:'Η ΜΕΤΑΦΟΡΑ ΣΑΣ',pkLs:'ΟΙ ΜΕΤΑΦΟΡΕΣ ΣΑΣ',bkT:'Κλείστε την επόμενη διαμονή σας',bkL:'Θα ξανάρθετε; Κάντε κράτηση απευθείας στο INCORSO<br><b class="pct">Έως 20% φθηνότερα από τα booking sites</b>',bkR:'Κράτηση',bkRV:'Έως 20% φθηνότερα από τα booking sites',bkW:'Website',bkQ:'Σκανάρετε για κράτηση<span>της επόμενης διαμονής σας</span>',
   wifiT:'Σύνδεση στο Wi-Fi',wifiL:'Δωρεάν γρήγορο Wi-Fi στο δωμάτιό σας.',nw:'Δίκτυο',pw:'Κωδικός',wifiQ:'Σκανάρετε με την κάμερα<span>για αυτόματη σύνδεση</span>',
   stayT:'Η διαμονή σας',ciV:'από τις 14:00',ciS:'Όποια ώρα θέλετε · Χωρίς reception',coV:'έως τις 11:00',coS:'Απλώς αφήνετε το δωμάτιο, τίποτε άλλο',pk:'ΔΩΡΕΑΝ PARKING',pkV:'Στους γύρω δρόμους',pkS:'Χωρίς χρέωση – Χωρίς εισιτήριο<br><b class="pw">Παρακαλούμε όχι στον πεζόδρομο μπροστά από την κεντρική είσοδο</b>',hl:'Χρειάζεστε κάτι;',hlV:'WhatsApp +30 697 483 1090',hlS:'Χρήστος · οποιαδήποτε ώρα',ci:'Check-in',co:'Check-out',by:'έως 11:00',rm:'Δωμάτιο',keys:'Απλώς αφήνετε το δωμάτιο, χωρίς κλειδιά.',help:'Χρειάζεστε κάτι;',stayQ:'Χρειάζεστε κάτι; Σκανάρετε<span>WhatsApp · Χρήστος<br>+30 697 483 1090</span>',
-  yT:'Η μεταφορά σας',yTs:'Οι μεταφορές σας',yB:'ΚΛΕΙΣΜΕΝΗ',yBs:'ΚΛΕΙΣΜΕΝΕΣ ΜΕΤΑΦΟΡΕΣ',yM:'Θέλετε να κλείσετε κι άλλη μεταφορά;',paxS:'επιβάτες',trT:'Ταξί αεροδρόμιο & λιμάνια',trL:'Ιδιωτικό ταξί από και προς το αεροδρόμιο της Αθήνας και τα λιμάνια.',ride:'Αεροδρόμιο',price:'25 € η διαδρομή',pax:'Επιβάτες',paxV:'1–4',hrs:'Διαθέσιμο',hrsV:'24 ώρες το 24ωρο',alt:'Εναλλακτικά, μπορείτε να κλείσετε μόνοι σας Uber, Free Now ή Bolt.',oth:'Χρειάζεστε μεταφορά στο κέντρο της Αθήνας ή οπουδήποτε αλλού;',othV:'Στείλτε μήνυμα στο WhatsApp της συνεργάτιδάς μας<br><b>Ελένη Τζούλη · +30 698 422 8224</b>',book:'Κράτηση online',tour:'Γύρος Αθήνας & άλλες διαδρομές',tourV:'<span style="white-space:nowrap">WhatsApp +30 698 422 8224</span>',trQ:'Σκανάρετε για κράτηση<span>μόνο ταξί αεροδρόμιο & λιμάνια</span>',
+  yT:'Η μεταφορά σας',yTs:'Οι μεταφορές σας',yB:'ΚΛΕΙΣΜΕΝΗ',yBs:'ΚΛΕΙΣΜΕΝΕΣ ΜΕΤΑΦΟΡΕΣ',yM:'Θέλετε να κλείσετε κι άλλη μεταφορά;',paxS:'επιβάτες',trT:'Ταξί αεροδρόμιο & λιμάνια',trL:'Ιδιωτικό ταξί από και προς το αεροδρόμιο της Αθήνας και τα λιμάνια.',ride:'Αεροδρόμιο',price:'25 € η διαδρομή',pax:'Επιβάτες',paxV:'1–4',hrs:'Διαθέσιμο',hrsV:'24 ώρες το 24ωρο',alt:'Εναλλακτικά, μπορείτε να κλείσετε μόνοι σας Uber, Free Now ή Bolt.',oth:'Χρειάζεστε μεταφορά στο κέντρο της Αθήνας ή οπουδήποτε αλλού;',othV:'Στείλτε μήνυμα στο WhatsApp της συνεργάτιδάς μας<br><b>Ελένη Τζούλη · +30 698 422 8224</b>',book:'Κράτηση online',tour:'Άλλες διαδρομές · Πόρτο Ράφτη, Κέντρο Αθήνας, Σούνιο',xA:'Αεροδρόμιο',xAv:'25 €',xAs:'Αεροδρόμιο Αθήνας<br>Ανά διαδρομή<br>1–4 επιβάτες<br>Μέρα ή νύχτα, 24/7',xP:'Λιμάνια',xPv:'από 40 €',xPs:'Ραφήνα 40 €<br>Λαύριο 45 €<br>Πειραιάς 60 €<br><i>Ενδεικτικές τιμές</i>',xT:'Ταξί',xTv:'Άλλες διαδρομές',xTs:'Πόρτο Ράφτη · Σούνιο<br>Κέντρο Αθήνας<br>ή όπου επιθυμείτε<br><span class="tp">Ελένη Τζούλη · συνεργάτης ταξί</span><br><b style="white-space:nowrap">WhatsApp +30 698 422 8224</b>',xB:'Κράτηση online · <b>transfer.incorso.gr</b>',tp:'Συνεργάτης ταξί',tpV:'Ελένη Τζούλη',tourV:'+30 698 422 8224',trQ:'Σκανάρετε για κράτηση<span>μόνο ταξί αεροδρόμιο & λιμάνια</span>',
   lgT:'Γύρω σας, με τα πόδια',lgL:'Ό,τι χρειάζεστε είναι λίγα βήματα μακριά.',lgQ:'Παραλίες, αξιοθέατα, διασκέδαση και άλλα<span>Σκανάρετε για τον πλήρη οδηγό</span>',G:[['🛒','Mini market','AB Go · ανοιχτό έως τις 23:00','50 μ.'],['☕','Φράγκος Cafe','Πρωινό & καφές · πλατεία','50 μ.'],['💊','Φαρμακεία & φούρνοι','Κεντρική πλατεία','100 μ.'],['⛪','Άγιος Ιωάννης','Ναός στην πλατεία · σχέδιο Ziller','100 μ.'],['🥙','Καλόγηρος','Σουβλάκι · πλατεία','100 μ.'],['🍔','Συνδετήρας','Κρέατα & burgers, με αυλή · πλατεία','200 μ.'],['🍲','Πάμε Πέταλο','Ελληνική κουζίνα · πλατεία','200 μ.'],['🏬','Σούπερ μάρκετ','ΑΒ Βασιλόπουλος','600 μ.']],
   back:'Πατήστε ← για επιστροφή',browse:'◀ ▶ περισσότερες κάρτες · Back για κλείσιμο',need:'Χρειάζεστε κάτι; WhatsApp',chr:'Χρήστος',tv:'Τηλεόραση',tvs:'Κανάλια',all:'Εφαρμογές',loc:'el-GR'}}[lang];
 const now0=q.get('now');
@@ -334,6 +375,7 @@ const findByLabel=l=>installed.find(a=>a.label.toUpperCase().replace(/\s/g,'')==
 APPS.forEach(a=>{a.inst=a[3].length?(findApp(a[3])||findByLabel(a[1])):null;});
 const bx=(i,l,v,s)=>`<div class="bx"><span class="bi">${i}</span><div class="bl">${l}</div><div class="bv">${v}</div><div class="bs">${s}</div></div>`;
 const r2=(l,v,sm)=>`<div class="r2"><div class="l">${l}</div><div class="v">${v}<small>${sm}</small></div></div>`;
+const txBoxes=()=>'<div class="boxes b3 txb">'+[['✈️',T.xA,T.xAv,T.xAs],['⚓',T.xP,T.xPv,T.xPs],['🚖',T.xT,T.xTv,T.xTs]].map(g=>`<div class="bx gb"><div class="gtop"><span class="bi">${g[0]}</span><span class="gd">${g[1]}</span></div><div class="bv">${g[2]}</div><div class="bs">${g[3]}</div></div>`).join('')+`</div><div class="txbook">${T.xB}</div>`;
 const r=(l,v)=>`<div class="r"><div class="l">${l}</div><div class="v">${v}</div></div>`;
 /* 13/12 · rides booked on transfer.incorso.gr (one or more: arrival pick-up, departure, a trip and back), "date|time|route" joined by ";" */
 function rides(){if(!gpk)return [];const n=nowD().getTime();
@@ -345,13 +387,13 @@ function rShort(r){const x=rRoute(r).split(/→|->/).map(t=>t.trim());if(x.lengt
 /* Transfers: the guest's own booked rides first (YOUR TRANSFER), then how to book another one */
 function yourRide(){const R=rides();if(!R.length||!name)return null;
  const box=`<div class="ytr${R.length>1?' many':''}"><div class="yk">✓ ${R.length>1?T.yBs:T.yB}</div>${R.map(p=>`<div class="yr"><div class="yv">${rDay(p[0])}${p[1]?' · '+p[1]:''}</div><div class="ys">${rRoute(p[2])}</div></div>`).join('')}</div><div class="ymore">${T.yM}</div>`;
- return [T.tabs[2],R.length>1?T.yTs:T.yT,T.trL,box+r(T.ride,T.price+' · '+T.paxV+' '+T.paxS)+r(T.book,'transfer.incorso.gr')+r(T.tour,T.tourV),'qr-taxi.svg',T.trQ];}
+ return [T.tabs[2],R.length>1?T.yTs:T.yT,T.trL,box+r(T.book,'transfer.incorso.gr')+(R.length>2?'':`<div class="ymore tour">${T.tour}</div>`+r('WhatsApp',T.tpV+' · '+T.tourV)),'qr-taxi.svg',T.trQ];}
 function cards(){return{
  wifi:[T.tabs[0],T.wifiT,T.wifiL,r(T.nw,'INCORSO')+r(T.pw,'stayincorso24'),'qr-wifi.svg',T.wifiQ],
- stay:[T.tabs[1],T.stayT,from&&to?`${up(T.rm)} ${room} · ${dd(from)} → ${dd(to)}`:`${up(T.rm)} ${room}`,(()=>{const R=name?rides():[];const tx=R.length?bx('🚕',R.length>1?T.yTs:T.yT,rDay(R[0][0]).replace(/ \S+$/,'')+(R[0][1]?' · '+R[0][1]:''),rShort(R[0][2])+(R.length>1?' · +'+(R.length-1):'')):'';return '<div class="boxes '+(tx?'b4':'b3')+'">'+bx('🕑',T.ci,T.ciV,T.ciS)+bx('🔑',T.co,T.coV,T.coS)+bx('🅿️',T.pk,T.pkV,T.pkS)+tx+'</div>';})(),'',''],
- taxi:yourRide()||[T.tabs[2],T.trT,T.trL,r(T.ride,T.price)+r(T.pax,T.paxV)+r(T.hrs,T.hrsV)+r(T.book,'transfer.incorso.gr')+r(T.tour,T.tourV),'qr-taxi.svg',T.trQ],
+ stay:[T.tabs[1],T.stayT,from&&to?`${up(T.rm)} ${room} · ${dd(from)} → ${dd(to)}`:`${up(T.rm)} ${room}`,'<div class="boxes b3">'+bx('🕑',T.ci,T.ciV,T.ciS)+bx('🔑',T.co,T.coV,T.coS)+bx('🅿️',T.pk,T.pkV,T.pkS)+'</div>','',''],
+ taxi:yourRide()||[T.tabs[2],T.trT,T.trL,txBoxes(),'qr-taxi.svg',T.trQ],
  guide:[T.tabs[3],T.lgT,T.lgL,'<div class="boxes b4">'+T.G.map(g=>`<div class="bx gb"><div class="gtop"><span class="bi">${g[0]}</span><span class="gd">${g[3]}</span></div><div class="bv">${g[1]}</div><div class="bs">${String(g[2]).split(' · ').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' · ')}</div></div>`).join('')+'</div>','qr-guide.svg',T.lgQ],
- book:[T.tabs[4],T.bkT,T.bkL,r(T.bkR,T.bkRV)+r(T.bkW,'www.incorso.gr'),'qr-book.svg',T.bkQ]};}
+ book:[T.tabs[4],T.bkT,T.bkL,r(T.bkW,'www.incorso.gr'),'qr-book.svg',T.bkQ]};}
 const ROOMS=['101','102','201','202','301'];let LATEST=null;const instV=()=>{try{return B&&B.version?B.version():''}catch(e){return ''}};const newer=()=>LATEST&&instV()&&LATEST.code>Math.round(parseFloat(instV())*10);
 let SETX0=[];const mkx=()=>SETX0=[['livetv','📺 '+(lang==='el'?'Εφαρμογή Live TV':'Live TV app')],['settings','⚙ '+(lang==='el'?'Ρυθμίσεις':'Settings')],['access',(()=>{try{if(B&&B.accessOn&&B.accessOn()&&B.paused)return '🏠 INCORSO Home'+(B.paused()?' · Off':' ✓ On');if(B&&B.accessOn)return (lang==='el'?'Προσβασιμότητα':'Accessibility')+' · Off';}catch(e){}return lang==='el'?'Προσβασιμότητα':'Accessibility';})()]];
 mkx();let SETX=SETX0.slice();function setx(){mkx();SETX=SETX0.slice();if(newer())SETX.unshift(['update','⬆ '+(lang==='el'?'Ενημέρωση ':'Update ')+LATEST.version]);}
@@ -417,7 +459,7 @@ function render(){
   const list=plist();
   card=`<div class="card all"><div class="txt"><div class="k">${pick?(lang==='el'?(tuners.length?'ΚΕΡΑΙΑ ΓΙΑ ΤΟ LIVE TV':'ΕΠΙΛΕΞΤΕ ΠΗΓΗ (📡) Ή ΕΦΑΡΜΟΓΗ ΓΙΑ ΤΟ LIVE TV'):(tuners.length?'ANTENNA FOR LIVE TV':'CHOOSE A SOURCE (📡) OR APP FOR LIVE TV')):up(T.all)}</div>${list.length?`<div class="grid">${list.map((a,i)=>`<div class="gapp${i===gi?' f':''}">${a.img?`<img src="${a.img}">`:''}${a.img?'':a.label}</div>`).join('')}</div>`:`<div class="empty">${lang==='el'?'Οι εφαρμογές εμφανίζονται μόνο στην τηλεόραση.':'Apps are shown on the TV only.'}</div>`}</div></div><div class="back">${T.back}</div>`;
  }else if(open&&C[open]){const c=C[open];
-  card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')||c[3].startsWith('<div class="boxes')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back"><span class="dots">${ids.map(d=>`<i class="${d===open?'on':''}"></i>`).join('')}</span>${T.browse}</div>`;}
+  card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}${open==='book'?' bk':''}${open==='wifi'?' wf':''}${open==='weather'?' wx':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')||c[3].startsWith('<div class="boxes')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back"><span class="dots">${ids.map(d=>`<i class="${d===open?'on':''}"></i>`).join('')}</span>${T.browse}</div>`;}
  const tiles=`<div class="tiles">${ids.map((id,i)=>`<div class="tile${focus===id?' f':''}">${IC[id]}<b>${T.tabs[TI.indexOf(id)]}</b><small>${T.tsub[TI.indexOf(id)]}</small></div>`).join('')}</div>`;
  const heroTop=name?`<div class="wel">${up(T.wel)}</div><div class="name">${name.charAt(0).toUpperCase()+name.slice(1)}</div><div class="room2">${up(T.room)} ${room}</div>${from&&to?`<div class="dates2"><div class="dc"><div class="dk">CHECK-IN</div><div class="dv">${dl(from)}</div></div><div class="da">→</div><div class="dc"><div class="dk">CHECK-OUT · ${(gco||(lang==='el'?'ΕΩΣ 11:00':'BY 11:00'))}</div><div class="dv">${dl(to)}</div></div></div>`:''}${times()}`:`<div class="wel big">${up(T.wel)}</div><img class="genlogo" src="logo-white.webp" alt="INCORSO"><div class="room2">${up(T.room)} ${room}</div>`;
  const hero=open?'':`<div class="hero">${heroTop}</div>`+tiles;
