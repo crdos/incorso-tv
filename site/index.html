@@ -325,10 +325,33 @@ body.dark:not(.noguest) .hero .gpick{background:rgba(0,0,0,.38);border-color:rgb
 .gpicks .gpr{font-size:21px;letter-spacing:.12em;white-space:nowrap;line-height:1.35}
 .gpicks i{font-style:normal;margin:0 .6em;opacity:.7}
 .gpicks .gpm{font-size:16px;letter-spacing:.12em;opacity:.8}
+
+/* 14/12 · one type scale for every card (Local guide and Weather keep their layout, title only)
+   L1 = what the guest must see (40, white) · L2 = label (20, gold, capitals) · L3 = details (22, light grey) · one gold accent per card */
+.card.card:not(.gd2):not(.wx){width:1640px;height:640px}
+.card.card:not(.gd2):not(.wx) .qr{width:420px}
+.card.card:not(.gd2):not(.wx) .qr img{width:300px;height:300px}
+.card.card h2{font-size:56px}
+.card.card:not(.gd2):not(.wx) .lead{font-size:26px;margin-top:14px}
+.card.card:not(.gd2):not(.wx) .txt .boxes{margin-top:34px;gap:22px}
+.card.card:not(.gd2):not(.wx) .txt .bx{padding:28px 24px 30px}
+.card.card:not(.gd2):not(.wx) .txt .bx .bi{font-size:40px}
+.card.card:not(.gd2):not(.wx) .txt .bx .bl,.card.card:not(.gd2):not(.wx) .txt .bx .gd{font-size:20px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#D9BC88;margin-top:12px}
+.card.card:not(.gd2):not(.wx) .txt .bx .bv{font-size:40px;font-weight:600;color:#fff;margin-top:12px;line-height:1.15;white-space:nowrap}
+.card.card:not(.gd2):not(.wx) .txt .bx .bs{font-size:22px;font-weight:500;line-height:1.5;color:#C9CDD2;margin-top:14px}
+.card.card:not(.gd2):not(.wx) .txt .bx .bs i,.card.card:not(.gd2):not(.wx) .txt .bx .bs .tp{font-size:20px;color:#9A9EA5}
+.card.card:not(.gd2):not(.wx) .txt .bx .bs b,.card.card:not(.gd2):not(.wx) .txt .bx .pw{color:#E7CF9F;font-weight:600}
+.card.card:not(.gd2):not(.wx) .r .l{font-size:22px;color:#9A9EA5}
+.card.card:not(.gd2):not(.wx) .r .v{font-size:40px;font-weight:600;color:#fff}
+.card.card.wf .r:nth-child(2) .v{color:#E7CF9F}
+.card.card.tx .r .v{font-size:34px}
+.card.card .ytr .yv{font-size:40px}
+.card.card.bk .lead .pct{font-size:36px}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
 const lang=(q.get('lang')||'en')==='el'?'el':'en',room=q.get('room')||'202',name=q.get('name')||'',from=q.get('from')||'',to=q.get('to')||'',gci=q.get('ci')||'',gco=q.get('co')||'',gpk=q.get('pk')||'',gnote=q.get('note')||'',gns=q.get('ns')||'b';
+document.documentElement.lang=lang;   // 14/12 · Greek capitals without accents (CSS uppercase)
 let focus=q.get('focus')||'tv',open=q.get('open')||null,gi=0;
 const T={
  en:{wel:'Welcome',room:'Room',tabs:['Wi-Fi','Stay info','Transfers','Local guide','Book online','Weather'],tsub:['Scan to connect','Check-in · Check-out','Airport & Ports Taxi','Around you','Your next stay','Next 3 days'],pkL:'YOUR RIDE',pkLs:'YOUR RIDES',bkT:'Book your next stay',bkL:'Coming back? Book direct with INCORSO<br><b class="pct">Up to 20% less than booking sites</b>',bkR:'Online booking',bkRV:'Up to 20% less than booking sites',bkW:'Website',bkQ:'Scan to book<span>your next stay at INCORSO</span>',
