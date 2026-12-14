@@ -8,6 +8,19 @@ android {
         targetSdk 34
         versionCode 16
         versionName '1.6'
+        buildConfigField 'boolean', 'STORE', 'false'
+    }
+    buildFeatures { buildConfig true }
+    flavorDimensions 'dist'
+    productFlavors {
+        // direct: the APK on crdos.github.io (self-update)
+        direct { dimension 'dist' }
+        // play: Google Play build (TV-only, no self-update, disclosure before Accessibility)
+        play {
+            dimension 'dist'
+            versionCode 17
+            buildConfigField 'boolean', 'STORE', 'true'
+        }
     }
     signingConfigs {
         test {

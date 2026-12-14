@@ -235,6 +235,16 @@ public class MainActivity extends Activity {
         }
     }
 
+    // Play build: the Update button opens INCORSO TV in the Play Store
+    private void openStorePage() {
+        String id = getPackageName();
+        try { open(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + id))); }
+        catch (Exception e) {
+            try { open(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + id))); }
+            catch (Exception ignored) { Toast.makeText(this, "Open Google Play → INCORSO TV → Update", Toast.LENGTH_LONG).show(); }
+        }
+    }
+
     public class Bridge {
         @JavascriptInterface
         public String apps() {
@@ -346,6 +356,22 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void openSettings(String which) {
             h.post(() -> {
+                if ("access".equals(which) && BuildConfig.STORE && !getSharedPreferences("tv", MODE_PRIVATE).getBoolean("accessOk", false)) {
+                    new android.app.AlertDialog.Builder(MainActivity.this)
+                        .setTitle("INCORSO TV uses the Accessibility service")
+                        .setMessage("INCORSO TV uses the Accessibility service only to notice when the remote's Home button is pressed, "
+                            + "so it can bring guests back to the hotel's welcome screen.\n\n"
+                            + "It does not read what is on the screen, does not collect or share any personal data, "
+                            + "and does not act on other apps.\n\n"
+                            + "Press Agree to open the Accessibility settings and turn INCORSO TV on.")
+                        .setPositiveButton("Agree", (d, w) -> {
+                            getSharedPreferences("tv", MODE_PRIVATE).edit().putBoolean("accessOk", true).apply();
+                            openSettings(which);
+                        })
+                        .setNegativeButton("Not now", null)
+                        .show();
+                    return;
+                }
                 if ("access".equals(which)) {
                     PackageManager pm = getPackageManager();
                     // Android 11+: straight to the INCORSO TV switch
@@ -377,6 +403,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void update(String url) {
+            if (BuildConfig.STORE) { h.post(MainActivity.this::openStorePage); return; } // Play build: update through Google Play
             h.post(() -> startUpdate(url));
         }
 
@@ -411,5 +438,8 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String version() { return "1.6"; }
+
+        @JavascriptInterface
+        public boolean store() { return BuildConfig.STORE; }
     }
 }
