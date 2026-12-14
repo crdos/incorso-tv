@@ -19,6 +19,7 @@ android {
         play {
             dimension 'dist'
             versionCode 17
+            minSdk 24   // Play automatic protection needs Android 7.0+ (all room TVs are newer)
             buildConfigField 'boolean', 'STORE', 'true'
         }
     }
