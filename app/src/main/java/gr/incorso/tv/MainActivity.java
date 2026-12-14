@@ -378,7 +378,7 @@ public class MainActivity extends Activity {
                     if (android.os.Build.VERSION.SDK_INT >= 30) {
                         Intent d = new Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS");
                         d.putExtra(Intent.EXTRA_COMPONENT_NAME, new android.content.ComponentName(MainActivity.this, HomeService.class).flattenToString());
-                        if (d.resolveActivity(pm) != null) { try { open(d); return; } catch (Exception ignored) { } }
+                        try { open(d); return; } catch (Exception ignored) { }   // 1.7: try it even if it does not resolve
                     }
                     Toast.makeText(MainActivity.this, "Accessibility → INCORSO TV → On", Toast.LENGTH_LONG).show();
                 }
@@ -389,12 +389,19 @@ public class MainActivity extends Activity {
                     tries.add(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS));
                     tries.add(new Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.accessibility.AccessibilityActivity"));
                     tries.add(new Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.system.AccessibilityActivity"));
+                    tries.add(new Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.MainSettings"));
                 }
                 tries.add(new Intent(android.provider.Settings.ACTION_SETTINGS));
+                tries.add(new Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.MainSettings"));
+                // 1.7: try each one even if it does not "resolve" (some TV settings apps hide from resolveActivity);
+                // note what happened, and show it if nothing opened, so the owner can send a photo
+                StringBuilder why = new StringBuilder();
                 for (Intent t : tries) {
-                    if (t.resolveActivity(pm2) == null) continue;
-                    try { open(t); return; } catch (Exception ignored) { }
+                    String name = t.getAction() != null ? t.getAction().replace("android.settings.", "") : String.valueOf(t.getComponent() != null ? t.getComponent().getShortClassName() : "?");
+                    try { open(t); return; }
+                    catch (Exception ex) { why.append(name).append(": ").append(ex.getClass().getSimpleName()).append("\n"); }
                 }
+                Toast.makeText(MainActivity.this, "Settings did not open:\n" + why, Toast.LENGTH_LONG).show();
                 String a = android.provider.Settings.ACTION_SETTINGS;
                 try { open(new Intent(a)); }
                 catch (Exception e) { try { open(new Intent(android.provider.Settings.ACTION_SETTINGS)); } catch (Exception ignored) { } }
@@ -437,7 +444,7 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "1.6"; }
+        public String version() { try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "1.6"; } }
 
         @JavascriptInterface
         public boolean store() { return BuildConfig.STORE; }
