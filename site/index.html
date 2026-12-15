@@ -359,6 +359,7 @@ body.dark:not(.noguest) .hero .gpick{background:rgba(0,0,0,.38);border-color:rgb
 /* QR always at the same height on every card, whatever the caption length */
 .card.card .qr{justify-content:flex-start;padding-top:129px}
 .xm-l,.xm-r{position:absolute;top:0;width:190px;height:645px;z-index:1;pointer-events:none}.xm-l{left:0}.xm-r{right:0;transform:scaleX(-1)}
+.lateco{display:inline-block;margin-top:14px;padding:9px 24px;border-radius:999px;border:1.5px solid #E3C88E;color:#F3DFB4;background:rgba(20,22,25,.35);font-size:19px;font-weight:600;letter-spacing:.22em}
 </style></head><body><div id="stage"><div id="app"></div><div class="toast" id="toast"></div></div>
 <script>
 const q=new URLSearchParams(location.search);
@@ -425,7 +426,7 @@ function yourRide(){const R=rides();if(!R.length||!name)return null;
  return [T.tabs[2],R.length>1?T.yTs:T.yT,T.trL,box+r(T.book,'transfer.incorso.gr')+(R.length>2?'':`<div class="ymore tour">${T.tour}</div>`+r('WhatsApp',T.tpV+' · '+T.tourV)),'qr-taxi.svg',T.trQ];}
 function cards(){return{
  wifi:[T.tabs[0],T.wifiT,T.wifiL,r(T.nw,'INCORSO')+r(T.pw,'stayincorso24'),'qr-wifi.svg',T.wifiQ],
- stay:[T.tabs[1],T.stayT,from&&to?`${up(T.rm)} ${room} · ${dd(from)} → ${dd(to)}`:`${up(T.rm)} ${room}`,'<div class="boxes b3">'+bx('🕑',T.ci,T.ciV,T.ciS)+bx('🔑',T.co,T.coV,T.coS)+bx('🅿️',T.pk,T.pkV,T.pkS)+'</div>','',''],
+ stay:[T.tabs[1],T.stayT,from&&to?`${up(T.rm)} ${room} · ${dd(from)} → ${dd(to)}`:`${up(T.rm)} ${room}`,'<div class="boxes b3">'+bx('🕑',T.ci,T.ciV,T.ciS)+bx('🔑',T.co,lateCo()?(lang==='el'?'έως τις '+gco:'by '+gco):T.coV,lateCo()?'Late check-out':T.coS)+bx('🅿️',T.pk,T.pkV,T.pkS)+'</div>','',''],
  taxi:yourRide()||[T.tabs[2],T.trT,T.trL,txBoxes(),'qr-taxi.svg',T.trQ],
  guide:[T.tabs[3],T.lgT,T.lgL,'<div class="boxes b4">'+T.G.map(g=>`<div class="bx gb"><div class="gtop"><span class="bi">${g[0]}</span><span class="gd">${g[3]}</span></div><div class="bv">${g[1]}</div><div class="bs">${String(g[2]).split(' · ').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' · ')}</div></div>`).join('')+'</div>','qr-guide.svg',T.lgQ],
  book:[T.tabs[4],T.bkT,T.bkL,r(T.bkW,'www.incorso.gr'),'qr-book.svg',T.bkQ]};}
@@ -434,6 +435,8 @@ let SETX0=[];const mkx=()=>SETX0=[['livetv','📺 '+(lang==='el'?'Εφαρμογ
 mkx();let SETX=SETX0.slice();function setx(){mkx();SETX=SETX0.slice();if(newer())SETX.unshift(['update','⬆ '+(lang==='el'?'Ενημέρωση ':'Update ')+LATEST.version]);}
 fetch('version.json?'+Date.now()).then(r=>r.json()).then(j=>{LATEST=j;setx();}).catch(()=>{});let ri=Math.max(0,ROOMS.indexOf(room)),seq=[],pick=false,pinRoom=room,pin='',pk=0;const PK=['1','2','3','4','5','6','7','8','9','⌫','0','OK'];
 
+/* late check-out set in the Daily (after 11:00): shown on the home screen and in Stay info */
+function lateCo(){return /^\d{2}:\d{2}$/.test(gco)&&gco>'11:00';}
 function times(){
  if(!name)return '';
  const ci=gci||(lang==='el'?'ΑΠΟ 14:00':'FROM 14:00'),co=gco||(lang==='el'?'ΕΩΣ 11:00':'BY 11:00');
@@ -496,7 +499,7 @@ function render(){
  }else if(open&&C[open]){const c=C[open];
   card=`<div class="card${c[4]?'':' wide'}${open==='taxi'?' tx':''}${open==='guide'?' gd2':''}${open==='book'?' bk':''}${open==='wifi'?' wf':''}${open==='weather'?' wx':''}"><div class="txt"><div class="k">${up(c[0])}</div><h2>${c[1]}</h2><div class="lead">${c[2]}</div>${c[3].startsWith('<div class="rows2"')||c[3].startsWith('<div class="boxes')?c[3]:'<div class="rows">'+c[3]+'</div>'}</div>${c[4]?`<div class="qr"><img src="${c[4]}"><p>${c[5]}</p></div>`:''}</div><div class="back"><span class="dots">${ids.map(d=>`<i class="${d===open?'on':''}"></i>`).join('')}</span>${T.browse}</div>`;}
  const tiles=`<div class="tiles">${ids.map((id,i)=>`<div class="tile${focus===id?' f':''}">${IC[id]}<b>${T.tabs[TI.indexOf(id)]}</b><small>${T.tsub[TI.indexOf(id)]}</small></div>`).join('')}</div>`;
- const heroTop=name?`<div class="wel">${up(T.wel)}</div><div class="name">${name.charAt(0).toUpperCase()+name.slice(1)}</div><div class="room2">${up(T.room)} ${room}</div>${from&&to?`<div class="dates2"><div class="dc"><div class="dk">CHECK-IN</div><div class="dv">${dl(from)}</div></div><div class="da">→</div><div class="dc"><div class="dk">CHECK-OUT · ${(gco||(lang==='el'?'ΕΩΣ 11:00':'BY 11:00'))}</div><div class="dv">${dl(to)}</div></div></div>`:''}${times()}`:`<div class="wel big">${up(T.wel)}</div><img class="genlogo" src="logo-white.webp" alt="INCORSO"><div class="room2">${up(T.room)} ${room}</div>`;
+ const heroTop=name?`<div class="wel">${up(T.wel)}</div><div class="name">${name.charAt(0).toUpperCase()+name.slice(1)}</div><div class="room2">${up(T.room)} ${room}</div>${from&&to?`<div class="dates2"><div class="dc"><div class="dk">CHECK-IN</div><div class="dv">${dl(from)}</div></div><div class="da">→</div><div class="dc"><div class="dk">${lateCo()?'CHECK-OUT · '+gco:'CHECK-OUT · '+(lang==='el'?'ΕΩΣ 11:00':'BY 11:00')}</div><div class="dv">${dl(to)}</div></div></div>${lateCo()?`<div class="lateco">LATE CHECK-OUT · ${gco}</div>`:''}`:''}${times()}`:`<div class="wel big">${up(T.wel)}</div><img class="genlogo" src="logo-white.webp" alt="INCORSO"><div class="room2">${up(T.room)} ${room}</div>`;
  const hero=open?'':`<div class="hero">${heroTop}</div>`+tiles;
  const fi=appKeys.indexOf(focus);const off=fi<0?0:Math.max(0,(fi+1)*306-18-1700);
  const apps=`<div class="apps"><div class="track" style="transform:translateX(-${off}px)">${APPS.map(a=>{const img=a.inst&&a.inst.img;const k=a[0];const cls='a'+(k==='tv'?' tv':'')+(a[2]?' br':'')+(img?' has-img':'')+(focus===k?' f':'');return `<div class="${cls}" style="${a[2]&&!img?'background:'+a[2]:''}">${img?`<img src="${img}">`:''}${k==='tv'?'📺 '+a[1]+'<small>'+T.tvs+'</small>':a[1]}</div>`}).join('')}</div></div>`;
@@ -540,7 +543,7 @@ document.addEventListener('keydown',e=>{
   else return;
   e.preventDefault();render();return;}
  if(k==='Escape'||k==='Backspace'||c===27||c===8){back();e.preventDefault();return;}
- if(open){if(ids.includes(open)&&(k==='ArrowRight'||c===39||k==='ArrowLeft'||c===37)){const j=ids.indexOf(open)+((k==='ArrowRight'||c===39)?1:-1);if(j>=0&&j<ids.length){open=ids[j];focus=open;render();}e.preventDefault();return;}if(k==='Enter'||c===13||c===23){back();e.preventDefault();}return;}
+ if(open){if(ids.includes(open)&&(k==='ArrowRight'||c===39||k==='ArrowLeft'||c===37)){const j=(ids.indexOf(open)+((k==='ArrowRight'||c===39)?1:-1)+ids.length)%ids.length;open=ids[j];focus=open;render();e.preventDefault();return;}if(k==='Enter'||c===13||c===23){back();e.preventDefault();}return;}
  if(focus==='wx'){if(k==='ArrowDown'||c===40){focus=lastTile||'stay';lite();}else if(k==='Enter'||c===13||c===23)activate('wx');e.preventDefault();return;}
  if((k==='ArrowUp'||c===38)&&ids.includes(focus)&&WX){lastTile=focus;focus='wx';lite();e.preventDefault();return;}
  const inTiles=ids.includes(focus);
