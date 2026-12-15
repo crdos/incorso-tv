@@ -109,9 +109,23 @@ public class MainActivity extends Activity {
         web.loadUrl(BASE + "?room=" + room() + "&tv=1&t=" + (System.currentTimeMillis() / 600000));
     }
 
+    private long shownAt = 0;
+
+    @Override
+    protected void onPause() {
+        // usage log: how long the INCORSO screen was in front (seconds), sent by the page's tvlog()
+        if (web != null && shownAt > 0) {
+            long sec = (android.os.SystemClock.elapsedRealtime() - shownAt) / 1000;
+            if (sec >= 5) web.evaluateJavascript("window.tvlog&&tvlog('screen'," + sec + ")", null);
+        }
+        shownAt = 0;
+        super.onPause();
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
+        shownAt = android.os.SystemClock.elapsedRealtime();
         if (web != null) {
             long now = android.os.SystemClock.elapsedRealtime();
             // speed: back from Netflix / Live TV within 10 minutes = no full reload, just a quick refresh
