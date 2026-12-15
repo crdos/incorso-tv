@@ -50,6 +50,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        // keep the screen on while the INCORSO page is in front (no screensaver); Android drops this when another app opens
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         web = new WebView(this);
         setContentView(web);
         web.setBackgroundColor(0xFF000000);
