@@ -601,6 +601,8 @@ setInterval(()=>{if(NEWB&&!open&&Date.now()-lastKey>120000){const u=new URL(loca
 const SB='https://eozsahfghxrdkkqpixxo.supabase.co',SK='sb_publishable_V_Cxtm5wj7UGOO1p3vEZgQ_MoYOQEYu';
 async function syncGuest(){
  if(!B||!B.key)return;let p='';try{p=B.key();}catch(e){}if(!p)return;
+ // 16/12 · «this TV is on»: room, app version and model, for the TV list in INCORSO Daily (no guest data)
+ try{const md=(navigator.userAgent.match(/;\s*([^;)]+?)\s+Build\//)||[])[1]||'';fetch(SB+'/rest/v1/rpc/tv_ping',{method:'POST',keepalive:true,headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({p_room:room,p_pin:p,p_ver:instV()||'',p_model:md})}).catch(()=>{});}catch(e){}
  try{const r=await fetch(SB+'/rest/v1/rpc/tv_guest',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({p_room:room,p_pin:p})});
   const j=await r.json();if(!j||!j.ok){if(j&&j.ok===false)toast(lang==='el'?'Λάθος PIN δωματίου':'Wrong room PIN');return;}
   const g=j.guest||{name:'',from:'',to:'',lang:'en'};const gp=Array.isArray(g.rides)&&g.rides.length?g.rides.map(x=>[x.date||'',x.time||'',x.route||''].join('|')).join(';'):g.pickup?[g.pickup.date||'',g.pickup.time||'',g.pickup.route||''].join('|'):'';
