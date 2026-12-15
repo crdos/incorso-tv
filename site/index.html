@@ -548,8 +548,8 @@ document.addEventListener('keydown',e=>{
  if((k==='ArrowUp'||c===38)&&ids.includes(focus)&&WX){lastTile=focus;focus='wx';lite();e.preventDefault();return;}
  const inTiles=ids.includes(focus);
  const row=inTiles?ids:appKeys;let i=row.indexOf(focus);
- if(k==='ArrowRight'||c===39)i=Math.min(row.length-1,i+1);
- else if(k==='ArrowLeft'||c===37)i=Math.max(0,i-1);
+ if(k==='ArrowRight'||c===39)i=inTiles?Math.min(row.length-1,i+1):(i+1)%row.length;   // apps row: past the last app back to Live TV
+ else if(k==='ArrowLeft'||c===37)i=inTiles?Math.max(0,i-1):(i-1+row.length)%row.length;
  else if((k==='ArrowDown'||c===40)&&inTiles){focus=appKeys[Math.min(appKeys.length-1,Math.round(i*(appKeys.length-1)/(ids.length-1)))];lite();e.preventDefault();return;}
  else if((k==='ArrowUp'||c===38)&&!inTiles){focus=ids[Math.max(0,Math.min(ids.length-1,Math.round(i*(ids.length-1)/(appKeys.length-1))))];lite();e.preventDefault();return;}
  else if(k==='Enter'||c===13||c===23){activate(focus);e.preventDefault();return;}
