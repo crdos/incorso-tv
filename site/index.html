@@ -461,7 +461,7 @@ function yourRide(){const R=rides();if(!R.length||!name)return null;
  return [T.tabs[2],R.length>1?T.yTs:T.yT,T.trL,box+r(T.book,'transfer.incorso.gr')+(R.length>2?'':`<div class="ymore tour">${T.tour}</div>`+r('<img class="wa" src="wa.png" alt="WhatsApp">',T.tpV+' · '+T.tourV)),'qr-taxi.svg',T.trQ];}
 function cards(){return{
  wifi:[T.tabs[0],T.wifiT,T.wifiL,r(T.nw,'INCORSO')+r(T.pw,'stayincorso24'),'qr-wifi.svg',T.wifiQ],
- stay:[T.tabs[1],T.stayT,from&&to?`${up(T.rm)} ${room} · ${dd(from)} → ${dd(to)}`:`${up(T.rm)} ${room}`,'<div class="boxes b3">'+bx('🕑',T.ci,T.ciV,T.ciS)+bx('🔑',T.co,lateCo()?(lang==='el'?'έως τις '+gco:'by '+gco):T.coV,lateCo()?'Late check-out':T.coS)+bx('💬',T.ct,T.ctV,T.ctS)+'</div>','qr-wa.png',T.stayQ],
+ stay:[T.tabs[1],T.stayT,from&&to?`${up(T.rm)} ${room} · ${dd(from)} → ${dd(to)}`:`${up(T.rm)} ${room}`,'<div class="boxes b3">'+bx('🕑',T.ci,T.ciV,T.ciS)+bx('🔑',T.co,lateCo()?(lang==='el'?'έως τις '+gco:'by '+gco):T.coV,lateCo()?'Late check-out':T.coS)+bx('💬',T.ct,T.ctV,T.ctS)+'</div>','',''],
  taxi:yourRide()||[T.tabs[2],T.trT,T.trL,txBoxes(),'qr-taxi.svg',T.trQ],
  guide:[T.tabs[3],T.lgT,T.lgL,'<div class="boxes b4">'+T.G.map(g=>`<div class="bx gb"><div class="gtop"><span class="bi">${g[0]}</span><span class="gd">${g[3]}</span></div><div class="bv">${g[1]}</div><div class="bs">${String(g[2]).split(' · ').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' · ')}</div></div>`).join('')+'</div>','qr-guide.svg',T.lgQ],
  book:[T.tabs[4],T.bkT,T.bkL,r(T.bkW,'www.incorso.gr'),'qr-book.svg',T.bkQ]};}
