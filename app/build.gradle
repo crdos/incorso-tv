@@ -18,8 +18,8 @@ android {
         // play: Google Play build (TV-only, no self-update, disclosure before Accessibility)
         play {
             dimension 'dist'
-            versionCode 20
-            versionName '1.9'
+            versionCode 21
+            versionName '2.0'
             minSdk 24   // Play automatic protection needs Android 7.0+ (all room TVs are newer)
             buildConfigField 'boolean', 'STORE', 'true'
         }
