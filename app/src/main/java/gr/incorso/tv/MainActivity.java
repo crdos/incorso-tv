@@ -50,6 +50,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        // keep the screen on while the INCORSO page is in front (no screensaver); Android drops this when another app opens
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         web = new WebView(this);
         setContentView(web);
         web.setBackgroundColor(0xFF000000);
@@ -107,9 +109,23 @@ public class MainActivity extends Activity {
         web.loadUrl(BASE + "?room=" + room() + "&tv=1&t=" + (System.currentTimeMillis() / 600000));
     }
 
+    private long shownAt = 0;
+
+    @Override
+    protected void onPause() {
+        // usage log: how long the INCORSO screen was in front (seconds), sent by the page's tvlog()
+        if (web != null && shownAt > 0) {
+            long sec = (android.os.SystemClock.elapsedRealtime() - shownAt) / 1000;
+            if (sec >= 5) web.evaluateJavascript("window.tvlog&&tvlog('screen'," + sec + ")", null);
+        }
+        shownAt = 0;
+        super.onPause();
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
+        shownAt = android.os.SystemClock.elapsedRealtime();
         if (web != null) {
             long now = android.os.SystemClock.elapsedRealtime();
             // speed: back from Netflix / Live TV within 10 minutes = no full reload, just a quick refresh
@@ -235,6 +251,16 @@ public class MainActivity extends Activity {
         }
     }
 
+    // Play build: the Update button opens INCORSO TV in the Play Store
+    private void openStorePage() {
+        String id = getPackageName();
+        try { open(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + id))); }
+        catch (Exception e) {
+            try { open(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + id))); }
+            catch (Exception ignored) { Toast.makeText(this, "Open Google Play → INCORSO TV → Update", Toast.LENGTH_LONG).show(); }
+        }
+    }
+
     public class Bridge {
         @JavascriptInterface
         public String apps() {
@@ -346,13 +372,29 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void openSettings(String which) {
             h.post(() -> {
+                if ("access".equals(which) && BuildConfig.STORE && !getSharedPreferences("tv", MODE_PRIVATE).getBoolean("accessOk", false)) {
+                    new android.app.AlertDialog.Builder(MainActivity.this)
+                        .setTitle("INCORSO TV uses the Accessibility service")
+                        .setMessage("INCORSO TV uses the Accessibility service only to notice when the remote's Home button is pressed, "
+                            + "so it can bring guests back to the hotel's welcome screen.\n\n"
+                            + "It does not read what is on the screen, does not collect or share any personal data, "
+                            + "and does not act on other apps.\n\n"
+                            + "Press Agree to open the Accessibility settings and turn INCORSO TV on.")
+                        .setPositiveButton("Agree", (d, w) -> {
+                            getSharedPreferences("tv", MODE_PRIVATE).edit().putBoolean("accessOk", true).apply();
+                            openSettings(which);
+                        })
+                        .setNegativeButton("Not now", null)
+                        .show();
+                    return;
+                }
                 if ("access".equals(which)) {
                     PackageManager pm = getPackageManager();
                     // Android 11+: straight to the INCORSO TV switch
                     if (android.os.Build.VERSION.SDK_INT >= 30) {
                         Intent d = new Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS");
                         d.putExtra(Intent.EXTRA_COMPONENT_NAME, new android.content.ComponentName(MainActivity.this, HomeService.class).flattenToString());
-                        if (d.resolveActivity(pm) != null) { try { open(d); return; } catch (Exception ignored) { } }
+                        try { open(d); return; } catch (Exception ignored) { }   // 1.7: try it even if it does not resolve
                     }
                     Toast.makeText(MainActivity.this, "Accessibility → INCORSO TV → On", Toast.LENGTH_LONG).show();
                 }
@@ -363,12 +405,19 @@ public class MainActivity extends Activity {
                     tries.add(new Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS));
                     tries.add(new Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.accessibility.AccessibilityActivity"));
                     tries.add(new Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.system.AccessibilityActivity"));
+                    tries.add(new Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.MainSettings"));
                 }
                 tries.add(new Intent(android.provider.Settings.ACTION_SETTINGS));
+                tries.add(new Intent().setClassName("com.android.tv.settings", "com.android.tv.settings.MainSettings"));
+                // 1.7: try each one even if it does not "resolve" (some TV settings apps hide from resolveActivity);
+                // note what happened, and show it if nothing opened, so the owner can send a photo
+                StringBuilder why = new StringBuilder();
                 for (Intent t : tries) {
-                    if (t.resolveActivity(pm2) == null) continue;
-                    try { open(t); return; } catch (Exception ignored) { }
+                    String name = t.getAction() != null ? t.getAction().replace("android.settings.", "") : String.valueOf(t.getComponent() != null ? t.getComponent().getShortClassName() : "?");
+                    try { open(t); return; }
+                    catch (Exception ex) { why.append(name).append(": ").append(ex.getClass().getSimpleName()).append("\n"); }
                 }
+                Toast.makeText(MainActivity.this, "Settings did not open:\n" + why, Toast.LENGTH_LONG).show();
                 String a = android.provider.Settings.ACTION_SETTINGS;
                 try { open(new Intent(a)); }
                 catch (Exception e) { try { open(new Intent(android.provider.Settings.ACTION_SETTINGS)); } catch (Exception ignored) { } }
@@ -377,6 +426,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void update(String url) {
+            if (BuildConfig.STORE) { h.post(MainActivity.this::openStorePage); return; } // Play build: update through Google Play
             h.post(() -> startUpdate(url));
         }
 
@@ -410,6 +460,9 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "1.6"; }
+        public String version() { try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "1.6"; } }
+
+        @JavascriptInterface
+        public boolean store() { return BuildConfig.STORE; }
     }
 }

@@ -6,8 +6,23 @@ android {
         applicationId 'gr.incorso.tv'
         minSdk 21
         targetSdk 34
-        versionCode 16
-        versionName '1.6'
+        versionCode 20
+        versionName '2.0'
+        buildConfigField 'boolean', 'STORE', 'false'
+    }
+    buildFeatures { buildConfig true }
+    flavorDimensions 'dist'
+    productFlavors {
+        // direct: the APK on crdos.github.io (self-update)
+        direct { dimension 'dist' }
+        // play: Google Play build (TV-only, no self-update, disclosure before Accessibility)
+        play {
+            dimension 'dist'
+            versionCode 21
+            versionName '2.0'
+            minSdk 24   // Play automatic protection needs Android 7.0+ (all room TVs are newer)
+            buildConfigField 'boolean', 'STORE', 'true'
+        }
     }
     signingConfigs {
         test {
