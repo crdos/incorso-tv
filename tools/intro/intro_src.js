@@ -11,6 +11,7 @@ const st=document.createElement('style');st.textContent=`
 #intro.el .n,#intro.el .r,#intro.el .hy{font-family:Inter,sans-serif}#intro.el .g{font-family:Literata,serif}#intro.el .g.nm{font-size:60px;margin-top:6px}
 #intro .hy{position:absolute;left:0;right:0;top:155px;font-weight:300;font-size:58px}#intro .hy b{display:block;font:400 180px/1.05 Lora,serif;color:#E4CC98}
 #intro.ny .il{top:52px;width:230px}#intro.ny .n{font-size:46px}#intro.ny .g{font-size:50px;margin-top:2px}#intro.ny .ib{bottom:44px}
+#intro .wl{height:.84em;width:auto;vertical-align:-.075em;margin-left:.06em}#intro .lgm{filter:drop-shadow(0 0 3px #22262a) drop-shadow(0 0 3px #22262a)}
 #intro .ln{fill:none;stroke:#C4A46E;stroke-dasharray:1;stroke-dashoffset:1;animation:ifly 1.9s cubic-bezier(.4,0,.2,1) var(--d,0s) forwards}@keyframes ifly{to{stroke-dashoffset:0}}
 #intro .ap{opacity:0;animation:iap .9s ease var(--d,0s) forwards}@keyframes iap{to{opacity:1}}
 #intro text{font-family:Montserrat,sans-serif;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:#22262a;stroke-linejoin:round}`;
@@ -29,17 +30,18 @@ function show(){
  else{W=1406;V=[-183,-121]}
  const u=W/1920,vb=`viewBox="${V[0].toFixed(1)} ${V[1].toFixed(1)} ${W.toFixed(1)} ${(W*9/16).toFixed(1)}"`;      // u = one screen pixel in map units
  const lab=(x,y,s,c,d)=>`<text class="ap" style="--d:${d}s" x="${x}" y="${y}" fill="${c}" font-size="${(19*u).toFixed(2)}" letter-spacing="${(3.4*u).toFixed(2)}" stroke-width="${(7*u).toFixed(2)}">${s}</text>`;
+ const ilogo=(dy,d)=>`<image class="ap lgm" style="--d:${d}s" href="logo-word-white.webp" x="${IA[0]-64*u}" y="${IA[1]+dy-11*u}" width="${128*u}" height="${21.9*u}"/>`;
  let s='';
  if(me){const up1=me[1]>IA[1]?1:-1,near=Math.abs(me[1]-IA[1])<Math.abs(me[0]-IA[0])*.35;
   s+=`<path class="ln" pathLength="1" style="--d:.9s;stroke:#E9CF98;opacity:.2" stroke-width="${10*u}" d="${arc(me)}"/><path class="ln" pathLength="1" style="--d:.9s;stroke:#F0DDB2" stroke-width="${3.4*u}" d="${arc(me)}"/><circle class="ap" style="--d:.4s" cx="${me[0]}" cy="${me[1]}" r="${36*u}" fill="url(#ig)"/><circle class="ap" style="--d:.4s" cx="${me[0]}" cy="${me[1]}" r="${7*u}" fill="#fff"/>`;
   s+=lab(me[0],me[1]+(near||up1>0?38:-24)*u,(me[5]||me[4]).toUpperCase(),'#fff',.4);
-  s+=lab(IA[0],IA[1]+(!near&&up1>0?-26:42)*u,'INCORSO','#F0DDB2',2.5);
+  s+=ilogo((!near&&up1>0?-32:36)*u,2.5);
  }else{let i=0;for(const k in IC2){const c=IC2[k];if(!c[2])continue;const d=(.5+i++*.035).toFixed(2);s+=`<path class="ln" pathLength="1" style="--d:${d}s;opacity:.75" stroke-width="${1.5*u}" d="${arc(c)}"/><circle class="ap" style="--d:${d}s" cx="${c[0]}" cy="${c[1]}" r="${3.6*u}" fill="#F0DDB2"/>`}
-  s+=lab(IA[0],IA[1]+44*u,'INCORSO','#fff',2.2);}
+  s+=ilogo(37*u,2.2);}
  const nm=name?esc(name.charAt(0).toUpperCase()+name.slice(1)):'',rm=(el?'ΔΩΜΑΤΙΟ ':'ROOM ')+room;
  const txt=ny?(el?['Αγάπη, Ειρήνη, Υγεία','<div class="g">Σε όλο τον κόσμο</div>']:['Love, Peace, Health','<div class="g">To all the world</div>'])
   :el?['Καλώς ήρθατε',`<div class="g nm">${nm}</div><div class="r">${rm}</div>`]
-  :['Welcome, '+nm,`<div class="g">From ${me?me[4]:'all over the world'} to INCORSO</div><div class="r">${rm}</div>`];
+  :['Welcome, '+nm,`<div class="g">From ${me?me[4]:'all over the world'} to&nbsp;<img class="wl" src="logo-word-gold.webp"></div><div class="r">${rm}</div>`];
  const b=box=document.createElement('div');b.id='intro';b.className=(el?'el':'')+(ny?' ny':'');
  b.innerHTML=`<svg ${vb}><path d="${ILAND}" fill="none" stroke="#6d737a" stroke-width="${me&&W<900?2.6:3.4}" stroke-linecap="round"/></svg><svg ${vb}><defs><radialGradient id="ig"><stop offset="0" stop-color="#E9CF98" stop-opacity=".6"/><stop offset=".35" stop-color="#C4A46E" stop-opacity=".18"/><stop offset="1" stop-color="#C4A46E" stop-opacity="0"/></radialGradient></defs><circle cx="${IA[0]}" cy="${IA[1]}" r="${170*u}" fill="url(#ig)"/>${s}<circle cx="${IA[0]}" cy="${IA[1]}" r="${8.5*u}" fill="#fff"/></svg>${ny?'<canvas width="1920" height="1080"></canvas>':'<div class="sh"></div>'}<img class="il" src="logo-white.webp">${ny?`<div class="hy">${el?'Καλή Χρονιά':'Happy New Year'}<b>${nyYear()}</b></div>`:''}<div class="ib"><div class="n">${txt[0]}</div>${txt[1]}</div>`;
  document.getElementById('stage').appendChild(b);b.offsetWidth;b.classList.add('on');
