@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=1920,user-scalable=no"><title>INCORSO TV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;1,400&family=Literata:ital,wght@1,400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1920px;height:1080px;overflow:hidden}
@@ -615,12 +615,12 @@ async function syncGuest(){
  try{const r=await fetch(SB+'/rest/v1/rpc/tv_guest',{method:'POST',headers:{apikey:SK,'Content-Type':'application/json'},body:JSON.stringify({p_room:room,p_pin:p})});
   const j=await r.json();if(!j||!j.ok){if(j&&j.ok===false)toast(lang==='el'?'Λάθος PIN δωματίου':'Wrong room PIN');return;}
   const g=j.guest||{name:'',from:'',to:'',lang:'en'};const gp=Array.isArray(g.rides)&&g.rides.length?g.rides.map(x=>[x.date||'',x.time||'',x.route||''].join('|')).join(';'):g.pickup?[g.pickup.date||'',g.pickup.time||'',g.pickup.route||''].join('|'):'';
-  if((g.name||'')!==name||(g.from||'')!==from||(g.to||'')!==to||(g.lang||'en')!==lang||(g.ci||'')!==gci||(g.co||'')!==gco||gp!==gpk||(g.note||'')!==gnote){
+  if((g.name||'')!==name||(g.from||'')!==from||(g.to||'')!==to||(g.lang||'en')!==lang||(g.ci||'')!==gci||(g.co||'')!==gco||gp!==gpk||(g.note||'')!==gnote||(g.country||'')!==(q.get('cc')||'')){
    if(open)return;const u=new URLSearchParams(location.search);
-   [['name',g.name],['from',g.from],['to',g.to],['lang',g.lang],['ci',g.ci],['co',g.co],['pk',gp],['note',g.note]].forEach(([kk,v])=>{if(v)u.set(kk,v);else u.delete(kk);});
+   [['name',g.name],['from',g.from],['to',g.to],['lang',g.lang],['ci',g.ci],['co',g.co],['pk',gp],['note',g.note],['cc',g.country]].forEach(([kk,v])=>{if(v)u.set(kk,v);else u.delete(kk);});
    location.replace(location.pathname+'?'+u.toString());}
  }catch(e){}
 }
 window.tvResume=()=>{syncGuest();if(!open)render();};
 syncGuest();setInterval(syncGuest,120000);wxLoad();setInterval(wxLoad,1800000);
-</script></body></html>
+</script><script src="intro.js?__BUILD__"></script></body></html>
